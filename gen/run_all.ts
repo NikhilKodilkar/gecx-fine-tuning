@@ -1,0 +1,252 @@
+import fs from "node:fs";
+import pLimit from "p-limit";
+import { generateCall } from "./generate_calls.js";
+import { injectNoise, shouldApplyLightNoise } from "./inject_noise.js";
+import { appendJsonl, existingIdsFromJsonl, readJsonl, writeJsonl } from "./lib/jsonl.js";
+import { loadConfig, loadTaxonomy } from "./lib/loadConfig.js";
+import { rootJoin } from "./lib/paths.js";
+import type { FullRecord, ScenarioRecord } from "./lib/types.js";
+import { sampleScenarios } from "./sample_scenarios.js";
+import { dedupeAndSplit, writeFinalSplits, writeSftFiles } from "./split.js";
+import { validateRecord } from "./validate.js";
+import { writeSummaryForScenario } from "./write_summaries.js";
+
+type RawAttempt = FullRecord & {
+  accepted: boolean;
+  rejection_reasons?: string[];
+};
+
+function parseArgs(argv: string[]): {
+  dryRun?: number;
+  limit?: number;
+  target?: number;
+  skipSplit?: boolean;
+} {
+  const out: {
+    dryRun?: number;
+    limit?: number;
+    target?: number;
+    skipSplit?: boolean;
+  } = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--dry-run") {
+      out.dryRun = Number(argv[i + 1] ?? 20);
+      i += 1;
+    } else if (argv[i] === "--limit") {
+      out.limit = Number(argv[i + 1]);
+      i += 1;
+    } else if (argv[i] === "--target") {
+      out.target = Number(argv[i + 1]);
+      i += 1;
+    } else if (argv[i] === "--skip-split") {
+      out.skipSplit = true;
+    }
+  }
+  return out;
+}
+
+function rejectionRateGuard(rawPath: string, stopRate: number): void {
+  const rows = readJsonl<RawAttempt>(rawPath);
+  if (rows.length < 20) return;
+
+  const cells = new Map<string, { total: number; rejected: number }>();
+  for (const row of rows) {
+    const key = `${row.scenario.intent}|${row.scenario.difficulty}`;
+    const cell = cells.get(key) ?? { total: 0, rejected: 0 };
+    cell.total += 1;
+    if (!row.accepted) cell.rejected += 1;
+    cells.set(key, cell);
+  }
+
+  for (const [key, cell] of cells) {
+    const rate = cell.rejected / cell.total;
+    if (cell.total >= 10 && rate > stopRate) {
+      throw new Error(
+        `Rejection-rate bias: cell ${key} rejected ${(rate * 100).toFixed(1)}% (>${stopRate * 100}%). Fix generator prompt before continuing.`,
+      );
+    }
+  }
+}
+
+async function processOne(
+  scenario: ScenarioRecord,
+  attemptsSoFar: number,
+): Promise<RawAttempt> {
+  const config = loadConfig();
+  const summary = await writeSummaryForScenario(scenario);
+  const generated = await generateCall(scenario);
+
+  const light =
+    scenario.scenario.difficulty !== "asr_errors" &&
+    shouldApplyLightNoise(scenario.meta.seed);
+  const noisy = injectNoise({
+    turns: generated.turns,
+    difficulty: scenario.scenario.difficulty,
+    keyFacts: scenario.scenario.key_facts,
+    seed: scenario.meta.seed + 17,
+    forceLightOnNonAsr: light,
+  });
+
+  const validation = await validateRecord({
+    scenario: scenario.scenario,
+    turns: noisy.turns,
+  });
+
+  const record: RawAttempt = {
+    id: scenario.id,
+    split: "pending",
+    scenario: scenario.scenario,
+    transcript_clean: generated.turns,
+    transcript: noisy.turns,
+    expected_output: {
+      intent: scenario.expected_output.intent,
+      secondary_intents: scenario.expected_output.secondary_intents,
+      summary,
+      outcome: scenario.expected_output.outcome,
+      next_step: scenario.expected_output.next_step,
+      sentiment: scenario.expected_output.sentiment,
+      disposition_code: scenario.expected_output.disposition_code,
+    },
+    meta: {
+      template_id: scenario.meta.template_id,
+      seed: scenario.meta.seed,
+      generator_model: generated.generator_model,
+      validator_model: config.validator.model,
+      prompt_version: scenario.meta.prompt_version,
+      noise_level: noisy.noise_level,
+      noise_log: noisy.noise_log,
+      validation: {
+        blind_match: validation.blind_match,
+        fidelity_pass: validation.fidelity_pass,
+        attempts: attemptsSoFar,
+        rejection_reasons: validation.reasons,
+        blind_prediction: validation.blind,
+      },
+    },
+    accepted: validation.accept,
+    rejection_reasons: validation.reasons,
+  };
+
+  return record;
+}
+
+async function main(): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  const config = loadConfig();
+  const taxonomy = loadTaxonomy();
+
+  const scenarioLimit = args.dryRun ?? args.limit;
+  const scenarios = sampleScenarios({
+    limit: scenarioLimit,
+  });
+  writeJsonl(rootJoin("data", "scenarios.jsonl"), scenarios);
+  console.log(`Sampled ${scenarios.length} scenarios`);
+
+  const rawPath = rootJoin("data", "raw", "attempts.jsonl");
+  fs.mkdirSync(rootJoin("data", "raw"), { recursive: true });
+  const doneIds = existingIdsFromJsonl(rawPath);
+  const limit = pLimit(config.concurrency);
+
+  const accepted: FullRecord[] = [];
+  // Load prior accepts for resume
+  for (const row of readJsonl<RawAttempt>(rawPath)) {
+    if (row.accepted) {
+      accepted.push(row);
+    }
+  }
+
+  const target = args.dryRun ?? args.target ?? config.target_accepted;
+  const maxRetries = config.max_retries;
+
+  const work = scenarios.filter((s) => !doneIds.has(s.id));
+  console.log(`Processing ${work.length} scenarios (${doneIds.size} already in raw)`);
+
+  await Promise.all(
+    work.map((scenario) =>
+      limit(async () => {
+        if (accepted.length >= target && !args.dryRun) {
+          return;
+        }
+
+        let attempt = 1;
+        let last: RawAttempt | null = null;
+        while (attempt <= maxRetries + 1) {
+          try {
+            const mutated: ScenarioRecord = {
+              ...scenario,
+              meta: {
+                ...scenario.meta,
+                seed: scenario.meta.seed + attempt * 1009,
+              },
+            };
+            last = await processOne(mutated, attempt);
+            appendJsonl(rawPath, last);
+            rejectionRateGuard(rawPath, config.rejection_rate_stop);
+
+            if (last.accepted) {
+              accepted.push(last);
+              console.log(`ACCEPT ${last.id} (attempt ${attempt})`);
+              break;
+            }
+            console.log(
+              `REJECT ${scenario.id} attempt ${attempt}: ${(last.rejection_reasons ?? []).join(",")}`,
+            );
+          } catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            console.error(`ERROR ${scenario.id} attempt ${attempt}: ${message}`);
+            if (message.includes("Rejection-rate bias")) {
+              throw err;
+            }
+          }
+          attempt += 1;
+        }
+
+        if (last && !last.accepted) {
+          console.log(`DROP ${scenario.id} after retries`);
+        }
+      }),
+    ),
+  );
+
+  if (args.dryRun) {
+    const dryRows = readJsonl<RawAttempt>(rawPath).slice(-args.dryRun);
+    console.log("\n=== DRY RUN PREVIEW ===\n");
+    for (const row of dryRows) {
+      console.log(JSON.stringify(row, null, 2));
+      console.log("\n---\n");
+    }
+    console.log(
+      `Dry run complete. Accepted in this raw file: ${readJsonl<RawAttempt>(rawPath).filter((r) => r.accepted).length}`,
+    );
+    console.log("STOP for Nikhil review before a full paid run.");
+    return;
+  }
+
+  const uniqueAccepted = new Map<string, FullRecord>();
+  for (const row of readJsonl<RawAttempt>(rawPath)) {
+    if (row.accepted) uniqueAccepted.set(row.id, row);
+  }
+  const list = [...uniqueAccepted.values()];
+  console.log(
+    `Pilot/full complete. Accepted unique=${list.length}. Run target=${target}. Config target=${config.target_accepted}.`,
+  );
+
+  if (args.skipSplit || list.length < config.target_accepted) {
+    console.log(
+      `Skipping dedupe/split/SFT (skipSplit=${Boolean(args.skipSplit)} or accepted ${list.length} < ${config.target_accepted}). Inspect data/raw/attempts.jsonl.`,
+    );
+    return;
+  }
+
+  const splitRows = dedupeAndSplit(list);
+  writeFinalSplits(splitRows);
+  writeSftFiles(splitRows);
+  console.log(
+    `Wrote final splits. Accepted unique=${list.length}. Categories=${Object.keys(taxonomy.intents).length}`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

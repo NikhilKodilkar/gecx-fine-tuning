@@ -1,0 +1,32 @@
+seed: 42
+target_accepted: 2000
+oversample: 0.20
+
+# Fireworks serverless pair (different families; licenses allow training on outputs).
+# Note: gpt-oss-20b is NOT on Fireworks serverless - using gpt-oss-120b instead.
+generator:
+  provider: fireworks
+  model: accounts/fireworks/models/deepseek-v4p1-flash
+  temperature: 0.9
+
+validator:
+  provider: fireworks
+  model: accounts/fireworks/models/gpt-oss-120b
+  temperature: 0.0
+
+summarizer:
+  provider: fireworks
+  model: accounts/fireworks/models/deepseek-v4p1-flash
+  temperature: 0.3
+
+# Lowered from 8 to reduce Fireworks 429 rate limits on full/dry runs.
+concurrency: 4
+max_retries: 2
+
+local_option:
+  enabled: false
+  model: ''
+
+prompt_version: gen-v1
+rejection_rate_stop: 0.90
+# Pilot note: raised from 0.30 so high-reject cells don't abort mid-run. Tighten after prompts improve.

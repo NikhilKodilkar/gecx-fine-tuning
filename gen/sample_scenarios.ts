@@ -1,0 +1,345 @@
+import { faker } from "@faker-js/faker";
+import { dispositionCode, assertValidCombo } from "./lib/disposition.js";
+import { buildFactBundle, secondaryIntentPool } from "./lib/factTemplates.js";
+import { writeJsonl } from "./lib/jsonl.js";
+import { loadConfig, loadTaxonomy } from "./lib/loadConfig.js";
+import { rootJoin } from "./lib/paths.js";
+import {
+  buildAcceptedQuotaCells,
+  oversampleCells,
+  sumCounts,
+} from "./lib/quotas.js";
+import { SeededRng } from "./lib/rng.js";
+import type {
+  CallerRole,
+  Difficulty,
+  Outcome,
+  ScenarioRecord,
+  Sentiment,
+  Taxonomy,
+} from "./lib/types.js";
+
+function padId(n: number): string {
+  return `HC-${String(n).padStart(4, "0")}`;
+}
+
+function moodForDifficulty(
+  difficulty: Difficulty,
+  rng: SeededRng,
+): { start: Sentiment; end: Sentiment } {
+  if (difficulty === "frustrated_caller") {
+    // Frustrated calls should sound irritated at the start; neutral->neutral reads wrong.
+    const start = rng.chance(0.75) ? "negative" : "neutral";
+    const end = rng.pick(["negative", "neutral"] as const);
+    return { start, end };
+  }
+  if (difficulty === "incomplete_resolution") {
+    return {
+      start: rng.pick(["neutral", "negative"] as const),
+      end: rng.pick(["neutral", "negative"] as const),
+    };
+  }
+  if (difficulty === "straightforward") {
+    return {
+      start: "neutral",
+      end: rng.pick(["positive", "neutral"] as const),
+    };
+  }
+  return {
+    start: rng.pick(["positive", "neutral", "negative"] as const),
+    end: rng.pick(["positive", "neutral", "negative"] as const),
+  };
+}
+
+function callerRole(rng: SeededRng): CallerRole {
+  if (rng.chance(0.8)) return "patient";
+  return rng.pick(["caregiver", "family_member"] as const);
+}
+
+function pickCombo(
+  taxonomy: Taxonomy,
+  subIntent: string,
+  difficulty: Difficulty,
+  rng: SeededRng,
+): { outcome: Outcome; next_step: string } {
+  let combos = taxonomy.valid_combos[subIntent];
+  if (!combos || combos.length === 0) {
+    throw new Error(`Missing combos for ${subIntent}`);
+  }
+
+  if (difficulty === "incomplete_resolution") {
+    combos = combos.filter((c) => c.outcome !== "resolved");
+    if (combos.length === 0) {
+      throw new Error(`No non-resolved combos for ${subIntent}`);
+    }
+  }
+
+  if (difficulty === "ambiguous_next_step") {
+    const withClarify = combos
+      .map((c) => ({
+        outcome: c.outcome,
+        next_steps: c.next_steps.filter((n) => n === "clarify_with_patient"),
+      }))
+      .filter((c) => c.next_steps.length > 0);
+
+    if (withClarify.length > 0) {
+      const chosen = rng.pick(withClarify);
+      return { outcome: chosen.outcome, next_step: "clarify_with_patient" };
+    }
+
+    // Force clarify_with_patient even if not listed — taxonomy should allow it;
+    // fall back to a non-resolved outcome when possible.
+    const fallback = rng.pick(
+      combos.filter((c) => c.outcome !== "resolved").length
+        ? combos.filter((c) => c.outcome !== "resolved")
+        : combos,
+    );
+    return { outcome: fallback.outcome, next_step: "clarify_with_patient" };
+  }
+
+  // Prior-auth dialogues almost always end as callback (submit PA), not escalation.
+  if (
+    (subIntent === "prior_auth_needed" || subIntent === "preauth_status") &&
+    difficulty !== "incomplete_resolution" &&
+    difficulty !== "ambiguous_next_step"
+  ) {
+    const callbackCombos = combos.filter((c) => c.outcome === "callback_needed");
+    if (callbackCombos.length > 0 && rng.chance(0.85)) {
+      const chosenCb = rng.pick(callbackCombos);
+      const nextCb = chosenCb.next_steps.includes("submit_prior_auth")
+        ? "submit_prior_auth"
+        : rng.pick(chosenCb.next_steps);
+      return { outcome: chosenCb.outcome, next_step: nextCb };
+    }
+  }
+
+  // Waitlist calls are callbacks by nature — never "resolved" via booking a slot.
+  if (subIntent === "waitlist") {
+    const waitCombos = combos.filter((c) => c.outcome === "callback_needed");
+    if (waitCombos.length > 0) {
+      const chosenW = rng.pick(waitCombos);
+      const nextW = chosenW.next_steps.includes("call_patient_when_slot_opens")
+        ? "call_patient_when_slot_opens"
+        : rng.pick(chosenW.next_steps);
+      return { outcome: chosenW.outcome, next_step: nextW };
+    }
+  }
+
+  // Referral status checks usually end resolved or callback — escalation is rare in natural dialogue.
+  if (
+    subIntent === "referral_status" &&
+    difficulty === "straightforward"
+  ) {
+    const preferred = combos.filter(
+      (c) => c.outcome === "resolved" || c.outcome === "callback_needed",
+    );
+    if (preferred.length > 0 && rng.chance(0.9)) {
+      const chosenR = rng.pick(preferred);
+      return {
+        outcome: chosenR.outcome,
+        next_step: rng.pick(chosenR.next_steps),
+      };
+    }
+  }
+
+  // Specialist change / new referral: prefer callback or provider_review over vague escalations
+  // that the generator realizes as a soft callback.
+  if (
+    (subIntent === "specialist_change" || subIntent === "new_referral_request") &&
+    difficulty !== "ambiguous_next_step"
+  ) {
+    const preferred = combos.filter(
+      (c) =>
+        c.outcome === "callback_needed" ||
+        c.outcome === "resolved" ||
+        (difficulty === "incomplete_resolution" && c.outcome !== "resolved"),
+    );
+    if (preferred.length > 0 && rng.chance(0.8)) {
+      const chosenS = rng.pick(preferred);
+      let nextS = rng.pick(chosenS.next_steps);
+      if (
+        chosenS.outcome === "callback_needed" &&
+        chosenS.next_steps.includes("follow_up_with_specialist_office") &&
+        difficulty !== "incomplete_resolution"
+      ) {
+        nextS = "follow_up_with_specialist_office";
+      }
+      if (
+        difficulty === "incomplete_resolution" &&
+        chosenS.next_steps.includes("clarify_with_patient")
+      ) {
+        nextS = "clarify_with_patient";
+      }
+      return { outcome: chosenS.outcome, next_step: nextS };
+    }
+  }
+
+  const chosen = rng.pick(combos);
+  const next = rng.pick(chosen.next_steps);
+  return { outcome: chosen.outcome, next_step: next };
+}
+
+function templateId(
+  intent: string,
+  subIntent: string,
+  difficulty: Difficulty,
+  index: number,
+): string {
+  const intentShort = intent.split("_")[0] ?? intent;
+  return `${intentShort}-${subIntent}-${difficulty}-${String(index).padStart(3, "0")}`;
+}
+
+export function sampleScenarios(options?: {
+  seed?: number;
+  oversample?: number;
+  limit?: number;
+}): ScenarioRecord[] {
+  const config = loadConfig();
+  const taxonomy = loadTaxonomy();
+  const seed = options?.seed ?? config.seed;
+  const oversample = options?.oversample ?? config.oversample;
+  const rng = new SeededRng(seed);
+  faker.seed(seed);
+
+  const acceptedCells = buildAcceptedQuotaCells(taxonomy);
+  const cells = oversampleCells(acceptedCells, oversample);
+
+  type WorkItem = (typeof cells)[number] & { cellIndex: number };
+  const work: WorkItem[] = [];
+  for (const cell of cells) {
+    for (let i = 0; i < cell.count; i += 1) {
+      work.push({ ...cell, cellIndex: i });
+    }
+  }
+  const ordered = options?.limit ? rng.shuffle(work) : work;
+
+  const intentNames = Object.keys(taxonomy.intents);
+  const records: ScenarioRecord[] = [];
+  let idNum = 1;
+
+  for (const cell of ordered) {
+    {
+      if (options?.limit && records.length >= options.limit) {
+        return records;
+      }
+      const i = cell.cellIndex;
+
+      const rowSeed = rng.int(1, 2_000_000_000);
+      const rowRng = new SeededRng(rowSeed);
+      faker.seed(rowSeed);
+
+      const moods = moodForDifficulty(cell.difficulty, rowRng);
+      let { outcome, next_step } = pickCombo(
+        taxonomy,
+        cell.sub_intent,
+        cell.difficulty,
+        rowRng,
+      );
+
+      if (cell.difficulty === "ambiguous_next_step") {
+        next_step = "clarify_with_patient";
+      }
+
+      // For incomplete_resolution, outcome must not be resolved
+      if (cell.difficulty === "incomplete_resolution" && outcome === "resolved") {
+        const alt = pickCombo(
+          taxonomy,
+          cell.sub_intent,
+          "incomplete_resolution",
+          rowRng,
+        );
+        outcome = alt.outcome;
+        next_step = alt.next_step;
+      }
+
+      // Only assert taxonomy combo when not forcing clarify outside the table
+      if (
+        cell.difficulty !== "ambiguous_next_step" ||
+        taxonomy.valid_combos[cell.sub_intent]?.some(
+          (c) =>
+            c.outcome === outcome &&
+            c.next_steps.includes("clarify_with_patient"),
+        )
+      ) {
+        assertValidCombo(taxonomy, cell.sub_intent, outcome, next_step);
+      }
+
+      const facts = buildFactBundle(cell.sub_intent, rowRng);
+      const secondary =
+        cell.difficulty === "multi_issue"
+          ? secondaryIntentPool(cell.intent, intentNames, rowRng)
+          : [];
+
+      // Substantial minimum with a wide band — end eval does not score turn count.
+      const turnLo = 10;
+      const turnHi = 20;
+
+      const disposition = dispositionCode(taxonomy, cell.intent, outcome);
+      const tid = templateId(cell.intent, cell.sub_intent, cell.difficulty, i + 1);
+
+      const record: ScenarioRecord = {
+        id: padId(idNum),
+        scenario: {
+          intent: cell.intent,
+          sub_intent: cell.sub_intent,
+          secondary_intents: secondary,
+          difficulty: cell.difficulty,
+          caller_role: callerRole(rowRng),
+          caller_mood_start: moods.start,
+          caller_mood_end: moods.end,
+          outcome,
+          required_next_step: next_step,
+          key_facts: facts.key_facts,
+          constraints: {
+            target_turns: [turnLo, turnHi],
+            clinic: facts.clinic,
+            payer: facts.payer,
+            medication: facts.medication,
+            provider: facts.provider,
+            amount: facts.amount,
+            date: facts.date,
+          },
+        },
+        expected_output: {
+          intent: cell.intent,
+          secondary_intents: secondary,
+          outcome,
+          next_step,
+          sentiment: moods.end,
+          disposition_code: disposition,
+        },
+        meta: {
+          template_id: tid,
+          seed: rowSeed,
+          prompt_version: config.prompt_version,
+        },
+      };
+
+      records.push(record);
+      idNum += 1;
+    }
+  }
+
+  return records;
+}
+
+function main(): void {
+  const args = process.argv.slice(2);
+  let limit: number | undefined;
+  const limitIdx = args.indexOf("--limit");
+  if (limitIdx >= 0) {
+    limit = Number(args[limitIdx + 1]);
+  }
+
+  const records = sampleScenarios({ limit });
+  const outPath = rootJoin("data", "scenarios.jsonl");
+  writeJsonl(outPath, records);
+  console.log(
+    `Wrote ${records.length} scenarios to ${outPath} (sum check target oversample ~${sumCounts(oversampleCells(buildAcceptedQuotaCells(loadTaxonomy()), loadConfig().oversample))})`,
+  );
+}
+
+const entry = process.argv[1] ?? "";
+if (entry.endsWith("sample_scenarios.ts") || entry.endsWith("sample_scenarios.js")) {
+  main();
+}

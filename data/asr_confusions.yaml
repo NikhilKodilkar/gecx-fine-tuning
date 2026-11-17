@@ -1,0 +1,55 @@
+# Recoverable ASR confusions. Never map a key entity to a different real entity
+# (e.g. Friday -> Monday is forbidden; Friday -> fry day is allowed).
+
+drug_soundalikes:
+  metformin: "met for men"
+  lisinopril: "lyse in oh pril"
+  atorvastatin: "a tor va statin"
+  amlodipine: "am load a peen"
+  omeprazole: "oh mep rah zole"
+  sertraline: "sir truh leen"
+  gabapentin: "gab a pen tin"
+  hydrochlorothiazide: "hydro chloro thigh a zide"
+  levothyroxine: "lee vo thigh rox een"
+  albuterol: "al byu ter ol"
+
+medical_terms:
+  telehealth: "tele health"
+  referral: "re feral"
+  prior authorization: "prior auth or ization"
+  deductible: "deduct a bull"
+  copay: "co pay"
+  pharmacy: "farm a see"
+  specialist: "special ist"
+  insurance: "in sure ance"
+  appointment: "a point ment"
+  prescription: "pre scription"
+
+homophones:
+  their: "there"
+  your: "you're"
+  to: "too"
+  for: "four"
+  two: "to"
+  wait: "weight"
+  write: "right"
+  know: "no"
+
+name_misspell_suffixes:
+  - "e"
+  - "y"
+  - ""
+
+fillers:
+  - "uh"
+  - "um"
+  - "ah"
+  - "like"
+
+dropped_words:
+  - "the"
+  - "a"
+  - "an"
+  - "to"
+  - "for"
+  - "please"

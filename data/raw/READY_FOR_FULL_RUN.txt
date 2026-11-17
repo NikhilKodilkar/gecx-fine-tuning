@@ -1,0 +1,6 @@
+Before full run:
+1. Finish reviewing reports/dryrun_accepted_review.jsonl (or data/raw/attempts.jsonl accepted rows).
+2. Rename/move data/raw/attempts.jsonl into data/raw/archive/ so resume starts clean.
+3. Then: npm run run
+
+Dry-run archives live in data/raw/archive/.

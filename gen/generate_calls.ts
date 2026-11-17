@@ -1,0 +1,147 @@
+import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
+import { loadConfig } from "./lib/loadConfig.js";
+import { BANNED_PHRASES, difficultyInstructions, readPrompt } from "./lib/prompts.js";
+import { SeededRng } from "./lib/rng.js";
+import type { ScenarioRecord, Turn } from "./lib/types.js";
+
+function personaPrompt(seed: number): string {
+  const rng = new SeededRng(seed);
+  const variant = rng.int(1, 3);
+  return readPrompt(`generator_v${variant}.md`);
+}
+
+function containsBanned(turns: Turn[]): string | null {
+  const blob = turns.map((t) => t.text.toLowerCase()).join(" ");
+  for (const phrase of BANNED_PHRASES) {
+    if (blob.includes(phrase.toLowerCase())) return phrase;
+  }
+  return null;
+}
+
+export function normalizeTurns(raw: unknown): Turn[] {
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Generator output is not an object");
+  }
+
+  const root = raw as Record<string, unknown>;
+  if (!Object.prototype.hasOwnProperty.call(root, "turns")) {
+    throw new Error('Generator output missing required top-level key "turns"');
+  }
+  if (!Array.isArray(root.turns)) {
+    throw new Error('Generator output "turns" must be an array');
+  }
+
+  // Reject unexpected top-level keys that indicate wrapper leakage
+  const allowed = new Set(["turns"]);
+  for (const key of Object.keys(root)) {
+    if (!allowed.has(key)) {
+      throw new Error(`Generator output has unexpected top-level key: ${key}`);
+    }
+  }
+
+  const turns: Turn[] = [];
+  for (const item of root.turns) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      throw new Error("Generator turn is not an object");
+    }
+    const row = item as Record<string, unknown>;
+    if (row.speaker !== "agent" && row.speaker !== "patient") {
+      throw new Error(`Invalid speaker: ${String(row.speaker)}`);
+    }
+    if (typeof row.text !== "string" || !row.text.trim()) {
+      throw new Error("Empty turn text");
+    }
+    for (const key of Object.keys(row)) {
+      if (key !== "speaker" && key !== "text") {
+        throw new Error(`Generator turn has unexpected key: ${key}`);
+      }
+    }
+    turns.push({ speaker: row.speaker, text: row.text.trim() });
+  }
+  if (turns.length < 4) {
+    throw new Error("Too few turns");
+  }
+  return turns;
+}
+
+export async function generateCall(
+  record: ScenarioRecord,
+): Promise<{ turns: Turn[]; generator_model: string; prompt_variant_seed: number }> {
+  const config = loadConfig();
+  const system = personaPrompt(record.meta.seed);
+  const [lo, hi] = record.scenario.constraints.target_turns;
+  const content = await chatCompletion({
+    model: config.generator.model,
+    temperature: config.generator.temperature,
+    json: true,
+    max_tokens: 4096,
+    messages: [
+      { role: "system", content: system },
+      {
+        role: "user",
+        content: JSON.stringify({
+          scenario: record.scenario,
+          difficulty_instructions: difficultyInstructions(
+            record.scenario.difficulty,
+          ),
+          banned_phrases: BANNED_PHRASES,
+          output_schema: {
+            type: "object",
+            required: ["turns"],
+            additionalProperties: false,
+            properties: {
+              turns: {
+                type: "array",
+                minItems: lo,
+                maxItems: hi + 8,
+                items: {
+                  type: "object",
+                  required: ["speaker", "text"],
+                  additionalProperties: false,
+                  properties: {
+                    speaker: { enum: ["agent", "patient"] },
+                    text: { type: "string", minLength: 1 },
+                  },
+                },
+              },
+            },
+          },
+          instructions: [
+            "Return ONLY one JSON object matching output_schema.",
+            'Top-level keys must be exactly: ["turns"].',
+            `Aim for about ${lo}-${hi} turns (minimum ${lo}; longer is OK if natural).`,
+            "First turn should usually be the agent greeting.",
+            "Do not wrap the object in name/content fields.",
+            `Ending must match outcome=${record.scenario.outcome} and next_step=${record.scenario.required_next_step} in substance (do not print the label names).`,
+            "If waitlist/callback_needed: do not book a confirmed appointment slot.",
+          ],
+        }),
+      },
+    ],
+  });
+
+  const parsed = extractAndUnwrapJson(content);
+  const turns = normalizeTurns(parsed);
+  const banned = containsBanned(turns);
+  if (banned) {
+    throw new Error(`Banned phrase present: ${banned}`);
+  }
+
+  // Only enforce a substantiality floor. Upper bound is a soft target for variety.
+  if (turns.length < lo) {
+    throw new Error(
+      `Turn count ${turns.length} below minimum substantial length ${lo}`,
+    );
+  }
+  if (turns.length > hi) {
+    console.log(
+      `[generate] ${record.id} turn_count=${turns.length} above soft target ${hi} (allowed)`,
+    );
+  }
+
+  return {
+    turns,
+    generator_model: config.generator.model,
+    prompt_variant_seed: record.meta.seed,
+  };
+}

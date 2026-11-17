@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gecx.local/schemas/record.schema.json",
+  "title": "GECXPostCallRecord",
+  "type": "object",
+  "required": ["id", "split", "scenario", "transcript_clean", "transcript", "expected_output", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^HC-[0-9]{4,}$" },
+    "split": {
+      "type": "string",
+      "enum": ["train", "val", "test_iid", "test_novel", "pending"]
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "intent",
+        "sub_intent",
+        "secondary_intents",
+        "difficulty",
+        "caller_role",
+        "caller_mood_start",
+        "caller_mood_end",
+        "outcome",
+        "required_next_step",
+        "key_facts",
+        "constraints"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intent": { "type": "string" },
+        "sub_intent": { "type": "string" },
+        "secondary_intents": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "difficulty": { "type": "string" },
+        "caller_role": {
+          "type": "string",
+          "enum": ["patient", "caregiver", "family_member"]
+        },
+        "caller_mood_start": {
+          "type": "string",
+          "enum": ["positive", "neutral", "negative"]
+        },
+        "caller_mood_end": {
+          "type": "string",
+          "enum": ["positive", "neutral", "negative"]
+        },
+        "outcome": { "type": "string" },
+        "required_next_step": { "type": "string" },
+        "key_facts": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "constraints": {
+          "type": "object",
+          "required": ["target_turns", "clinic"],
+          "additionalProperties": true,
+          "properties": {
+            "target_turns": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "integer" }
+            },
+            "clinic": { "type": "string" }
+          }
+        }
+      }
+    },
+    "transcript_clean": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["speaker", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": { "type": "string", "enum": ["agent", "patient"] },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["speaker", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "speaker": { "type": "string", "enum": ["agent", "patient"] },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "expected_output": {
+      "type": "object",
+      "required": [
+        "intent",
+        "secondary_intents",
+        "summary",
+        "outcome",
+        "next_step",
+        "sentiment",
+        "disposition_code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intent": { "type": "string" },
+        "secondary_intents": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" },
+        "outcome": { "type": "string" },
+        "next_step": { "type": "string" },
+        "sentiment": { "type": "string" },
+        "disposition_code": { "type": "string" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "seed",
+        "generator_model",
+        "validator_model",
+        "prompt_version",
+        "noise_level",
+        "validation"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "template_id": { "type": "string" },
+        "seed": { "type": "integer" },
+        "generator_model": { "type": "string" },
+        "validator_model": { "type": "string" },
+        "prompt_version": { "type": "string" },
+        "noise_level": { "type": "string" },
+        "noise_log": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "validation": {
+          "type": "object",
+          "required": ["blind_match", "fidelity_pass", "attempts"],
+          "additionalProperties": true,
+          "properties": {
+            "blind_match": { "type": "boolean" },
+            "fidelity_pass": { "type": "boolean" },
+            "attempts": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    }
+  }
+}
