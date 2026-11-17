@@ -114,6 +114,15 @@ export async function generateCall(
             "Do not wrap the object in name/content fields.",
             `Ending must match outcome=${record.scenario.outcome} and next_step=${record.scenario.required_next_step} in substance (do not print the label names).`,
             "If waitlist/callback_needed: do not book a confirmed appointment slot.",
+            ...(record.scenario.difficulty === "incomplete_resolution"
+              ? [
+                  "incomplete_resolution lock: the primary request must still be unfinished when the call ends.",
+                  `If next_step is clarify_with_patient: last agent turns ask for missing info only — no nurse transfer, no provider review, no "we'll submit/send it".`,
+                  `If outcome is escalated: explicit supervisor/provider handoff; do not soften into a generic callback.`,
+                  `If outcome is callback_needed: promise a later clinic action without finishing the request now.`,
+                  `caller_mood_end=${record.scenario.caller_mood_end}: keep that ending tone.`,
+                ]
+              : []),
           ],
         }),
       },

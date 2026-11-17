@@ -25,3 +25,8 @@ Outcome lock (critical):
 - If outcome is escalated: supervisor/provider review handoff must happen (not just "we'll call you back").
 - If outcome is resolved: the issue is finished on this call with no pending clinic follow-up.
 - If outcome is patient_action_required: patient must still do something after hanging up.
+
+Incomplete resolution (when difficulty says so):
+- Do not finish the primary request on this call.
+- If next_step is clarify_with_patient: end on missing info from the caller — no escalation/transfer/provider review.
+- Keep escalated vs callback_needed distinct (handoff vs promised later action).

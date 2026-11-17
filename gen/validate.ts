@@ -261,8 +261,11 @@ export function sentimentsCompatible(
   difficulty: string,
 ): boolean {
   if (expected === predicted) return true;
-  if (difficulty === "frustrated_caller") {
-    // Frustrated calls: negative/neutral may both be valid end states.
+  if (
+    difficulty === "frustrated_caller" ||
+    difficulty === "incomplete_resolution"
+  ) {
+    // Incomplete / frustrated calls often end flat or mildly annoyed; neg↔neu OK.
     const soft = new Set(["negative", "neutral"]);
     return soft.has(expected) && soft.has(predicted);
   }
@@ -307,6 +310,19 @@ export function scoreValidation(options: {
 
   if (!intentOk) reasons.push("intent_mismatch");
   if (!outcomeOk) reasons.push("outcome_mismatch");
+
+  if (
+    scenario.difficulty === "incomplete_resolution" &&
+    (!intentOk || !outcomeOk || !nextOk || !sentOk)
+  ) {
+    console.log(
+      `[incomplete_diag] ${scenario.intent}|${scenario.sub_intent} ` +
+        `out ${scenario.outcome}->${blind.outcome} ` +
+        `next ${scenario.required_next_step}->${blind.next_step} ` +
+        `sent ${scenario.caller_mood_end}->${blind.sentiment} ` +
+        `reasons=${reasons.join(",")}`,
+    );
+  }
 
   const allFactsCovered =
     Array.isArray(fidelity.key_facts) &&

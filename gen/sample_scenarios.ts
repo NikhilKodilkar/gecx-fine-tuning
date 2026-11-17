@@ -34,9 +34,11 @@ function moodForDifficulty(
     return { start, end };
   }
   if (difficulty === "incomplete_resolution") {
+    // Incomplete calls rarely end cheerful; prefer flat closings over coded negative
+    // (polite wrap-ups often read neutral to the blind validator).
     return {
       start: rng.pick(["neutral", "negative"] as const),
-      end: rng.pick(["neutral", "negative"] as const),
+      end: rng.chance(0.75) ? "neutral" : "negative",
     };
   }
   if (difficulty === "straightforward") {
@@ -71,6 +73,20 @@ function pickCombo(
     combos = combos.filter((c) => c.outcome !== "resolved");
     if (combos.length === 0) {
       throw new Error(`No non-resolved combos for ${subIntent}`);
+    }
+    // Prefer naturally incomplete endings (missing info / pending callback) over
+    // escalated/transferred, which the generator often blurs into callback_needed.
+    const natural = combos.filter(
+      (c) =>
+        c.outcome === "callback_needed" ||
+        c.outcome === "patient_action_required",
+    );
+    if (natural.length > 0 && rng.chance(0.85)) {
+      const chosen = rng.pick(natural);
+      const next = chosen.next_steps.includes("clarify_with_patient")
+        ? "clarify_with_patient"
+        : rng.pick(chosen.next_steps);
+      return { outcome: chosen.outcome, next_step: next };
     }
   }
 

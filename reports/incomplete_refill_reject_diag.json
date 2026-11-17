@@ -1,0 +1,87 @@
+{
+    "cell":  "prescription_refill|incomplete_resolution",
+    "total":  51,
+    "accepted":  5,
+    "rejected":  46,
+    "reject_rate":  90.2,
+    "hypotheses":  [
+                       "H1: clarify_with_patient endings are realized as provider_review/route_to_nurse",
+                       "H2: escalated incomplete calls read as callback_needed or transferred",
+                       "H3: end mood negative often closes as neutral (soft-match does not allow neg↔neu for incomplete_resolution)"
+                   ],
+    "next_mismatches":  [
+                            {
+                                "count":  12,
+                                "pair":  "clarify_with_patient-\u003eprovider_review_required"
+                            },
+                            {
+                                "count":  4,
+                                "pair":  "clarify_with_patient-\u003eroute_to_nurse"
+                            },
+                            {
+                                "count":  2,
+                                "pair":  "clarify_with_patient-\u003ecall_patient_when_slot_opens"
+                            },
+                            {
+                                "count":  2,
+                                "pair":  "clarify_with_patient-\u003epatient_to_contact_insurer"
+                            },
+                            {
+                                "count":  2,
+                                "pair":  "submit_prior_auth-\u003eprovider_review_required"
+                            },
+                            {
+                                "count":  1,
+                                "pair":  "clarify_with_patient-\u003esend_refill_to_pharmacy"
+                            },
+                            {
+                                "count":  1,
+                                "pair":  "clarify_with_patient-\u003esubmit_prior_auth"
+                            },
+                            {
+                                "count":  1,
+                                "pair":  "submit_prior_auth-\u003eroute_to_nurse"
+                            }
+                        ],
+    "outcome_mismatches":  [
+                               {
+                                   "count":  8,
+                                   "pair":  "escalated-\u003ecallback_needed"
+                               },
+                               {
+                                   "count":  6,
+                                   "pair":  "escalated-\u003etransferred"
+                               },
+                               {
+                                   "count":  2,
+                                   "pair":  "patient_action_required-\u003ecallback_needed"
+                               },
+                               {
+                                   "count":  1,
+                                   "pair":  "escalated-\u003epatient_action_required"
+                               }
+                           ],
+    "sentiment_pairs":  [
+                            {
+                                "count":  21,
+                                "pair":  "negative-\u003eneutral"
+                            },
+                            {
+                                "count":  10,
+                                "pair":  "neutral-\u003eneutral"
+                            },
+                            {
+                                "count":  7,
+                                "pair":  "negative-\u003enegative"
+                            },
+                            {
+                                "count":  6,
+                                "pair":  "neutral-\u003epositive"
+                            },
+                            {
+                                "count":  2,
+                                "pair":  "neutral-\u003enegative"
+                            }
+                        ],
+    "would_accept_if_neg_neu_soft_only":  7
+}

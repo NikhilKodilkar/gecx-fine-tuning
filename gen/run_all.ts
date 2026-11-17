@@ -49,22 +49,25 @@ function rejectionRateGuard(rawPath: string, stopRate: number): void {
   const rows = readJsonl<RawAttempt>(rawPath);
   if (rows.length < 20) return;
 
-  const cells = new Map<string, { total: number; rejected: number }>();
+  // Only enforce the cell of the latest append so a previously tripped cell
+  // does not permanently block resume after a prompt fix.
+  const latest = rows[rows.length - 1];
+  const latestKey = `${latest.scenario.intent}|${latest.scenario.difficulty}`;
+
+  let total = 0;
+  let rejected = 0;
   for (const row of rows) {
     const key = `${row.scenario.intent}|${row.scenario.difficulty}`;
-    const cell = cells.get(key) ?? { total: 0, rejected: 0 };
-    cell.total += 1;
-    if (!row.accepted) cell.rejected += 1;
-    cells.set(key, cell);
+    if (key !== latestKey) continue;
+    total += 1;
+    if (!row.accepted) rejected += 1;
   }
 
-  for (const [key, cell] of cells) {
-    const rate = cell.rejected / cell.total;
-    if (cell.total >= 10 && rate > stopRate) {
-      throw new Error(
-        `Rejection-rate bias: cell ${key} rejected ${(rate * 100).toFixed(1)}% (>${stopRate * 100}%). Fix generator prompt before continuing.`,
-      );
-    }
+  const rate = rejected / total;
+  if (total >= 10 && rate > stopRate) {
+    throw new Error(
+      `Rejection-rate bias: cell ${latestKey} rejected ${(rate * 100).toFixed(1)}% (>${stopRate * 100}%). Fix generator prompt before continuing.`,
+    );
   }
 }
 

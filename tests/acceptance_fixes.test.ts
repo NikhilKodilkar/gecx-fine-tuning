@@ -4,6 +4,21 @@ import { sentimentsCompatible, scoreValidation } from "../gen/validate.js";
 import { summaryCoversFacts } from "../gen/write_summaries.js";
 import type { Scenario } from "../gen/lib/types.js";
 
+describe("incomplete_resolution sampling", () => {
+  it("prefers callback/patient_action over escalated for incomplete cells", () => {
+    const rows = sampleScenarios({ seed: 7, oversample: 0, limit: 500 }).filter(
+      (r) => r.scenario.difficulty === "incomplete_resolution",
+    );
+    expect(rows.length).toBeGreaterThan(20);
+    const natural = rows.filter(
+      (r) =>
+        r.scenario.outcome === "callback_needed" ||
+        r.scenario.outcome === "patient_action_required",
+    );
+    expect(natural.length / rows.length).toBeGreaterThan(0.7);
+  });
+});
+
 describe("prior_auth outcome bias", () => {
   it("mostly samples callback_needed for prior_auth_needed", () => {
     const rows = sampleScenarios({ seed: 42, oversample: 0, limit: 400 }).filter(
@@ -30,6 +45,18 @@ describe("sentiment compatibility", () => {
     expect(sentimentsCompatible("negative", "positive", "straightforward")).toBe(
       false,
     );
+  });
+
+  it("allows negative/neutral soft match for incomplete_resolution", () => {
+    expect(
+      sentimentsCompatible("negative", "neutral", "incomplete_resolution"),
+    ).toBe(true);
+    expect(
+      sentimentsCompatible("neutral", "negative", "incomplete_resolution"),
+    ).toBe(true);
+    expect(
+      sentimentsCompatible("negative", "positive", "incomplete_resolution"),
+    ).toBe(false);
   });
 
   it("does not hard-fail cooperative positive/neutral blind mismatch", () => {

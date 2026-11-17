@@ -12,7 +12,15 @@ export function difficultyInstructions(difficulty: string): string {
     case "multi_issue":
       return "Primary issue first, then caller briefly raises secondary issue(s) from secondary_intents. Primary intent remains the main thread.";
     case "incomplete_resolution":
-      return "Call ends before the issue is fixed (system down, needs provider, missing info). Do not fully resolve.";
+      return [
+        "Call ends before the issue is fixed. Do NOT complete the refill, booking, auth, or billing fix on this call.",
+        "Enact required_next_step in substance (do not speak the label):",
+        "- clarify_with_patient: end by asking the caller for missing info; do NOT escalate, transfer, or promise provider/nurse review.",
+        "- submit_prior_auth: prior auth is still pending/to be submitted later — not finished now.",
+        "- provider_review_required / route_to_nurse: explicit handoff only; primary issue still unresolved.",
+        "- send_refill_to_pharmacy: may be promised as a later send, but not confirmed as already completed.",
+        "Ending tone must match caller_mood_end (if negative, keep mild frustration; do not close cheerfully).",
+      ].join(" ");
     case "frustrated_caller":
       return "Caller is irritated: interruptions, repeated complaints. Ending mood must match caller_mood_end.";
     case "asr_errors":
