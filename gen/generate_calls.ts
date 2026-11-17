@@ -117,7 +117,8 @@ export async function generateCall(
             ...(record.scenario.difficulty === "incomplete_resolution"
               ? [
                   "incomplete_resolution lock: the primary request must still be unfinished when the call ends.",
-                  `If next_step is clarify_with_patient: last agent turns ask for missing info only — no nurse transfer, no provider review, no "we'll submit/send it".`,
+                  `If next_step is clarify_with_patient: the FINAL agent turn must ask the caller for a specific missing detail and wait — do not close with "none", pharmacy send, nurse transfer, or provider review.`,
+                  `If outcome is patient_action_required: the patient must leave with a clear to-do (call back with info, bring ID, contact insurer, etc.).`,
                   `If outcome is escalated: explicit supervisor/provider handoff; do not soften into a generic callback.`,
                   `If outcome is callback_needed: promise a later clinic action without finishing the request now.`,
                   `caller_mood_end=${record.scenario.caller_mood_end}: keep that ending tone.`,

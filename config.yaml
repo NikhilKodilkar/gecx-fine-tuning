@@ -27,6 +27,7 @@ local_option:
   enabled: false
   model: ''
 
-prompt_version: gen-v1
+prompt_version: gen-v1.1
 rejection_rate_stop: 0.90
 # Pilot note: raised from 0.30 so high-reject cells don't abort mid-run. Tighten after prompts improve.
+# gen-v1.1: incomplete_resolution refill prompt/sampling fixes; rejection guard is version-scoped.

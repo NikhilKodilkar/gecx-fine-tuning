@@ -49,8 +49,11 @@ function rejectionRateGuard(rawPath: string, stopRate: number): void {
   const rows = readJsonl<RawAttempt>(rawPath);
   if (rows.length < 20) return;
 
-  // Only enforce the cell of the latest append so a previously tripped cell
-  // does not permanently block resume after a prompt fix.
+  const config = loadConfig();
+  const currentPrompt = config.prompt_version;
+
+  // Only enforce the cell of the latest append, and only count attempts from the
+  // current prompt_version so pre-fix rejects do not permanently block resume.
   const latest = rows[rows.length - 1];
   const latestKey = `${latest.scenario.intent}|${latest.scenario.difficulty}`;
 
@@ -59,14 +62,17 @@ function rejectionRateGuard(rawPath: string, stopRate: number): void {
   for (const row of rows) {
     const key = `${row.scenario.intent}|${row.scenario.difficulty}`;
     if (key !== latestKey) continue;
+    if ((row.meta?.prompt_version ?? "") !== currentPrompt) continue;
     total += 1;
     if (!row.accepted) rejected += 1;
   }
 
+  if (total < 10) return;
+
   const rate = rejected / total;
-  if (total >= 10 && rate > stopRate) {
+  if (rate > stopRate) {
     throw new Error(
-      `Rejection-rate bias: cell ${latestKey} rejected ${(rate * 100).toFixed(1)}% (>${stopRate * 100}%). Fix generator prompt before continuing.`,
+      `Rejection-rate bias: cell ${latestKey} rejected ${(rate * 100).toFixed(1)}% (>${stopRate * 100}%) under ${currentPrompt}. Fix generator prompt before continuing.`,
     );
   }
 }
