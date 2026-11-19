@@ -1,0 +1,2237 @@
+[
+    {
+        "id":  "HC-0975",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "prescription_refill",
+                         "sub_intent":  "pharmacy_transfer",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "ambiguous_next_step",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "negative",
+                         "caller_mood_end":  "positive",
+                         "outcome":  "patient_action_required",
+                         "required_next_step":  "clarify_with_patient",
+                         "key_facts":  [
+                                           "Patient wants gabapentin transferred to a new pharmacy",
+                                           "New pharmacy is Lakeview Rx",
+                                           "Clinic is Brightpath Community Clinic",
+                                           "Provider is Dr. Dickens"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Brightpath Community Clinic",
+                                             "payer":  "Blue Peak Coverage",
+                                             "medication":  "gabapentin",
+                                             "provider":  "Dr. Dickens",
+                                             "amount":  "$351.24",
+                                             "date":  "Tuesday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks for calling Brightpath Community Clinic, this is Marcus. What can I do for you?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, hi. I\u0027m trying to get my gabapentin refill moved to a different pharmacy and honestly I\u0027ve been getting the runaround."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Sorry to hear that. Let me pull up your chart. Can I get your full name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s Dana Whitfield. Date of birth, uh, March 4th, 1981."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks, Dana. I see you here. So you want the gabapentin sent somewhere new — which pharmacy?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Lakeview Rx. It\u0027s the one closer to my apartment."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it. And the prescriber on file is Dr. Dickens, correct?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes, Dr. Dickens. That\u0027s the one."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay. Hm, so I can see the last fill went out Tuesday and it looks like there was a charge of $351.24 on it. Was that through Blue Peak Coverage?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, Blue Peak. That\u0027s part of why I\u0027m calling — I want to make sure the transfer doesn\u0027t mess anything up."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I hear you. So here\u0027s the thing — I can note the new pharmacy, but I\u0027m not totally sure I\u0027m the one who sends the transfer request or if that has to go through Dr. Dickens\u0027s office first."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So who do I actually need to talk to? Because last time I called, they told me the pharmacy handles it, and the pharmacy told me the clinic handles it."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yeah, that\u0027s the frustrating part. Let me look... okay, it looks like it could be either the nursing line or the front desk, depending on whether Dr. Dickens wants to review it first."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "And nobody can just tell me which one?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I wish I could give you a straight answer. I can put a note in the chart that you want it moved to Lakeview Rx, but I don\u0027t want to promise it\u0027ll get sent today."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So what am I supposed to do — just wait and hope?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Not exactly. The note will be there, but you may also want to call the pharmacy to see if they can request the transfer directly from Dr. Dickens\u0027s office."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, so I\u0027m calling Lakeview Rx, and if that doesn\u0027t work, I call back here?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That\u0027s probably the safest bet. If Lakeview can\u0027t do it, ask for the nursing line here and mention Dr. Dickens and the gabapentin transfer."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Alright. I mean, I still don\u0027t love that I have to chase it, but at least I know the next steps now. Thanks."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You\u0027re welcome, Dana. Sorry it\u0027s not more clear-cut. Take care."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks for calling Brightpath Community Clinic, this is Marcus. What can I do for you?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, hi. I\u0027m trying to get my gabapentin refill moved to a different pharmacy and honestly I\u0027ve been getting the runaround."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Sorry to hear that. Let me pull up your chart. Can I get your full name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "ah It\u0027s Dana Whitfield. Date of birth, uh, March 4th, 1981."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks, Dana. I see you here. So you want the gabapentin sent somewhere new — which pharmacy?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Lakeview Rx. It\u0027s the one closer to my apartment."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it. And the prescriber on file is Dr. Dickens, correct?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes, Dr. Dickens. That\u0027s the one."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay. Hm, so I can see the last fill went out Tuesday and it looks like there was a charge of $351.24 on it. Was that through Blue Peak Coverage?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, Blue Peak. That\u0027s part of why I\u0027m calling — I want to make sure the transfer doesn\u0027t mess anything up."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I hear you. So here\u0027s the thing — I can note the new pharmacy, but I\u0027m not totally sure I\u0027m the one who sends the transfer request or if that has to go through Dr. Dickens\u0027s office first."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So who do I actually need to talk to? Because last time I called, they told me the pharmacy handles it, and the pharmacy told me the clinic handles it."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yeah, that\u0027s the frustrating part. Let me look... okay, it looks like it could be either the nursing line or the front desk, depending on whether Dr. Dickens wants to review it first."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "And nobody can just tell me which one?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I wish I could give you a straight answer. I can put a note in the chart that you want it moved to Lakeview Rx, but I don\u0027t want to promise it\u0027ll get sent today."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So what am I supposed to do — just wait and hope?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Not exactly. The note will be there, but you may also want to call the pharmacy to see if they can request the transfer directly from Dr. Dickens\u0027s office."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, so I\u0027m calling Lakeview Rx, and if that doesn\u0027t work, I call back here?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That\u0027s probably the safest bet. If Lakeview can\u0027t do it, ask for the nursing line here and mention Dr. Dickens and the gabapentin transfer."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Alright. I mean, I still don\u0027t love that I have to chase it, but at least I know the next steps now. Thanks."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You\u0027re welcome, Dana. Sorry it\u0027s not more clear-cut. Take care."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "prescription_refill",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient contacted Brightpath Community Clinic to request that their gabapentin prescription be transferred to a new pharmacy, Lakeview Rx. The prescriber on file is Dr. Dickens, and it was not confirmed whether the transfer must go through Dr. Dickens's office first. The patient was advised to ask Lakeview Rx to request the transfer and, if that fails, to call the clinic nursing line and mention Dr. Dickens and the gabapentin transfer.",
+                                "outcome":  "patient_action_required",
+                                "next_step":  "clarify_with_patient",
+                                "sentiment":  "positive",
+                                "disposition_code":  "RX_PATIENT_ACTION_REQUIRED"
+                            },
+        "meta":  {
+                     "template_id":  "prescription-pharmacy_transfer-ambiguous_next_step-016",
+                     "seed":  784336386,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1.1",
+                     "noise_level":  "light",
+                     "noise_log":  [
+                                       {
+                                           "type":  "filler",
+                                           "from":  "",
+                                           "to":  "ah",
+                                           "turn_index":  3
+                                       }
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+                                                                  "soft:next_step_mismatch",
+                                                                  "soft:sentiment_mismatch"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "prescription_refill",
+                                                                 "outcome":  "patient_action_required",
+                                                                 "next_step":  "none",
+                                                                 "sentiment":  "neutral"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:next_step_mismatch",
+                                  "soft:sentiment_mismatch"
+                              ]
+    },
+    {
+        "id":  "HC-0468",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "appointment_scheduling",
+                         "sub_intent":  "cancel",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "ambiguous_next_step",
+                         "caller_role":  "caregiver",
+                         "caller_mood_start":  "positive",
+                         "caller_mood_end":  "positive",
+                         "outcome":  "patient_action_required",
+                         "required_next_step":  "clarify_with_patient",
+                         "key_facts":  [
+                                           "Patient wants to cancel appointment with Dr. Maggio",
+                                           "Appointment was scheduled for Thursday",
+                                           "Clinic is Willow Bend Medical Group",
+                                           "No replacement appointment was requested"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Willow Bend Medical Group",
+                                             "payer":  "Blue Peak Coverage",
+                                             "medication":  "levothyroxine",
+                                             "provider":  "Dr. Maggio",
+                                             "amount":  "$34.08",
+                                             "date":  "Thursday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks for calling Willow Bend Medical Group, this is Renee. How can I help you?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi Renee, um, I\u0027m calling for my mom — she\u0027s a patient there. I need to cancel her appointment with Dr. Maggio."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, I can help with that. Let me pull up her chart. Can you give me her full name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, it\u0027s, uh, Ruth Delgado. Her birthday is March 4th, 1953."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it, and I\u0027m seeing the visit with Dr. Maggio on Thursday. Before I change anything, can you confirm the phone number on file?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Uh, let me think — it should end in 4471. That\u0027s her cell."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That matches. So this is the Thursday afternoon slot with Dr. Maggio. Just so you know, there\u0027s a $34.08 balance showing on the account — I can note it but it won\u0027t affect the cancellation."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Oh, okay. That\u0027s fine, we can deal with that later. She just wants to cancel. She doesn\u0027t want to reschedule right now."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "No problem, I\u0027m not booking anything new. Let me put in the cancellation... okay, the Thursday visit is cancelled. She\u0027ll get a confirmation text in a few minutes."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Great, thank you. Uh, one thing — she was also asking about her levothyroxine refill. Would that be something I handle through you, or does she need to call the pharmacy?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That\u0027s a bit outside what I can do from the front desk. If it\u0027s a refill request, the pharmacy usually sends it over, but if she\u0027s out of refills, Dr. Maggio\u0027s nurse handles those. I can\u0027t say for sure which one applies without knowing the prescription details."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hmm, I\u0027m not sure either. She just said she\u0027s almost out."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, so I\u0027d say either have her call the pharmacy to see if refills remain, or reach out to the nurse line here. Honestly I\u0027m not certain which one you\u0027d need first — it kind of depends on what the pharmacy says."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Alright, so should I just check with her and then figure out who to call?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That would probably be the way to go. I don\u0027t want to send you in the wrong direction, and I can\u0027t confirm the refill status from my end. So check with your mom first, then the pharmacy or the nurse line."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, that makes sense. Thanks for cancelling the Thursday appointment, Renee."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You\u0027re welcome. And hey, if anything comes up with the refill situation, feel free to call back. Take care."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Will do. Bye now."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks for calling Willow Bend Medical Group, this is Renee. How can I help you?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi Renee, um, I\u0027m calling for my mom — she\u0027s a patient there. I need to cancel her appointment with Dr. Maggio."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, I can help with that. Let me pull up her chart. Can you give me her full name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, it\u0027s, uh, Ruth Delgado. Her birthday is March 4th, 1953."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it, and I\u0027m seeing the visit with Dr. Maggio on Thursday. Before I change anything, can you confirm the phone number on file?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Uh, let me think — it should end in 4471. That\u0027s her cell."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That matches. So this is the Thursday afternoon slot with Dr. Maggio. Just so you know, there\u0027s a $34.08 balance showing on the account — I can note it but it won\u0027t affect the cancellation."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Oh, okay. That\u0027s fine, we can deal with that later. She just wants cancel. She doesn\u0027t want to reschedule right now."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "No problem, I\u0027m not booking anything new. Let me put in the cancellation... okay, the Thursday visit is cancelled. She\u0027ll get a confirmation text in a few minutes."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Great, thank you. Uh, one thing — she was also asking about her levothyroxine refill. Would that be something I handle through you, or does she need to call the pharmacy?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That\u0027s a bit outside what I can do from the front desk. If it\u0027s a refill request, the pharmacy usually sends it over, but if she\u0027s out of refills, Dr. Maggio\u0027s nurse handles those. I can\u0027t say for sure which one applies without knowing the prescription details."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hmm, I\u0027m not sure either. She just said she\u0027s almost out."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, so I\u0027d say either have her call the pharmacy to see if refills remain, or reach out to the nurse line here. Honestly I\u0027m not certain which one you\u0027d need first — it kind of depends on what the pharmacy says."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Alright, so should I just check with her and then figure out who to call?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That would probably be the way to go. I don\u0027t want to send you in the wrong direction, and I can\u0027t confirm the refill status from my end. So check with your mom first, then the pharmacy or the nurse line."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, that makes sense. Thanks for cancelling the Thursday appointment, Renee."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You\u0027re welcome. And hey, if anything comes up with the refill situation, feel free to call back. Take care."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Will do. Bye now."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "appointment_scheduling",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient contacted Willow Bend Medical Group to cancel their appointment with Dr. Maggio, which was scheduled for Thursday. No replacement appointment was requested. The patient\u0027s Blue Peak Coverage and levothyroxine were noted in the context of the call.",
+                                "outcome":  "patient_action_required",
+                                "next_step":  "clarify_with_patient",
+                                "sentiment":  "positive",
+                                "disposition_code":  "APPT_PATIENT_ACTION_REQUIRED"
+                            },
+        "meta":  {
+                     "template_id":  "appointment-cancel-ambiguous_next_step-004",
+                     "seed":  1620153309,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "light",
+                     "noise_log":  [
+                                       {
+                                           "type":  "drop",
+                                           "from":  "to",
+                                           "to":  "",
+                                           "turn_index":  7
+                                       }
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  2,
+                                        "rejection_reasons":  [
+
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "appointment_scheduling",
+                                                                 "outcome":  "patient_action_required",
+                                                                 "next_step":  "clarify_with_patient",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+
+                              ]
+    },
+    {
+        "id":  "HC-1174",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "billing",
+                         "sub_intent":  "balance_inquiry",
+                         "secondary_intents":  [
+                                                   "insurance",
+                                                   "referral"
+                                               ],
+                         "difficulty":  "multi_issue",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "neutral",
+                         "outcome":  "resolved",
+                         "required_next_step":  "send_itemized_statement",
+                         "key_facts":  [
+                                           "Patient asked about an outstanding balance of $302.35",
+                                           "Clinic is Willow Bend Medical Group",
+                                           "Statement date referenced was Thursday",
+                                           "Payer listed was Blue Peak Coverage",
+                                           "Caller date of birth on file is 1981-09-15"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Willow Bend Medical Group",
+                                             "payer":  "Blue Peak Coverage",
+                                             "medication":  "gabapentin",
+                                             "provider":  "Dr. Bode",
+                                             "amount":  "$302.35",
+                                             "date":  "Thursday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Willow Bend Medical Group, this is Renee. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I got a statement and I\u0027m confused about a balance. It says I owe $302.35."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Let me pull that up. Date of birth, please?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "September 15, 1981."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Mm-hm. I see the statement dated Thursday. The payer on file is Blue Peak Coverage, and the $302.35 is patient responsibility."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Patient responsibility? I thought Blue Peak covered everything. Can I get an itemized statement?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yes. I can send that to the address we have. One moment — let me verify the charges."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sure. Also, while I\u0027m on the phone, is there anything wrong with my referral for Dr. Bode? I need a refill of gabapentin and want to make sure it\u0027s covered."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Let me check that too. The referral for Dr. Bode is active and the gabapentin is covered under your plan."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, good. But I still want the itemized statement for the $302.35."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Of course. I\u0027ll mail it today to the address on file. You should get it in a few business days."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "That works. Thanks."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You\u0027re welcome. Have a good one."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Willow Bend Medical Group, this is Renee. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I got a statement and I\u0027m confused about a balance. It says I owe $302.35."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Let me pull that up. Date of birth, please?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "September 15, 1981."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Mm-hm. I see the statement dated Thursday. The payer on file is Blue Peak Coverage, and the $302.35 is patient responsibility."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Patient responsibility? I thought Blue Peak covered everything. Can I get an itemized statement?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yes. I can send that to the address we have. One moment — let me verify the charges."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sure. Also, while I\u0027m on the phone, is there anything wrong with my referral for Dr. Bode? I need a refill of gabapentin and want to make sure it\u0027s covered."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Let me check that too. The referral for Dr. Bode is active and the gabapentin is covered under your plan."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, good. But I still want the itemized statement for the $302.35."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Of course. I\u0027ll mail it today to the address on file. You should get it in a few business days."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "That works. Thanks."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You\u0027re welcome. Have a good one."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "billing",
+                                "secondary_intents":  [
+                                                          "insurance",
+                                                          "referral"
+                                                      ],
+                                "summary":  "A patient with a date of birth on file of 1981-09-15 called Willow Bend Medical Group about a $302.35 balance on a Thursday statement, which the agent explained is patient responsibility under Blue Peak Coverage. The patient also asked about the referral for Dr. Bode and gabapentin coverage, and the agent confirmed both are active. The agent will mail an itemized statement today to the address on file, and both issues were resolved.",
+                                "outcome":  "resolved",
+                                "next_step":  "send_itemized_statement",
+                                "sentiment":  "neutral",
+                                "disposition_code":  "BILL_RESOLVED"
+                            },
+        "meta":  {
+                     "template_id":  "billing-balance_inquiry-multi_issue-001",
+                     "seed":  47897732,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1.1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "billing",
+                                                                 "outcome":  "resolved",
+                                                                 "next_step":  "send_itemized_statement",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    },
+    {
+        "id":  "HC-0586",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "prescription_refill",
+                         "sub_intent":  "refill_too_soon",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "straightforward",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "neutral",
+                         "outcome":  "transferred",
+                         "required_next_step":  "route_to_nurse",
+                         "key_facts":  [
+                                           "Patient asked for albuterol refill too soon",
+                                           "Last fill was recent according to the clinic record",
+                                           "Clinic is Silver Oak Walk-In",
+                                           "Pharmacy named was Greenleaf Drugstore"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Silver Oak Walk-In",
+                                             "payer":  "Blue Peak Coverage",
+                                             "medication":  "albuterol",
+                                             "provider":  "Dr. Hammes-Bechtelar",
+                                             "amount":  "$510.71",
+                                             "date":  "Monday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Silver Oak Walk-In, this is Dana. How can I help you?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I need a refill on my albuterol inhaler. Can you send it to my pharmacy?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I can look into that. What\u0027s your name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s Marcus Whitfield, date of birth 4/12/1988."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks, Marcus. Let me pull up your chart. Which pharmacy do you use?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Greenleaf Drugstore over on 5th."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it. And the medication is albuterol — the rescue inhaler, correct?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes, the regular albuterol inhaler. I\u0027m running low and need it before the weekend."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I\u0027m checking your fill history now... It looks like your last albuterol fill was quite recent, so this request may be too soon for another refill under your plan."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Oh. I didn\u0027t realize. I\u0027ve been using it more because of the pollen, so I went through it faster than usual."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That happens. Since it\u0027s too soon, I can\u0027t just send it through automatically. I want to make sure Dr. Hammes-Bechtelar reviews this before anything is sent."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay. Is there anything I need to do on my end?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Not right now. I\u0027m going to route you to our nurse line so they can review the request with Dr. Hammes-Bechtelar and sort out the refill timing. Let me transfer you now — please stay on the line."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sounds good. Thanks for checking."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Of course. One moment while I connect you to the nurse. Transferring now."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Silver Oak Walk-In, this is Dana. How can I help you?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I need a refill on my albuterol inhaler. Can you send it to my pharmacy?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I can look into that. What\u0027s your name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s Marcus Whitfield, date of birth 4/12/1988."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks, Marcus. Let me pull up your chart. Which pharmacy do you use?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Greenleaf Drugstore over on 5th."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it. And the medication is albuterol — the rescue inhaler, correct?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes, the regular albuterol inhaler. I\u0027m running low and need it before the weekend."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I\u0027m checking your fill history now... It looks like your last albuterol fill was quite recent, so this request may be too soon for another refill under your plan."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Oh. I didn\u0027t realize. I\u0027ve been using it more because of the pollen, so I went through it faster than usual."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That happens. Since it\u0027s too soon, I can\u0027t just send it through automatically. I want to make sure Dr. Hammes-Bechtelar reviews this before anything is sent."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay. Is there anything I need to do on my end?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Not right now. I\u0027m going to route you to our nurse line so they can review the request with Dr. Hammes-Bechtelar and sort out the refill timing. Let me transfer you now — please stay on the line."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sounds good. Thanks for checking."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Of course. One moment while I connect you to the nurse. Transferring now."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "prescription_refill",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient called Silver Oak Walk-In requesting an albuterol refill, but the clinic record showed the last fill was too recent to authorize another. The patient mentioned Greenleaf Drugstore as their pharmacy. The call was handled with Dr. Hammes-Bechtelar and Blue Peak Coverage noted.",
+                                "outcome":  "transferred",
+                                "next_step":  "route_to_nurse",
+                                "sentiment":  "neutral",
+                                "disposition_code":  "RX_TRANSFERRED"
+                            },
+        "meta":  {
+                     "template_id":  "prescription-refill_too_soon-straightforward-007",
+                     "seed":  1490202567,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "prescription_refill",
+                                                                 "outcome":  "transferred",
+                                                                 "next_step":  "route_to_nurse",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    },
+    {
+        "id":  "HC-0167",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "appointment_scheduling",
+                         "sub_intent":  "waitlist",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "straightforward",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "neutral",
+                         "outcome":  "callback_needed",
+                         "required_next_step":  "call_patient_when_slot_opens",
+                         "key_facts":  [
+                                           "Patient requested Thursday with Dr. Schowalter",
+                                           "Thursday is fully booked",
+                                           "Patient was added to the cancellation callback list",
+                                           "Clinic is Riverstone Family Practice",
+                                           "Caller date of birth on file is 1977-05-29"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Riverstone Family Practice",
+                                             "payer":  "Summit Care Insurance",
+                                             "medication":  "levothyroxine",
+                                             "provider":  "Dr. Schowalter",
+                                             "amount":  "$136.88",
+                                             "date":  "Thursday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks for calling Riverstone Family Practice, this is Dana. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I\u0027m trying to get an appointment with Dr. Schowalter. I was hoping for this Thursday if possible."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Sure, let me take a look. Can I get your name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s Marcus Bell, date of birth May 29, 1977."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks, Marcus. Let me check Dr. Schowalter\u0027s Thursday schedule."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, appreciate it."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "So Thursday is completely booked for Dr. Schowalter, unfortunately. There\u0027s nothing open that day."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Ah, that\u0027s a bummer. I was really hoping for Thursday. Any chance something might free up?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "There\u0027s always a chance with cancellations. I can add you to our cancellation callback list so we reach out the moment a Thursday slot opens."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "That would be great, yes please."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Done. And just so I have it noted, is this for a general visit or something specific?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Just a follow-up on my levothyroxine, nothing urgent."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it. And you\u0027re using Summit Care Insurance, correct?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes, Summit Care."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Perfect. You\u0027re on the list now, and we\u0027ll call you if a Thursday opening comes up with Dr. Schowalter."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sounds good. Thanks for your help."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You\u0027re welcome, Marcus. Have a good one."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks for calling Riverstone Family Practice, this is Dana. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I\u0027m trying to get an appointment with Dr. Schowalter. I was hoping for this Thursday if possible."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Sure, let me take a look. Can I get your name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s Marcus Bell, date of birth May 29, 1977."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks, Marcus. Let me check Dr. Schowalter\u0027s Thursday schedule."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, appreciate it."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "So Thursday is completely booked for Dr. Schowalter, unfortunately. There\u0027s nothing open that day."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Ah, that\u0027s a bummer. I was really hoping for Thursday. Any chance something might free up?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "There\u0027s always a chance with cancellations. I can add you to our cancellation callback list so we reach out the moment a Thursday slot opens."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "That would be great, yes please."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Done. And just so I have it noted, is this for a general visit or something specific?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Just a follow-up on my levothyroxine, nothing urgent."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it. And you\u0027re using Summit Care Insurance, correct?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes, Summit Care."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Perfect. You\u0027re on the list now, and we\u0027ll call you if a Thursday opening comes up with Dr. Schowalter."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sounds good. Thanks for your help."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You\u0027re welcome, Marcus. Have a good one."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "appointment_scheduling",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient called Riverstone Family Practice to request a Thursday appointment with Dr. Schowalter, but Thursday was fully booked. The patient was added to the cancellation callback list, and the caller\u0027s date of birth on file is 1977-05-29.",
+                                "outcome":  "callback_needed",
+                                "next_step":  "call_patient_when_slot_opens",
+                                "sentiment":  "neutral",
+                                "disposition_code":  "APPT_CALLBACK_NEEDED"
+                            },
+        "meta":  {
+                     "template_id":  "appointment-waitlist-straightforward-017",
+                     "seed":  627590628,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "appointment_scheduling",
+                                                                 "outcome":  "callback_needed",
+                                                                 "next_step":  "call_patient_when_slot_opens",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    },
+    {
+        "id":  "HC-0843",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "prescription_refill",
+                         "sub_intent":  "pharmacy_transfer",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "frustrated_caller",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "negative",
+                         "outcome":  "patient_action_required",
+                         "required_next_step":  "clarify_with_patient",
+                         "key_facts":  [
+                                           "Patient wants albuterol transferred to a new pharmacy",
+                                           "New pharmacy is Lakeview Rx",
+                                           "Clinic is Brightpath Community Clinic",
+                                           "Provider is Dr. Collier"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Brightpath Community Clinic",
+                                             "payer":  "Evergreen Mutual Health",
+                                             "medication":  "albuterol",
+                                             "provider":  "Dr. Collier",
+                                             "amount":  "$432.49",
+                                             "date":  "Tuesday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks for calling Brightpath Community Clinic, this is Renee. What can I help you with?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, hi. I need my albuterol moved to a different pharmacy. I\u0027ve been trying to get this done for like a week."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, I can look into that. Can I get your name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s Dana Whitfield. Date of birth is 4/12/1990."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thank you, Dana. Let me pull up the chart. One moment. Okay, I see the albuterol from Dr. Collier. You want it sent somewhere new?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes. Lakeview Rx. Not the one it\u0027s at now. I already told someone this last Tuesday and nothing happened."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I\u0027m sorry about that. Let me just check the details before I send anything over. Can you confirm the spelling of the new pharmacy?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Lakeview. L-A-K-E-V-I-E-W. Rx. How many times do I have to say it?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it, thank you. And just so I\u0027m looking at the right thing, is this the inhaler you picked up last month?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "I don\u0027t know what I picked up last month, I just know I need it at Lakeview now. Why is this so hard?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I hear you. The thing is, I need to know which albuterol — there\u0027s a rescue inhaler and a nebulizer solution, and they go to different places. Do you remember which one Dr. Collier prescribed?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s the inhaler. The blue one. I\u0027ve had it forever."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay. And is Lakeview Rx in the same town, or a different one? Sometimes the system needs the location."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Same town. It\u0027s on the corner by the grocery store. I don\u0027t have the address on me."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That\u0027s okay. I can\u0027t submit the transfer without the full pharmacy address or NPI, though. Without that it\u0027ll just bounce back."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So you\u0027re telling me I have to go find an address before you\u0027ll do anything? This is ridiculous. I\u0027ve been on hold for twenty minutes."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I understand the frustration. If you can get me the address or the pharmacy\u0027s phone number, I can send it over right away. Otherwise it won\u0027t go through."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Fine. I\u0027ll call them and get the address. Then what, I have to call you back?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yes, call us back with that and we\u0027ll get the transfer submitted to Lakeview Rx for Dr. Collier\u0027s albuterol. Anything else I can check while you\u0027re on the line?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "No. I\u0027ll call back. Again."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Sounds good. Sorry for the runaround, Dana. Have a good one."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks for calling Brightpath Community Clinic, this is Renee. What can I help you with?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, hi. I need my albuterol moved to a different pharmacy. I\u0027ve been trying to get this done for like a week."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, I can look into that. Can I get your name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s Dana Whitfield. Date of birth is 4/12/1990."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thank you, Dana. Let me pull up the chart. One moment. Okay, I see the albuterol from Dr. Collier. You want it sent somewhere new?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes. Lakeview Rx. Not the one it\u0027s at now. I already told someone this last Tuesday and nothing happened."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I\u0027m sorry about that. Let me just check the details before I send anything over. Can you confirm the spelling of the new pharmacy?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Lakeview L-A-K-E-V-I-E-W Rx How many times do I have to say it"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it, thank you. And just so I\u0027m looking at the right thing, is this the inhaler you picked up last month?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "I don\u0027t know what I picked up last month, I just know I need it at Lakeview now. Why is this so hard?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I hear you. The thing is, I need to know which albuterol — there\u0027s a rescue inhaler and a nebulizer solution, and they go to different places. Do you remember which one Dr. Collier prescribed?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s the inhaler. The blue one. I\u0027ve had it forever."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay. And is Lakeview Rx in the same town, or a different one? Sometimes the system needs the location."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Same town. It\u0027s on the corner by the grocery store. I don\u0027t have the address on me."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That\u0027s okay. I can\u0027t submit the transfer without the full pharmacy address or NPI, though. Without that it\u0027ll just bounce back."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So you\u0027re telling me I have to go find an address before you\u0027ll do anything? This is ridiculous. I\u0027ve been on hold for twenty minutes."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I understand the frustration. If you can get me the address or the pharmacy\u0027s phone number, I can send it over right away. Otherwise it won\u0027t go through."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Fine. I\u0027ll call them and get the address. Then what, I have to call you back?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yes, call us back with that and we\u0027ll get the transfer submitted to Lakeview Rx for Dr. Collier\u0027s albuterol. Anything else I can check while you\u0027re on the line?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "No. I\u0027ll call back. Again."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Sounds good. Sorry for the runaround, Dana. Have a good one."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "prescription_refill",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient contacted Brightpath Community Clinic to request that their albuterol prescription be transferred to a new pharmacy, Lakeview Rx. The patient\u0027s provider is Dr. Collier, and their payer is Evergreen Mutual Health.",
+                                "outcome":  "patient_action_required",
+                                "next_step":  "clarify_with_patient",
+                                "sentiment":  "negative",
+                                "disposition_code":  "RX_PATIENT_ACTION_REQUIRED"
+                            },
+        "meta":  {
+                     "template_id":  "prescription-pharmacy_transfer-frustrated_caller-009",
+                     "seed":  205284905,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1.1",
+                     "noise_level":  "light",
+                     "noise_log":  [
+                                       {
+                                           "type":  "punct",
+                                           "from":  "punct",
+                                           "to":  "stripped",
+                                           "turn_index":  7
+                                       }
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "prescription_refill",
+                                                                 "outcome":  "patient_action_required",
+                                                                 "next_step":  "clarify_with_patient",
+                                                                 "sentiment":  "negative"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+
+                              ]
+    },
+    {
+        "id":  "HC-0295",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "appointment_scheduling",
+                         "sub_intent":  "waitlist",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "incomplete_resolution",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "neutral",
+                         "outcome":  "callback_needed",
+                         "required_next_step":  "call_patient_when_slot_opens",
+                         "key_facts":  [
+                                           "Patient requested Monday with Dr. Huel",
+                                           "Monday is fully booked",
+                                           "Patient was added to the cancellation callback list",
+                                           "Clinic is Willow Bend Medical Group"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Willow Bend Medical Group",
+                                             "payer":  "Northstar Health Plan",
+                                             "medication":  "lisinopril",
+                                             "provider":  "Dr. Huel",
+                                             "amount":  "$551.94",
+                                             "date":  "Monday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Willow Bend Medical Group, this is Dana. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I\u0027d like to book an appointment with Dr. Huel for Monday if possible."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Let me check Dr. Huel\u0027s Monday schedule. One moment. ... Mm-hm, unfortunately Monday is fully booked for Dr. Huel."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Oh, that\u0027s the only day that works for me this week. Is there anything else?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I can add you to our cancellation callback list. If a Monday slot opens up, we\u0027d call you right away."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, that sounds good. Do I need to give you any details?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yes, I\u0027ll need your name, date of birth, and insurance. Also, what\u0027s the reason for the visit?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s for a blood pressure check. I take lisinopril and need a refill soon."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it. And your insurance?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Northstar Health Plan."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks. One moment while I pull up your chart. ... Hmm, I\u0027m seeing a balance of $551.94 on your account. That may need to be addressed before scheduling."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "I wasn\u0027t aware of that. Can I still be on the callback list?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Let me check with billing. I\u0027ll put you on the list for now, but please expect a call from our billing team about that balance."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Alright, so someone will call me if a Monday slot opens?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yes, we\u0027ll call you when a slot opens. And billing will reach out separately. Is this the best number?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes, this number is fine."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Great, you\u0027re on the cancellation callback list. We\u0027ll be in touch. Have a good day."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Thanks, bye."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Willow Bend Medical Group, this is Dana. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I\u0027d like to book an appointment with Dr. Huel for Monday if possible."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Let me check Dr. Huel\u0027s Monday schedule. One moment. ... Mm-hm, unfortunately Monday is fully booked for Dr. Huel."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Oh, that\u0027s the only day that works for me this week. Is there anything else?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I can add you to our cancellation callback list. If a Monday slot opens up, we\u0027d call you right away."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, that sounds good. Do I need to give you any details?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yes, I\u0027ll need your name, date of birth, and insurance. Also, what\u0027s the reason for the visit?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s for a blood pressure check. I take lisinopril and need a refill soon."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it. And your insurance?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Northstar Health Plan."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks. One moment while I pull up your chart. ... Hmm, I\u0027m seeing a balance of $551.94 on your account. That may need to be addressed before scheduling."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "I wasn\u0027t aware of that. Can I still be on the callback list?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Let me check with billing. I\u0027ll put you on the list for now, but please expect a call from our billing team about that balance."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Alright, so someone will call me if a Monday slot opens?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yes, we\u0027ll call you when a slot opens. And billing will reach out separately. Is this the best number?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes, this number is fine."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Great, you\u0027re on the cancellation callback list. We\u0027ll be in touch. Have a good day."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Thanks, bye."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "appointment_scheduling",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient called Willow Bend Medical Group to request a Monday appointment with Dr. Huel, but Monday is fully booked. The patient was added to the cancellation callback list. The call also involved Northstar Health Plan and lisinopril.",
+                                "outcome":  "callback_needed",
+                                "next_step":  "call_patient_when_slot_opens",
+                                "sentiment":  "neutral",
+                                "disposition_code":  "APPT_CALLBACK_NEEDED"
+                            },
+        "meta":  {
+                     "template_id":  "appointment-waitlist-incomplete_resolution-003",
+                     "seed":  1870695347,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  2,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "appointment_scheduling",
+                                                                 "outcome":  "callback_needed",
+                                                                 "next_step":  "call_patient_when_slot_opens",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    },
+    {
+        "id":  "HC-1431",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "billing",
+                         "sub_intent":  "balance_inquiry",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "ambiguous_next_step",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "negative",
+                         "outcome":  "callback_needed",
+                         "required_next_step":  "clarify_with_patient",
+                         "key_facts":  [
+                                           "Patient asked about an outstanding balance of $271.33",
+                                           "Clinic is Brightpath Community Clinic",
+                                           "Statement date referenced was Thursday",
+                                           "Payer listed was Summit Care Insurance"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Brightpath Community Clinic",
+                                             "payer":  "Summit Care Insurance",
+                                             "medication":  "amlodipine",
+                                             "provider":  "Dr. Considine",
+                                             "amount":  "$271.33",
+                                             "date":  "Thursday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks for calling Brightpath Community Clinic, this is Renee. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I got a statement and I\u0027m trying to figure out why I owe $271.33. It says the statement date was Thursday, and it lists Summit Care Insurance as my payer."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, let me pull that up. Can you give me your name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sure, it\u0027s Marcus Bell, 4/12/1981."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks, Marcus. I see the balance of $271.33 on the account. It looks like Summit Care processed part of the visit but there\u0027s a remaining patient responsibility."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "That\u0027s what I don\u0027t get. I thought Summit Care was supposed to cover that visit. Is this for the amlodipine refill or the actual appointment?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "The charge is tied to the office visit with Dr. Considine, not the amlodipine. It looks like Summit Care applied it to deductible, but honestly the breakdown I\u0027m seeing isn\u0027t fully itemized on my end."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So who do I need to talk to, Summit Care or your billing office? Because I don\u0027t want to pay something I don\u0027t actually owe."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I understand. I can see the claim was processed, but I can\u0027t tell from here whether Summit Care reprocessed it or whether the deductible was applied correctly. That would need a closer look."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Okay, so can you fix it, or do I need to call Summit Care myself?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I\u0027m not able to adjust the balance directly. It may need a billing specialist to review the claim, but I also can\u0027t say for sure that Summit Care won\u0027t just tell you the same thing."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "This is frustrating. I\u0027ve already called Summit Care once and they told me to call you. Now you\u0027re telling me it might go back to them?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I\u0027m sorry. I don\u0027t want to send you in circles. Let me get your best number and have someone from the billing team look at the claim and the Summit Care explanation of benefits together."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Fine. It\u0027s 555-0147. But am I supposed to call Summit Care again in the meantime, or wait?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I can\u0027t give you a definite answer on that yet. I\u0027ll put in a request for a callback, but I can\u0027t promise who will own it until the billing team reviews the account."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So nobody can tell me right now if I owe this or not?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Not with certainty, no. I\u0027ve noted the $271.33 balance, the Thursday statement, and that Summit Care is the payer. Someone should reach out after they review it, but I can\u0027t give you an exact time."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "That\u0027s not really an answer, but okay. I\u0027ll wait for the call."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I understand. We have your number, 555-0147, and the billing team will follow up once they\u0027ve looked into the Summit Care claim. Thanks for your patience, Marcus."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks for calling Brightpath Community Clinic, this is Renee. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I got a statement and I\u0027m trying to figure out why I owe $271.33. It says the statement date was Thursday, and it lists Summit Care Insurance as my payer."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, let me pull that up. Can you give me your name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sure, it\u0027s Marcus Bell, 4/12/1981."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks, Marcus. I see the balance of $271.33 on the account. It looks like Summit Care processed part of the visit but there\u0027s a remaining patient responsibility."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "That\u0027s what I don\u0027t get. I thought Summit Care was supposed to cover that visit. Is this for the amlodipine refill or the actual appointment?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "The charge is tied to the office visit with Dr. Considine, not the amlodipine. It looks like Summit Care applied it to deductible, but honestly the breakdown I\u0027m seeing isn\u0027t fully itemized on my end."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So who do I need to talk to, Summit Care or your billing office? Because I don\u0027t want to pay something I don\u0027t actually owe."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I understand. I can see the claim was processed, but I can\u0027t tell from here whether Summit Care reprocessed it or whether the deductible was applied correctly. That would need a closer look."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Okay, so can you fix it, or do I need to call Summit Care myself?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I\u0027m not able to adjust the balance directly. It may need a billing specialist to review the claim, but I also can\u0027t say for sure that Summit Care won\u0027t just tell you the same thing."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "This is frustrating. I\u0027ve already called Summit Care once and they told me to call you. Now you\u0027re telling me it might go back to them?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I\u0027m sorry. I don\u0027t want to send you in circles. Let me get your best number and have someone from the billing team look at the claim and the Summit Care explanation of benefits together."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Fine. It\u0027s 555-0147. But am I supposed to call Summit Care again in the meantime, or wait?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I can\u0027t give you a definite answer on that yet. I\u0027ll put in a request for a callback, but I can\u0027t promise who will own it until the billing team reviews the account."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So nobody can tell me right now if I owe this or not?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Not with certainty, no. I\u0027ve noted the $271.33 balance, the Thursday statement, and that Summit Care is the payer. Someone should reach out after they review it, but I can\u0027t give you an exact time."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "That\u0027s not really an answer, but okay. I\u0027ll wait for the call."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I understand. We have your number, 555-0147, and the billing team will follow up once they\u0027ve looked into the Summit Care claim. Thanks for your patience, Marcus."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "billing",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient called Brightpath Community Clinic regarding an outstanding balance of $271.33 listed on a statement dated Thursday. The account is associated with Summit Care Insurance, and the patient also referenced amlodipine and Dr. Considine. A callback was needed to resolve the balance inquiry.",
+                                "outcome":  "callback_needed",
+                                "next_step":  "clarify_with_patient",
+                                "sentiment":  "negative",
+                                "disposition_code":  "BILL_CALLBACK_NEEDED"
+                            },
+        "meta":  {
+                     "template_id":  "billing-balance_inquiry-ambiguous_next_step-009",
+                     "seed":  607668453,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1.1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  2,
+                                        "rejection_reasons":  [
+                                                                  "soft:next_step_mismatch"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "billing",
+                                                                 "outcome":  "callback_needed",
+                                                                 "next_step":  "call_patient_when_slot_opens",
+                                                                 "sentiment":  "negative"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:next_step_mismatch"
+                              ]
+    },
+    {
+        "id":  "HC-0530",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "prescription_refill",
+                         "sub_intent":  "prior_auth_needed",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "frustrated_caller",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "negative",
+                         "caller_mood_end":  "negative",
+                         "outcome":  "callback_needed",
+                         "required_next_step":  "submit_prior_auth",
+                         "key_facts":  [
+                                           "Refill of levothyroxine requires prior authorization",
+                                           "Payer on file is Lakeside Benefits",
+                                           "Clinic is Pinecrest Family Health",
+                                           "Provider is Dr. O\u0027Conner"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Pinecrest Family Health",
+                                             "payer":  "Lakeside Benefits",
+                                             "medication":  "levothyroxine",
+                                             "provider":  "Dr. O\u0027Conner",
+                                             "amount":  "$355.57",
+                                             "date":  "Thursday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Pinecrest Family Health, this is Dana. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, I need my levothyroxine refilled. Again. I\u0027ve called twice already and nobody\u0027s done anything."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I\u0027m sorry about that. Let me pull up your chart — can I get your full name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "It\u0027s Marcus Bell. Date of birth is March 14th, 1978."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thank you, Mr. Bell. One moment while I look at your record."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sure, take your time. Not like I haven\u0027t been waiting already."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, I see your levothyroxine prescription here, prescribed by Dr. O\u0027Conner. It looks like the refill is flagged."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Flagged? What does that mean? I just need my medication."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "It means the pharmacy sent over a request and it came back saying prior authorization is needed before we can send a new refill."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Prior authorization? For a thyroid pill I\u0027ve been on for years? That\u0027s ridiculous."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I understand the frustration. The pharmacy ran it through Lakeside Benefits, your plan on file, and they\u0027re requiring the authorization."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "So what, I just go without it? How much is it even going to cost?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Without the authorization going through, the pharmacy quoted about $355.57 out of pocket."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Three hundred and fifty-five dollars? You\u0027ve got to be kidding me. This is insane."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "I know, it\u0027s a lot. What I can do is submit the prior authorization request to Lakeside Benefits on your behalf, and then we follow up once they respond."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "And how long is that going to take? Because I\u0027m almost out."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "It usually takes a few business days. I can\u0027t promise it\u0027ll be done by Thursday, but I\u0027ll get the request in today and note the urgency."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Fine. Just... get it done. Please."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Absolutely. I\u0027ll submit the prior auth today and call you back with the status once Lakeside Benefits responds. Is this the best number to reach you?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yeah, this number\u0027s fine. Just don\u0027t make me chase you down again."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You won\u0027t have to. I\u0027ll follow up with you directly. Thanks for your patience, Mr. Bell."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Pinecrest Family Health, this is Dana. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, I need my levothyroxine refilled. Again. I\u0027ve called twice already and nobody\u0027s done anything."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I\u0027m sorry about that. Let me pull up your chart — can I get your full name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "It\u0027s Marcus Bell. Date of birth is March 14th, 1978."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thank you, Mr. Bell. One moment while I look at your record."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sure, take your time. Not like I haven\u0027t been waiting already."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, I see your levothyroxine prescription here, prescribed by Dr. O\u0027Conner. It looks like the refill is flagged."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Flagged? What does that mean? I just need my medication."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "It means the pharmacy sent over a request and it came back saying prior authorization is needed before we can send a new refill."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Prior authorization? For a thyroid pill I\u0027ve been on for years? That\u0027s ridiculous."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I understand the frustration. The pharmacy ran it through Lakeside Benefits, your plan on file, and they\u0027re requiring the authorization."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "So what, I just go without it? How much is it even going to cost?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Without the authorization going through, the pharmacy quoted about $355.57 out of pocket."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Three hundred and fifty-five dollars? You\u0027ve got to be kidding me. This is insane."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "I know, it\u0027s a lot. What I can do is submit the prior authorization request to Lakeside Benefits on your behalf, and then we follow up once they respond."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "And how long is that going to take? Because I\u0027m almost out."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "It usually takes a few business days. I can\u0027t promise it\u0027ll be done by Thursday, but I\u0027ll get the request in today and note the urgency."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Fine. Just... get it done. Please."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Absolutely. I\u0027ll submit the prior auth today and call you back with the status once Lakeside Benefits responds. Is this the best number to reach you?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yeah, this number\u0027s fine. Just don\u0027t make me chase you down again."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You won\u0027t have to. I\u0027ll follow up with you directly. Thanks for your patience, Mr. Bell."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "prescription_refill",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "Pinecrest Family Health received a request for a levothyroxine refill, which requires prior authorization. The payer on file is Lakeside Benefits, and the provider is Dr. O\u0027Conner.",
+                                "outcome":  "callback_needed",
+                                "next_step":  "submit_prior_auth",
+                                "sentiment":  "negative",
+                                "disposition_code":  "RX_CALLBACK_NEEDED"
+                            },
+        "meta":  {
+                     "template_id":  "prescription-prior_auth_needed-frustrated_caller-004",
+                     "seed":  501071535,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  2,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "prescription_refill",
+                                                                 "outcome":  "callback_needed",
+                                                                 "next_step":  "submit_prior_auth",
+                                                                 "sentiment":  "neutral"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    },
+    {
+        "id":  "HC-0166",
+        "split":  "pending",
+        "scenario":  {
+                         "intent":  "appointment_scheduling",
+                         "sub_intent":  "waitlist",
+                         "secondary_intents":  [
+
+                                               ],
+                         "difficulty":  "straightforward",
+                         "caller_role":  "patient",
+                         "caller_mood_start":  "neutral",
+                         "caller_mood_end":  "neutral",
+                         "outcome":  "callback_needed",
+                         "required_next_step":  "call_patient_when_slot_opens",
+                         "key_facts":  [
+                                           "Patient requested Tuesday with Dr. Kunde",
+                                           "Tuesday is fully booked",
+                                           "Patient was added to the cancellation callback list",
+                                           "Clinic is Riverstone Family Practice"
+                                       ],
+                         "constraints":  {
+                                             "target_turns":  [
+                                                                  10,
+                                                                  20
+                                                              ],
+                                             "clinic":  "Riverstone Family Practice",
+                                             "payer":  "Evergreen Mutual Health",
+                                             "medication":  "amlodipine",
+                                             "provider":  "Dr. Kunde",
+                                             "amount":  "$499.42",
+                                             "date":  "Tuesday"
+                                         }
+                     },
+        "transcript_clean":  [
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Riverstone Family Practice, this is Dana. How can I help?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Hi, I\u0027d like to book an appointment with Dr. Kunde. Preferably Tuesday."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "One moment while I check Dr. Kunde\u0027s Tuesday schedule. Can I get your name and date of birth?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Sure, it\u0027s Alex Morgan, 4/12/1988."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Thanks, Alex. Mm-hm... I\u0027m seeing Tuesday is fully booked for Dr. Kunde."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Oh, that\u0027s too bad. Is there any way to get in if something opens up?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Yes, we can add you to our cancellation callback list. If a slot opens on Tuesday, we\u0027ll call you."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "That would be great. I do have Evergreen Mutual Health, if that matters."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Got it, I\u0027ll note that. And just to confirm, you\u0027re calling about a general visit?"
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Yes, just a follow-up. I\u0027m also on amlodipine, so I want to make sure that\u0027s still working."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "Okay, I\u0027ve added you to the list. We\u0027ll call you when a Tuesday slot opens."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Perfect, thanks. What about the cost? I heard it might be around $499.42?"
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "That\u0027s the self-pay rate, but with Evergreen Mutual Health, it may be different. We can verify at the visit."
+                                 },
+                                 {
+                                     "speaker":  "patient",
+                                     "text":  "Alright, thanks for checking. I\u0027ll wait for your call."
+                                 },
+                                 {
+                                     "speaker":  "agent",
+                                     "text":  "You\u0027re welcome, Alex. We\u0027ll be in touch. Have a good day."
+                                 }
+                             ],
+        "transcript":  [
+                           {
+                               "speaker":  "agent",
+                               "text":  "Riverstone Family Practice, this is Dana. How can I help?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Hi, I\u0027d like to book an appointment with Dr. Kunde. Preferably Tuesday."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "One moment while I check Dr. Kunde\u0027s Tuesday schedule. Can I get your name and date of birth?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Sure, it\u0027s Alex Morgan, 4/12/1988."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Thanks, Alex. Mm-hm... I\u0027m seeing Tuesday is fully booked for Dr. Kunde."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Oh, that\u0027s too bad. Is there any way to get in if something opens up?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Yes, we can add you to our cancellation callback list. If a slot opens on Tuesday, we\u0027ll call you."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "That would be great. I do have Evergreen Mutual Health, if that matters."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Got it, I\u0027ll note that. And just to confirm, you\u0027re calling about a general visit?"
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Yes, just a follow-up. I\u0027m also on amlodipine, so I want to make sure that\u0027s still working."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "Okay, I\u0027ve added you to the list. We\u0027ll call you when a Tuesday slot opens."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Perfect, thanks. What about the cost? I heard it might be around $499.42?"
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "That\u0027s the self-pay rate, but with Evergreen Mutual Health, it may be different. We can verify at the visit."
+                           },
+                           {
+                               "speaker":  "patient",
+                               "text":  "Alright, thanks for checking. I\u0027ll wait for your call."
+                           },
+                           {
+                               "speaker":  "agent",
+                               "text":  "You\u0027re welcome, Alex. We\u0027ll be in touch. Have a good day."
+                           }
+                       ],
+        "expected_output":  {
+                                "intent":  "appointment_scheduling",
+                                "secondary_intents":  [
+
+                                                      ],
+                                "summary":  "The patient called Riverstone Family Practice to request a Tuesday appointment with Dr. Kunde, but Tuesday is fully booked. The patient was added to the cancellation callback list. The call also referenced the patient\u0027s Evergreen Mutual Health coverage, amlodipine, and an amount of $499.42.",
+                                "outcome":  "callback_needed",
+                                "next_step":  "call_patient_when_slot_opens",
+                                "sentiment":  "neutral",
+                                "disposition_code":  "APPT_CALLBACK_NEEDED"
+                            },
+        "meta":  {
+                     "template_id":  "appointment-waitlist-straightforward-016",
+                     "seed":  249825340,
+                     "generator_model":  "accounts/fireworks/models/deepseek-v4p1-flash",
+                     "validator_model":  "accounts/fireworks/models/gpt-oss-120b",
+                     "prompt_version":  "gen-v1",
+                     "noise_level":  "none",
+                     "noise_log":  [
+
+                                   ],
+                     "validation":  {
+                                        "blind_match":  true,
+                                        "fidelity_pass":  true,
+                                        "attempts":  1,
+                                        "rejection_reasons":  [
+                                                                  "soft:sentiment_compatible"
+                                                              ],
+                                        "blind_prediction":  {
+                                                                 "intent":  "appointment_scheduling",
+                                                                 "outcome":  "callback_needed",
+                                                                 "next_step":  "call_patient_when_slot_opens",
+                                                                 "sentiment":  "positive"
+                                                             }
+                                    }
+                 },
+        "accepted":  true,
+        "rejection_reasons":  [
+                                  "soft:sentiment_compatible"
+                              ]
+    }
+]

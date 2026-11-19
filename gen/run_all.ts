@@ -82,8 +82,9 @@ async function processOne(
   attemptsSoFar: number,
 ): Promise<RawAttempt> {
   const config = loadConfig();
-  const summary = await writeSummaryForScenario(scenario);
   const generated = await generateCall(scenario);
+  // Summarize from the clean transcript so the summary reflects what happened on the call.
+  const summary = await writeSummaryForScenario(scenario, generated.turns);
 
   const light =
     scenario.scenario.difficulty !== "asr_errors" &&

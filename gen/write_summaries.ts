@@ -1,7 +1,7 @@
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig } from "./lib/loadConfig.js";
 import { readPrompt } from "./lib/prompts.js";
-import type { ScenarioRecord } from "./lib/types.js";
+import type { ScenarioRecord, Turn } from "./lib/types.js";
 
 function normalizeText(value: string): string {
   return value.toLowerCase().trim();
@@ -83,8 +83,47 @@ export function summaryCoversFacts(
   return true;
 }
 
+// Existing accepted summaries run 24-72 words (median 41); keep new ones in the same band.
+export const MAX_SUMMARY_WORDS = 75;
+
+export function summaryWithinLength(summary: string, maxWords = MAX_SUMMARY_WORDS): boolean {
+  const words = summary.split(" ").filter((w) => w.trim().length > 0);
+  return words.length > 0 && words.length <= maxWords;
+}
+
+/**
+ * Build the factual input for the summarizer. The transcript is the source of
+ * truth for what happened; participants lists who actually spoke on the call,
+ * so named people who were only discussed (providers, pharmacies, payers) can
+ * be told apart from people on the call.
+ */
+export function buildSummaryPayload(record: ScenarioRecord, turns: Turn[]) {
+  const speakers: string[] = [];
+  for (const turn of turns) {
+    if (!speakers.includes(turn.speaker)) speakers.push(turn.speaker);
+  }
+
+  return {
+    intent: record.scenario.intent,
+    sub_intent: record.scenario.sub_intent,
+    outcome: record.scenario.outcome,
+    key_facts: record.scenario.key_facts,
+    constraints: record.scenario.constraints,
+    must_mention: {
+      clinic: record.scenario.constraints.clinic,
+      provider: record.scenario.constraints.provider,
+      medication: record.scenario.constraints.medication,
+      payer: record.scenario.constraints.payer,
+    },
+    caller_role: record.scenario.caller_role,
+    participants: speakers,
+    transcript: turns.map((t) => ({ speaker: t.speaker, text: t.text })),
+  };
+}
+
 export async function writeSummaryForScenario(
   record: ScenarioRecord,
+  turns: Turn[],
   attempts = 3,
 ): Promise<string> {
   const config = loadConfig();
@@ -101,19 +140,7 @@ export async function writeSummaryForScenario(
         { role: "system", content: system },
         {
           role: "user",
-          content: JSON.stringify({
-            intent: record.scenario.intent,
-            sub_intent: record.scenario.sub_intent,
-            outcome: record.scenario.outcome,
-            key_facts: record.scenario.key_facts,
-            constraints: record.scenario.constraints,
-            must_mention: {
-              clinic: record.scenario.constraints.clinic,
-              provider: record.scenario.constraints.provider,
-              medication: record.scenario.constraints.medication,
-              payer: record.scenario.constraints.payer,
-            },
-          }),
+          content: JSON.stringify(buildSummaryPayload(record, turns)),
         },
       ],
     });
@@ -123,6 +150,10 @@ export async function writeSummaryForScenario(
       const summary = (parsed.summary ?? "").trim();
       if (!summary) {
         lastError = "empty summary";
+        continue;
+      }
+      if (!summaryWithinLength(summary)) {
+        lastError = "summary too long";
         continue;
       }
       if (
