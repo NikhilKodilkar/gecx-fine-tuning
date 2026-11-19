@@ -27,6 +27,41 @@ function containsLoose(haystack: string, needle: string): boolean {
   return false;
 }
 
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** Pull an ISO yyyy-mm-dd value out of a key fact, if one is present. */
+export function isoDateInFact(fact: string): string | undefined {
+  for (const token of fact.split(" ")) {
+    const t = token.replaceAll(",", "").replaceAll(".", "");
+    if (t.length === 10 && t[4] === "-" && t[7] === "-") return t;
+  }
+  return undefined;
+}
+
+/** True when the summary states the given ISO date in any common written form. */
+export function summaryStatesDate(summary: string, iso: string): boolean {
+  const s = summary.toLowerCase();
+  if (s.includes(iso)) return true;
+
+  const [year, month, day] = iso.split("-");
+  const monthName = MONTH_NAMES[Number(month) - 1] ?? "";
+  const dayNum = String(Number(day));
+  if (!monthName) return false;
+
+  const forms = [
+    `${monthName} ${dayNum}, ${year}`,
+    `${monthName} ${dayNum} ${year}`,
+    `${monthName.slice(0, 3)} ${dayNum}, ${year}`,
+    `${dayNum} ${monthName} ${year}`,
+    `${Number(month)}/${dayNum}/${year}`,
+    `${month}/${day}/${year}`,
+  ];
+  return forms.some((f) => s.includes(f.toLowerCase()));
+}
+
 /**
  * Require core scenario entities rather than half of every TitleCase token.
  * Must cover: clinic, plus at least 2 of {provider, medication, payer, date, amount}
@@ -38,6 +73,13 @@ export function summaryCoversFacts(
   constraints?: ScenarioRecord["scenario"]["constraints"],
 ): boolean {
   if (!summary.trim()) return false;
+
+  // Every date-of-birth key fact must be stated in the summary.
+  for (const fact of keyFacts) {
+    if (!fact.toLowerCase().includes("birth")) continue;
+    const iso = isoDateInFact(fact);
+    if (iso && !summaryStatesDate(summary, iso)) return false;
+  }
 
   const required: string[] = [];
   if (constraints?.clinic) required.push(constraints.clinic);

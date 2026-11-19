@@ -1,7 +1,44 @@
 import { describe, expect, it } from "vitest";
 import { sampleScenarios } from "../gen/sample_scenarios.js";
 import type { Turn } from "../gen/lib/types.js";
-import { buildSummaryPayload, summaryWithinLength } from "../gen/write_summaries.js";
+import {
+  buildSummaryPayload,
+  summaryCoversFacts,
+  summaryStatesDate,
+  summaryWithinLength,
+} from "../gen/write_summaries.js";
+
+describe("date of birth coverage", () => {
+  const clinic = "Riverstone Family Practice";
+  const facts = [
+    "Patient requested a new referral to neurology",
+    "Clinic is Riverstone Family Practice",
+    "Caller date of birth on file is 1974-10-28",
+  ];
+  const constraints = { target_turns: [10, 20] as [number, number], clinic };
+
+  it("passes when the summary states the DOB in ISO or spelled-out form", () => {
+    expect(summaryStatesDate("Caller born 1974-10-28.", "1974-10-28")).toBe(true);
+    expect(summaryStatesDate("DOB October 28, 1974 confirmed.", "1974-10-28")).toBe(true);
+    expect(summaryStatesDate("DOB 10/28/1974 confirmed.", "1974-10-28")).toBe(true);
+  });
+
+  it("fails when the summary omits the DOB key fact", () => {
+    const summary =
+      "Marcus Hale called Riverstone Family Practice requesting a neurology referral from Dr. Kirlin. The agent reviewed the request and it was left open who would call back.";
+    expect(summaryCoversFacts(summary, facts, constraints)).toBe(false);
+  });
+
+  it("fails when the summary states a different DOB", () => {
+    expect(summaryStatesDate("Born 1974-10-18 per chart.", "1974-10-28")).toBe(false);
+  });
+
+  it("passes when the summary includes the DOB and the other entities", () => {
+    const summary =
+      "Marcus Hale, DOB October 28, 1974, called Riverstone Family Practice requesting a neurology referral from Dr. Kirlin. The agent said Dr. Kirlin must review it.";
+    expect(summaryCoversFacts(summary, facts, constraints)).toBe(true);
+  });
+});
 
 describe("summary length", () => {
   it("accepts summaries within the word limit and rejects longer ones", () => {
