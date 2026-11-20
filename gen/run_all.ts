@@ -25,6 +25,7 @@ function parseArgs(argv: string[]): {
   round?: number;
   cell?: string;
   maxScenarios?: number;
+  excludeHeldOut?: boolean;
 } {
   const out: {
     dryRun?: number;
@@ -35,6 +36,7 @@ function parseArgs(argv: string[]): {
     round?: number;
     cell?: string;
     maxScenarios?: number;
+    excludeHeldOut?: boolean;
   } = {};
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--dry-run") {
@@ -63,6 +65,9 @@ function parseArgs(argv: string[]): {
       // Cap how many scenarios this run processes.
       out.maxScenarios = Number(argv[i + 1]);
       i += 1;
+    } else if (argv[i] === "--exclude-held-out") {
+      // Skip held-out sub-intents (they only belong in test_novel, which is already full).
+      out.excludeHeldOut = true;
     }
   }
   return out;
@@ -201,9 +206,13 @@ async function main(): Promise<void> {
   const baseWork = args.retryUnaccepted
     ? scenarios.filter((s) => !acceptedIds.has(s.id))
     : scenarios.filter((s) => !doneIds.has(s.id) && !seenContent.has(contentKey(s)));
-  const cellWork = args.cell
-    ? baseWork.filter((s) => `${s.scenario.intent}|${s.scenario.difficulty}` === args.cell)
+  const heldOutSubIntents = new Set(Object.values(taxonomy.intents).map((meta) => meta.held_out));
+  const eligibleWork = args.excludeHeldOut
+    ? baseWork.filter((s) => !heldOutSubIntents.has(s.scenario.sub_intent))
     : baseWork;
+  const cellWork = args.cell
+    ? eligibleWork.filter((s) => `${s.scenario.intent}|${s.scenario.difficulty}` === args.cell)
+    : eligibleWork;
   // With a cap, take evenly spaced scenarios so the batch spans every sub-intent/combo in the cell.
   const step = args.maxScenarios ? Math.max(1, Math.floor(cellWork.length / args.maxScenarios)) : 1;
   const work = args.maxScenarios

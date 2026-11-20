@@ -47,51 +47,45 @@ export function assignSplits(records: FullRecord[]): FullRecord[] {
     config.seed + 11,
   );
 
-  // Stratify templates by difficulty of first record
-  const byDiff = new Map<string, string[]>();
+  // Stratify by intent|difficulty cell (of each template's first record). Every cell is split
+  // across train, val, and test_iid in the same proportions as the quotas, so each split has the
+  // same difficulty and intent mix. (The previous version filled train one difficulty at a time,
+  // which pushed incomplete_resolution entirely into val and test_iid.)
+  const splitTotal = quotas.train + quotas.val + quotas.test_iid;
+  const shareVal = quotas.val / splitTotal;
+  const shareTest = quotas.test_iid / splitTotal;
+
+  const byCell = new Map<string, string[]>();
   for (const tid of templateIds) {
-    const diff = byTemplate.get(tid)![0]!.scenario.difficulty;
-    const list = byDiff.get(diff) ?? [];
+    const first = byTemplate.get(tid)![0]!;
+    const cell = `${first.scenario.intent}|${first.scenario.difficulty}`;
+    const list = byCell.get(cell) ?? [];
     list.push(tid);
-    byDiff.set(diff, list);
+    byCell.set(cell, list);
   }
 
   const trainT = new Set<string>();
   const valT = new Set<string>();
   const testT = new Set<string>();
 
-  // Target seen counts: 1440 + 180 + 180 = 1800
-  const targets = {
-    train: quotas.train,
-    val: quotas.val,
-    test_iid: quotas.test_iid,
-  };
-
-  let trainN = 0;
-  let valN = 0;
-  let testN = 0;
-
-  for (const tids of byDiff.values()) {
+  for (const tids of byCell.values()) {
     const shuffled = seededShuffle(tids, config.seed + 99);
+    const cellSize = shuffled.reduce((sum, tid) => sum + byTemplate.get(tid)!.length, 0);
+    const wantTest = cellSize * shareTest;
+    const wantVal = cellSize * shareVal;
+    let cellTest = 0;
+    let cellVal = 0;
     for (const tid of shuffled) {
       const n = byTemplate.get(tid)!.length;
-      // Prefer filling train, then val, then test_iid
-      if (trainN + n <= targets.train || (valN >= targets.val && testN >= targets.test_iid)) {
-        if (trainN < targets.train) {
-          trainT.add(tid);
-          trainN += n;
-          continue;
-        }
+      if (cellTest < wantTest) {
+        testT.add(tid);
+        cellTest += n;
+      } else if (cellVal < wantVal) {
+        valT.add(tid);
+        cellVal += n;
+      } else {
+        trainT.add(tid);
       }
-      if (valN + n <= targets.val || testN >= targets.test_iid) {
-        if (valN < targets.val) {
-          valT.add(tid);
-          valN += n;
-          continue;
-        }
-      }
-      testT.add(tid);
-      testN += n;
     }
   }
 
