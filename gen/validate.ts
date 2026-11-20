@@ -1,7 +1,7 @@
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig, loadTaxonomy } from "./lib/loadConfig.js";
 import { readPrompt } from "./lib/prompts.js";
-import type { Scenario, Turn } from "./lib/types.js";
+import type { Scenario, Taxonomy, Turn } from "./lib/types.js";
 
 export type BlindPrediction = {
   intent: string;
@@ -169,9 +169,29 @@ export function parseFidelityResult(raw: unknown): FidelityResult {
   };
 }
 
+/**
+ * Input for the blind labeler: the transcript, the allowed labels, and the label definitions
+ * (the same ones the generator is given). Nothing about the scenario is included, so it stays blind.
+ */
+export function buildBlindPayload(turns: Turn[], taxonomy: Taxonomy = loadTaxonomy()) {
+  return {
+    enums: {
+      intent: Object.keys(taxonomy.intents),
+      outcome: taxonomy.outcomes,
+      next_step: taxonomy.next_steps,
+      sentiment: taxonomy.sentiments,
+    },
+    definitions: {
+      outcome: taxonomy.outcome_definitions,
+      next_step: taxonomy.next_step_definitions,
+    },
+    transcript: formatTranscript(turns),
+    required_output_keys: ["intent", "outcome", "next_step", "sentiment"],
+  };
+}
+
 export async function blindLabel(turns: Turn[]): Promise<BlindPrediction> {
   const config = loadConfig();
-  const taxonomy = loadTaxonomy();
   const content = await chatCompletion({
     model: config.validator.model,
     temperature: config.validator.temperature,
@@ -181,16 +201,7 @@ export async function blindLabel(turns: Turn[]): Promise<BlindPrediction> {
       { role: "system", content: readPrompt("validator_blind.md") },
       {
         role: "user",
-        content: JSON.stringify({
-          enums: {
-            intent: Object.keys(taxonomy.intents),
-            outcome: taxonomy.outcomes,
-            next_step: taxonomy.next_steps,
-            sentiment: taxonomy.sentiments,
-          },
-          transcript: formatTranscript(turns),
-          required_output_keys: ["intent", "outcome", "next_step", "sentiment"],
-        }),
+        content: JSON.stringify(buildBlindPayload(turns)),
       },
     ],
   });

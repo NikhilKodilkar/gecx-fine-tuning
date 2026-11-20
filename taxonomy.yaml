@@ -77,6 +77,34 @@ next_steps:
   - patient_to_contact_insurer
   - clarify_with_patient
 
+# What each label means on a call. The generator is given these so the ending of a transcript
+# actually shows the outcome and next_step it was asked for.
+outcome_definitions:
+  resolved: "The request is fully handled on this call and nothing is left pending for the clinic."
+  callback_needed: "The request is not finished. The call ends with the clinic promising to call the patient back later."
+  escalated: "The agent explicitly hands the case to a provider or supervisor right now and says it is being escalated for review. The call ends on that handoff, not on a promised callback time."
+  transferred: "The agent explicitly transfers the caller to another desk or the nurse line during the call."
+  patient_action_required: "The request is not finished. The patient leaves with a specific task they must do themselves."
+
+next_step_definitions:
+  none: "Nothing further is promised: no confirmation, message, callback, or follow-up."
+  call_patient_when_slot_opens: "The patient is on a waitlist and the clinic will call when an earlier slot opens. No appointment is booked."
+  send_appointment_confirmation: "An appointment is booked or changed and the agent says a confirmation will be sent."
+  send_refill_to_pharmacy: "The refill is sent, or will be sent, to the patient's pharmacy."
+  submit_prior_auth: "The clinic will submit a prior authorization to the insurer and the refill waits on it."
+  route_to_nurse: "The request goes to a nurse for clinical review."
+  provider_review_required: "The provider must review the request before anything else happens."
+  send_itemized_statement: "An itemized statement is sent to the patient."
+  set_up_payment_plan: "A payment plan is set up, or will be set up, for the patient."
+  open_billing_dispute: "A billing dispute is opened on the patient's account."
+  resubmit_claim_to_insurance: "The clinic will resubmit the claim to the insurer."
+  follow_up_with_specialist_office: "The clinic will follow up with the specialist's office."
+  request_medical_records: "Medical records are requested, or will be requested."
+  verify_coverage_with_payer: "The clinic will verify the patient's coverage with the payer."
+  update_insurance_on_file: "The patient's insurance information is updated on file."
+  patient_to_contact_insurer: "The patient must contact their insurer themselves."
+  clarify_with_patient: "The request is blocked on one specific missing detail (for example an ID, member number, date, or which appointment) and the last agent turn asks the caller for it. The request is not completed on this call."
+
 difficulties:
   - straightforward
   - multi_issue

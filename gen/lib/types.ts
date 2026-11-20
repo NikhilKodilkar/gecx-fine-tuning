@@ -107,6 +107,8 @@ export type Taxonomy = {
   outcomes: Outcome[];
   sentiments: Sentiment[];
   next_steps: string[];
+  outcome_definitions: Record<string, string>;
+  next_step_definitions: Record<string, string>;
   difficulties: Difficulty[];
   quotas: {
     per_category: number;

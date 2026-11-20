@@ -23,6 +23,8 @@ function parseArgs(argv: string[]): {
   skipSplit?: boolean;
   retryUnaccepted?: boolean;
   round?: number;
+  cell?: string;
+  maxScenarios?: number;
 } {
   const out: {
     dryRun?: number;
@@ -31,6 +33,8 @@ function parseArgs(argv: string[]): {
     skipSplit?: boolean;
     retryUnaccepted?: boolean;
     round?: number;
+    cell?: string;
+    maxScenarios?: number;
   } = {};
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--dry-run") {
@@ -50,6 +54,14 @@ function parseArgs(argv: string[]): {
     } else if (argv[i] === "--round") {
       // Retry round number; shifts seeds so retries do not repeat earlier attempts.
       out.round = Number(argv[i + 1] ?? 1);
+      i += 1;
+    } else if (argv[i] === "--cell") {
+      // Only process one cell, written as intent|difficulty (for targeted calibration batches).
+      out.cell = argv[i + 1];
+      i += 1;
+    } else if (argv[i] === "--max-scenarios") {
+      // Cap how many scenarios this run processes.
+      out.maxScenarios = Number(argv[i + 1]);
       i += 1;
     }
   }
@@ -186,9 +198,17 @@ async function main(): Promise<void> {
   // Expanded samples can repeat scenario content already in the raw store under a new ID; skip those.
   const contentKey = (s: ScenarioRecord) => JSON.stringify([s.scenario.key_facts, s.scenario.constraints]);
   const seenContent = new Set(readJsonl<RawAttempt>(rawPath).map((r) => contentKey(r)));
-  const work = args.retryUnaccepted
+  const baseWork = args.retryUnaccepted
     ? scenarios.filter((s) => !acceptedIds.has(s.id))
     : scenarios.filter((s) => !doneIds.has(s.id) && !seenContent.has(contentKey(s)));
+  const cellWork = args.cell
+    ? baseWork.filter((s) => `${s.scenario.intent}|${s.scenario.difficulty}` === args.cell)
+    : baseWork;
+  // With a cap, take evenly spaced scenarios so the batch spans every sub-intent/combo in the cell.
+  const step = args.maxScenarios ? Math.max(1, Math.floor(cellWork.length / args.maxScenarios)) : 1;
+  const work = args.maxScenarios
+    ? cellWork.filter((_, i) => i % step === 0).slice(0, args.maxScenarios)
+    : cellWork;
   const seedOffset = args.retryUnaccepted ? (args.round ?? 1) * 7919 : 0;
   console.log(
     `Processing ${work.length} scenarios (${args.retryUnaccepted ? `retry round ${args.round ?? 1}, ${acceptedIds.size} already accepted` : `${doneIds.size} already in raw`})`,

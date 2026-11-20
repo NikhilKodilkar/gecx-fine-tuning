@@ -1,6 +1,11 @@
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig } from "./lib/loadConfig.js";
-import { BANNED_PHRASES, difficultyInstructions, readPrompt } from "./lib/prompts.js";
+import {
+  BANNED_PHRASES,
+  difficultyInstructions,
+  endingDirective,
+  readPrompt,
+} from "./lib/prompts.js";
 import { SeededRng } from "./lib/rng.js";
 import type { ScenarioRecord, Turn } from "./lib/types.js";
 
@@ -112,8 +117,7 @@ export async function generateCall(
             `Aim for about ${lo}-${hi} turns (minimum ${lo}; longer is OK if natural).`,
             "First turn should usually be the agent greeting.",
             "Do not wrap the object in name/content fields.",
-            `Ending must match outcome=${record.scenario.outcome} and next_step=${record.scenario.required_next_step} in substance (do not print the label names).`,
-            "If waitlist/callback_needed: do not book a confirmed appointment slot.",
+            ...endingDirective(record.scenario.outcome, record.scenario.required_next_step),
             ...(record.scenario.difficulty === "incomplete_resolution"
               ? [
                   "incomplete_resolution lock: the primary request must still be unfinished when the call ends.",

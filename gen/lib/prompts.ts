@@ -1,14 +1,37 @@
 import fs from "node:fs";
+import { loadTaxonomy } from "./loadConfig.js";
 import { rootJoin } from "./paths.js";
+import type { Taxonomy } from "./types.js";
 
 export function readPrompt(name: string): string {
   return fs.readFileSync(rootJoin("prompts", name), "utf8");
 }
 
+/**
+ * Ending instructions built from the taxonomy's label definitions, so the generator is told
+ * what the outcome and next_step actually mean on a call. Throws when a label has no definition.
+ */
+export function endingDirective(
+  outcome: string,
+  nextStep: string,
+  taxonomy: Taxonomy = loadTaxonomy(),
+): string[] {
+  const outcomeDef = taxonomy.outcome_definitions?.[outcome];
+  const stepDef = taxonomy.next_step_definitions?.[nextStep];
+  if (!outcomeDef) throw new Error(`No outcome definition in taxonomy for: ${outcome}`);
+  if (!stepDef) throw new Error(`No next_step definition in taxonomy for: ${nextStep}`);
+
+  return [
+    `Ending lock (outcome): ${outcomeDef}`,
+    `Ending lock (next step): ${stepDef}`,
+    "Do not say the label names out loud. The last few turns must make both locks true. Do not add promises or actions that contradict either lock.",
+  ];
+}
+
 export function difficultyInstructions(difficulty: string): string {
   switch (difficulty) {
     case "straightforward":
-      return "One clear issue. Cooperative caller. Clean resolution path.";
+      return "One clear issue. Cooperative caller. Plain, direct conversation. How the call ends is set by the ending locks (outcome and next step), not by this difficulty.";
     case "multi_issue":
       return "Primary issue first, then caller briefly raises secondary issue(s) from secondary_intents. Primary intent remains the main thread.";
     case "incomplete_resolution":

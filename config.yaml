@@ -29,7 +29,9 @@ local_option:
   enabled: false
   model: ''
 
-prompt_version: gen-v1.1
+prompt_version: gen-v1.3
 rejection_rate_stop: 0.90
 # Pilot note: raised from 0.30 so high-reject cells don't abort mid-run. Tighten after prompts improve.
 # gen-v1.1: incomplete_resolution refill prompt/sampling fixes; rejection guard is version-scoped.
+# gen-v1.2: ending locks built from taxonomy outcome/next_step definitions; straightforward no longer implies resolution.
+# gen-v1.3: blind validator is given the same outcome/next_step definitions as the generator.
