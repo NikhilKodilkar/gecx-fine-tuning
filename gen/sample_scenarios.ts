@@ -231,7 +231,8 @@ export function sampleScenarios(options?: {
 
   const intentNames = Object.keys(taxonomy.intents);
   const records: ScenarioRecord[] = [];
-  let idNum = 1;
+  // Start after the configured offset so new scenarios never reuse an existing HC-ID.
+  let idNum = (config.id_offset ?? 0) + 1;
 
   for (const cell of ordered) {
     {

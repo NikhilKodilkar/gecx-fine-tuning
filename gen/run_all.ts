@@ -21,12 +21,16 @@ function parseArgs(argv: string[]): {
   limit?: number;
   target?: number;
   skipSplit?: boolean;
+  retryUnaccepted?: boolean;
+  round?: number;
 } {
   const out: {
     dryRun?: number;
     limit?: number;
     target?: number;
     skipSplit?: boolean;
+    retryUnaccepted?: boolean;
+    round?: number;
   } = {};
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--dry-run") {
@@ -40,6 +44,13 @@ function parseArgs(argv: string[]): {
       i += 1;
     } else if (argv[i] === "--skip-split") {
       out.skipSplit = true;
+    } else if (argv[i] === "--retry-unaccepted") {
+      // Process scenarios that have no accepted record yet (attempted but dropped, or never attempted).
+      out.retryUnaccepted = true;
+    } else if (argv[i] === "--round") {
+      // Retry round number; shifts seeds so retries do not repeat earlier attempts.
+      out.round = Number(argv[i + 1] ?? 1);
+      i += 1;
     }
   }
   return out;
@@ -168,8 +179,20 @@ async function main(): Promise<void> {
   const target = args.dryRun ?? args.target ?? config.target_accepted;
   const maxRetries = config.max_retries;
 
-  const work = scenarios.filter((s) => !doneIds.has(s.id));
-  console.log(`Processing ${work.length} scenarios (${doneIds.size} already in raw)`);
+  // Normal run: skip anything already attempted (resume).
+  // Retry run: skip only scenarios that already have an accepted record, and
+  // shift seeds by round so the retries are not repeats of earlier attempts.
+  const acceptedIds = new Set(accepted.map((r) => r.id));
+  // Expanded samples can repeat scenario content already in the raw store under a new ID; skip those.
+  const contentKey = (s: ScenarioRecord) => JSON.stringify([s.scenario.key_facts, s.scenario.constraints]);
+  const seenContent = new Set(readJsonl<RawAttempt>(rawPath).map((r) => contentKey(r)));
+  const work = args.retryUnaccepted
+    ? scenarios.filter((s) => !acceptedIds.has(s.id))
+    : scenarios.filter((s) => !doneIds.has(s.id) && !seenContent.has(contentKey(s)));
+  const seedOffset = args.retryUnaccepted ? (args.round ?? 1) * 7919 : 0;
+  console.log(
+    `Processing ${work.length} scenarios (${args.retryUnaccepted ? `retry round ${args.round ?? 1}, ${acceptedIds.size} already accepted` : `${doneIds.size} already in raw`})`,
+  );
 
   await Promise.all(
     work.map((scenario) =>
@@ -186,7 +209,7 @@ async function main(): Promise<void> {
               ...scenario,
               meta: {
                 ...scenario.meta,
-                seed: scenario.meta.seed + attempt * 1009,
+                seed: scenario.meta.seed + attempt * 1009 + seedOffset,
               },
             };
             last = await processOne(mutated, attempt);

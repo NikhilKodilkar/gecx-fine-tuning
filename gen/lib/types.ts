@@ -124,6 +124,7 @@ export type AppConfig = {
   seed: number;
   target_accepted: number;
   oversample: number;
+  id_offset?: number;
   generator: { provider: string; model: string; temperature: number };
   validator: { provider: string; model: string; temperature: number };
   summarizer: { provider: string; model: string; temperature: number };

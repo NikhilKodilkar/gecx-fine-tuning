@@ -1,6 +1,8 @@
 seed: 42
 target_accepted: 2000
-oversample: 0.20
+oversample: 0.45
+# Scenario IDs start after this offset so expanded samples never reuse an existing HC-ID.
+id_offset: 2475
 
 # Fireworks serverless pair (different families; licenses allow training on outputs).
 # Note: gpt-oss-20b is NOT on Fireworks serverless - using gpt-oss-120b instead.
