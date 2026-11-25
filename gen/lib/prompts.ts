@@ -38,7 +38,10 @@ export function difficultyInstructions(difficulty: string): string {
       return [
         "Call ends before the issue is fixed. Do NOT complete the refill, booking, auth, or billing fix on this call.",
         "Enact required_next_step in substance (do not speak the label):",
-        "- clarify_with_patient: end by asking the caller for missing info; do NOT escalate, transfer, or promise provider/nurse review.",
+        "- clarify_with_patient: the LAST agent turn must ask the caller one specific question for a missing detail; do NOT escalate, transfer, or tell them to call back later instead of asking now.",
+        "- patient_to_call_back_with_info: tell the caller to find the missing detail and call the clinic back; do not ask the question on this call.",
+        "- clinic_to_call_back: promise that the clinic will call the patient back; do not finish the request now.",
+        "- patient_to_contact_other_party: tell the caller they must contact a third party that is not the insurer.",
         "- submit_prior_auth: prior auth is still pending/to be submitted later — not finished now.",
         "- provider_review_required / route_to_nurse: explicit handoff only; primary issue still unresolved.",
         "- send_refill_to_pharmacy: may be promised as a later send, but not confirmed as already completed.",

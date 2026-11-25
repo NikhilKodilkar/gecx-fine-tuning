@@ -368,15 +368,32 @@ export function scoreValidation(options: {
   };
 }
 
+/** Audit C1 gate: clarify_with_patient must ask a question in the last two agent turns. */
+export function clarifyHasQuestion(turns: Turn[]): boolean {
+  const agent = turns.filter((t) => t.speaker === "agent").map((t) => t.text);
+  const lastTwo = agent.slice(-2);
+  return lastTwo.some((t) => t.includes("?"));
+}
+
 export async function validateRecord(options: {
   scenario: Scenario;
   turns: Turn[];
 }): Promise<ValidationResult> {
   const blind = await blindLabel(options.turns);
   const fidelity = await fidelityCheck(options.scenario, options.turns);
-  return scoreValidation({
+  const scored = scoreValidation({
     scenario: options.scenario,
     blind,
     fidelity,
   });
+
+  if (
+    options.scenario.required_next_step === "clarify_with_patient" &&
+    !clarifyHasQuestion(options.turns)
+  ) {
+    scored.reasons.push("clarify_without_question");
+    scored.accept = false;
+  }
+
+  return scored;
 }

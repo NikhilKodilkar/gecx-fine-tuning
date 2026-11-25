@@ -9,7 +9,10 @@ export function ensureDirFor(filePath: string): void {
 export function writeJsonl<T>(filePath: string, rows: readonly T[]): void {
   ensureDirFor(filePath);
   const body = rows.map((row) => JSON.stringify(row)).join("\n") + (rows.length ? "\n" : "");
-  fs.writeFileSync(filePath, body, "utf8");
+  // Write via a sibling temp file then rename so a locked/partial target cannot leave a corrupt file.
+  const tmpPath = `${filePath}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpPath, body, "utf8");
+  fs.renameSync(tmpPath, filePath);
 }
 
 export function appendJsonl<T>(filePath: string, row: T): void {

@@ -13,7 +13,8 @@ generator:
 
 validator:
   provider: fireworks
-  model: accounts/fireworks/models/gpt-oss-120b
+  # gpt-oss-120b serverless was retired 2026-11-07; kimi keeps a different family from the DeepSeek generator.
+  model: accounts/fireworks/models/kimi-k3p1-pro
   temperature: 0.0
 
 summarizer:

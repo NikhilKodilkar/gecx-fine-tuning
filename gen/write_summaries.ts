@@ -63,26 +63,36 @@ export function summaryStatesDate(summary: string, iso: string): boolean {
 }
 
 /**
- * Require core scenario entities rather than half of every TitleCase token.
- * Must cover: clinic, plus at least 2 of {provider, medication, payer, date, amount}
- * that are present on the scenario. Key-fact prose may paraphrase.
+ * Require core entities that were actually said on the call.
+ * When spokenText is provided, only require clinic / optional entities / DOBs
+ * that appear in the transcript — never force unspoken constraint values into the summary.
  */
 export function summaryCoversFacts(
   summary: string,
   keyFacts: string[],
   constraints?: ScenarioRecord["scenario"]["constraints"],
+  spokenText?: string,
 ): boolean {
   if (!summary.trim()) return false;
 
-  // Every date-of-birth key fact must be stated in the summary.
+  const spoken = (spokenText ?? "").toLowerCase();
+  const hasSpoken = spoken.length > 0;
+
+  // DOB key facts: require in summary only when the date is spoken on the call (or no spoken filter).
   for (const fact of keyFacts) {
     if (!fact.toLowerCase().includes("birth")) continue;
     const iso = isoDateInFact(fact);
-    if (iso && !summaryStatesDate(summary, iso)) return false;
+    if (!iso) continue;
+    if (hasSpoken && !spoken.includes(iso) && !summaryStatesDate(spoken, iso)) continue;
+    if (!summaryStatesDate(summary, iso)) return false;
   }
 
-  const required: string[] = [];
-  if (constraints?.clinic) required.push(constraints.clinic);
+  if (constraints?.clinic) {
+    const clinicSpoken = !hasSpoken || containsLoose(spoken, constraints.clinic);
+    if (clinicSpoken && !containsLoose(summary, constraints.clinic)) {
+      return false;
+    }
+  }
 
   const optional: string[] = [];
   for (const value of [
@@ -92,11 +102,13 @@ export function summaryCoversFacts(
     constraints?.date,
     constraints?.amount,
   ]) {
-    if (value && value.trim()) optional.push(value);
+    if (!value || !value.trim()) continue;
+    if (hasSpoken && !containsLoose(spoken, value)) continue;
+    optional.push(value);
   }
 
   // Fallback when constraints are sparse: pull a few entities from key facts
-  if (optional.length < 2) {
+  if (optional.length < 2 && !hasSpoken) {
     for (const fact of keyFacts) {
       for (const token of fact.split(" ")) {
         const cleaned = token.replaceAll(",", "").replaceAll(".", "").replaceAll('"', "");
@@ -111,18 +123,10 @@ export function summaryCoversFacts(
     }
   }
 
-  if (constraints?.clinic && !containsLoose(summary, constraints.clinic)) {
-    return false;
-  }
-
+  if (optional.length === 0) return true;
   const optionalHits = optional.filter((e) => containsLoose(summary, e));
   const need = Math.min(2, optional.length);
-  if (optionalHits.length < need) {
-    return false;
-  }
-
-  // Ensure at least one key fact has some overlapping content (paraphrase OK via entity hits)
-  return true;
+  return optionalHits.length >= need;
 }
 
 // Existing accepted summaries run 24-72 words (median 41); keep new ones in the same band.
@@ -145,22 +149,47 @@ export function buildSummaryPayload(record: ScenarioRecord, turns: Turn[]) {
     if (!speakers.includes(turn.speaker)) speakers.push(turn.speaker);
   }
 
+  // Transcript-only payload: do not pass constraints/must_mention, or the model pads
+  // the summary with scenario values that were never spoken on the call.
   return {
     intent: record.scenario.intent,
     sub_intent: record.scenario.sub_intent,
     outcome: record.scenario.outcome,
     key_facts: record.scenario.key_facts,
-    constraints: record.scenario.constraints,
-    must_mention: {
-      clinic: record.scenario.constraints.clinic,
-      provider: record.scenario.constraints.provider,
-      medication: record.scenario.constraints.medication,
-      payer: record.scenario.constraints.payer,
-    },
     caller_role: record.scenario.caller_role,
     participants: speakers,
     transcript: turns.map((t) => ({ speaker: t.speaker, text: t.text })),
   };
+}
+
+/** True when a constraint value appears in the summary but not in the transcript text. */
+export function summaryInventedConstraint(
+  summary: string,
+  turns: Turn[],
+  constraints?: ScenarioRecord["scenario"]["constraints"],
+): string[] {
+  if (!constraints) return [];
+  const hay = turns.map((t) => t.text).join(" ").toLowerCase();
+  const sum = summary.toLowerCase();
+  const bad: string[] = [];
+  for (const [key, value] of Object.entries(constraints)) {
+    if (key === "target_turns" || value == null) continue;
+    const v = String(value);
+    if (!v.trim()) continue;
+    if (sum.includes(v.toLowerCase()) && !hay.includes(v.toLowerCase())) {
+      // Allow last-name match for Dr. X
+      if (v.toLowerCase().startsWith("dr.")) {
+        const parts = v.split(" ");
+        const last = parts[parts.length - 1] ?? "";
+        if (last.length >= 3 && hay.includes(last.toLowerCase())) continue;
+      }
+      // Allow short payer form (first two words)
+      const words = v.toLowerCase().split(" ").filter(Boolean);
+      if (words.length >= 3 && hay.includes(words.slice(0, 2).join(" "))) continue;
+      bad.push(`${key}=${v}`);
+    }
+  }
+  return bad;
 }
 
 export async function writeSummaryForScenario(
@@ -198,14 +227,25 @@ export async function writeSummaryForScenario(
         lastError = "summary too long";
         continue;
       }
+      const spoken = turns.map((t) => t.text).join(" ");
       if (
         !summaryCoversFacts(
           summary,
           record.scenario.key_facts,
           record.scenario.constraints,
+          spoken,
         )
       ) {
         lastError = "missing key fact entities";
+        continue;
+      }
+      const invented = summaryInventedConstraint(
+        summary,
+        turns,
+        record.scenario.constraints,
+      );
+      if (invented.length) {
+        lastError = `invented constraints: ${invented.join(", ")}`;
         continue;
       }
       return summary;

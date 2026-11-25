@@ -60,7 +60,10 @@ function modelSlug(model: string): string {
 function wantsReasoningDisabled(model: string): boolean {
   const slug = modelSlug(model).toLowerCase();
   // DeepSeek V4.x Flash burns completion budget into reasoning_content unless disabled.
-  return slug.includes("deepseek") && slug.includes("flash");
+  if (slug.includes("deepseek") && slug.includes("flash")) return true;
+  // Kimi K3 can run without chain-of-thought; keep validator calls short and deterministic.
+  if (slug.includes("kimi")) return true;
+  return false;
 }
 
 export async function chatCompletion(options: LlmCallOptions): Promise<string> {

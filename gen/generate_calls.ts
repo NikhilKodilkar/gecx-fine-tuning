@@ -1,3 +1,4 @@
+import { faker } from "@faker-js/faker";
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig } from "./lib/loadConfig.js";
 import {
@@ -13,6 +14,23 @@ function personaPrompt(seed: number): string {
   const rng = new SeededRng(seed);
   const variant = rng.int(1, 3);
   return readPrompt(`generator_v${variant}.md`);
+}
+
+/** Sample distinct agent/caller names so the model does not collapse to "Dana"/"Marcus". */
+function nameLocks(seed: number): string[] {
+  faker.seed(seed);
+  const agent = faker.person.firstName();
+  let callerFirst = faker.person.firstName();
+  let guard = 0;
+  while (callerFirst.toLowerCase() === agent.toLowerCase() && guard < 10) {
+    callerFirst = faker.person.firstName();
+    guard += 1;
+  }
+  const callerLast = faker.person.lastName();
+  return [
+    `Agent first name for this call: ${agent}. Introduce yourself with that name.`,
+    `Caller first/last name for this call: ${callerFirst} ${callerLast}. Do not reuse the agent name for the caller.`,
+  ];
 }
 
 function containsBanned(turns: Turn[]): string | null {
@@ -117,11 +135,14 @@ export async function generateCall(
             `Aim for about ${lo}-${hi} turns (minimum ${lo}; longer is OK if natural).`,
             "First turn should usually be the agent greeting.",
             "Do not wrap the object in name/content fields.",
+            ...nameLocks(record.meta.seed),
             ...endingDirective(record.scenario.outcome, record.scenario.required_next_step),
             ...(record.scenario.difficulty === "incomplete_resolution"
               ? [
                   "incomplete_resolution lock: the primary request must still be unfinished when the call ends.",
-                  `If next_step is clarify_with_patient: the FINAL agent turn must ask the caller for a specific missing detail and wait — do not close with "none", pharmacy send, nurse transfer, or provider review.`,
+                  `If next_step is clarify_with_patient: the FINAL agent turn must ask the caller a question for a specific missing detail (must include ?) — do not tell them to call back later instead of asking now.`,
+                  `If next_step is patient_to_call_back_with_info: tell the caller to find the missing detail and call the clinic back.`,
+                  `If next_step is clinic_to_call_back: promise a clinic callback without finishing the request.`,
                   `If outcome is patient_action_required: the patient must leave with a clear to-do (call back with info, bring ID, contact insurer, etc.).`,
                   `If outcome is escalated: explicit supervisor/provider handoff; do not soften into a generic callback.`,
                   `If outcome is callback_needed: promise a later clinic action without finishing the request now.`,

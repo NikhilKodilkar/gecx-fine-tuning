@@ -69,9 +69,10 @@ describe("summary payload", () => {
     expect(agentOnly.participants).toEqual(["agent"]);
   });
 
-  it("keeps scenario entities available for exact naming", () => {
+  it("keeps key_facts for spelling help but does not pass constraints to pad from", () => {
     const payload = buildSummaryPayload(record, turns);
-    expect(payload.must_mention.clinic).toBe(record.scenario.constraints.clinic);
     expect(payload.key_facts).toEqual(record.scenario.key_facts);
+    expect("constraints" in payload).toBe(false);
+    expect("must_mention" in payload).toBe(false);
   });
 });

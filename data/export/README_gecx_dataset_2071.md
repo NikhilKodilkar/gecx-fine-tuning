@@ -9,7 +9,7 @@ The records are synthetic. No real patient data is included. Names, clinics, and
 - **Format:** JSON Lines (one JSON object per line, UTF-8).
 - **Records:** 2,071 unique IDs (`HC-xxxx`), all with `accepted` = true.
 - **Size:** about 13.9 MB.
-- **SHA-256:** `9DFE9B3AFBDFAE583A8F4A92D9C9EF05C61E18732A33927CCA70FB767F8CC608`
+- **SHA-256:** `CA89D565384AC560E702E5AAFC3E949C7837B13BB8596DDEB7D1FA743828A9D2`
 
 ## Split counts
 
@@ -56,8 +56,8 @@ Every record in this file has a non-empty transcript and an `expected_output` (c
 
 1. **Labels are the generator's targets, checked by one validator.** `expected_output` labels were written to match the scenario. The blind validator agreed on the labels for every accepted record. A second pass with a different model is exactly the check that would catch errors.
 2. **Blind validator is noisy.** In an earlier re-run on accepted records, about 19% failed the blind check again. Some accepted labels may be debatable, especially at the boundary between `callback_needed`, `patient_action_required`, and `clarify_with_patient`.
-3. **Summaries are mixed in style.** Most summaries were regenerated from the clean transcript. The first batch (about 1,000 records) still has older summaries that have not been regenerated. Check summaries against the transcript for accuracy.
-4. **Date of birth in summaries.** Where a DOB is a key fact, the summary is required to state it. Not every older summary has been checked for this.
+3. **Summaries were regenerated (Nov 22, 2026).** All accepted `gen-v1` and `gen-v1.1` summaries (1,603 IDs) were rewritten with the current transcript-based summarizer (`prompts/summary.md`). One ID (`HC-2240`) kept its prior summary after retries failed the coverage check; that prior summary already passes the current coverage rules.
+4. **Date of birth in summaries.** Where a DOB is a key fact, the current summarizer is required to state it.
 5. **Noise is synthetic.** Transcript noise (ASR-style confusions) is generated from a confusion table. It is not real ASR output.
 6. **test_iid is 16 records over its target of 180** and train is 26 under its target of 1,440. This is because whole templates are assigned to one split.
 

@@ -1,0 +1,2691 @@
+{
+  "dropped_summary_ids": [
+    "HC-0095",
+    "HC-0605",
+    "HC-0703",
+    "HC-0773",
+    "HC-0829",
+    "HC-1276",
+    "HC-1374",
+    "HC-2566",
+    "HC-2550",
+    "HC-2576",
+    "HC-2967"
+  ],
+  "outcome_mismatch_flags": [
+    {
+      "id": "HC-0046",
+      "next_step": "clinic_to_call_back",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    },
+    {
+      "id": "HC-0487",
+      "next_step": "call_patient_when_slot_opens",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    },
+    {
+      "id": "HC-0488",
+      "next_step": "call_patient_when_slot_opens",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    },
+    {
+      "id": "HC-0482",
+      "next_step": "call_patient_when_slot_opens",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    },
+    {
+      "id": "HC-0490",
+      "next_step": "call_patient_when_slot_opens",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    },
+    {
+      "id": "HC-1951",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-2568",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-2572",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-2635",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-2636",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-2707",
+      "next_step": "patient_to_call_back_with_info",
+      "outcome": "callback_needed",
+      "expected_outcome": "patient_action_required"
+    },
+    {
+      "id": "HC-3062",
+      "next_step": "call_patient_when_slot_opens",
+      "outcome": "patient_action_required",
+      "expected_outcome": "callback_needed"
+    }
+  ],
+  "review_queue": [
+    {
+      "id": "HC-0009",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms telehealth support will call the patient tomorrow to obtain contact details and assist with the video link and login."
+    },
+    {
+      "id": "HC-0001",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the telehealth coordinator will call Marcus at 555-0142 after 3pm to help with portal activation and the video link before Monday's visit."
+    },
+    {
+      "id": "HC-0004",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises the telehealth team will call after 2 PM with the link, login steps, exact cost, and medication confirmation, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0011",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to get her father's permission and then call back with him nearby, so the patient must obtain the missing authorization and return the call."
+    },
+    {
+      "id": "HC-0016",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the telehealth coordinator will call the patient back today to walk through setup and confirm the refill, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0024",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the caller to obtain either the correct date of birth or the Northstar member ID and call back before verification and telehealth setup can proceed."
+    },
+    {
+      "id": "HC-0025",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the clinic will call the daughter back once the preferred contact method is available to finish the video setup."
+    },
+    {
+      "id": "HC-0033",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent directs the caller to confirm the patient's preferred contact and then the clinic can send the link, requiring the caller to gather that detail and call back."
+    },
+    {
+      "id": "HC-0036",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms a front desk callback request to verify contact information and send the telehealth link."
+    },
+    {
+      "id": "HC-0040",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the telehealth team will call the patient back with the video link and portal password reset steps."
+    },
+    {
+      "id": "HC-0042",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the telehealth desk will call the patient back to verify the email and assist with the video link and login."
+    },
+    {
+      "id": "HC-0047",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the callback number and says someone from the team will get back to the patient with the exact telehealth steps."
+    },
+    {
+      "id": "HC-0046",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent says a request will be sent to the telehealth desk and the caller should watch for a call, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0044",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent schedules a clinic callback for 3:15 to confirm Ruth's details and provide the telehealth link and login steps."
+    },
+    {
+      "id": "HC-0049",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the telehealth team should reach out to the patient with the link and login steps before Thursday."
+    },
+    {
+      "id": "HC-0051",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent submitted a callback request for the telehealth team to call the patient after 4pm with the video link and login steps before Thursday."
+    },
+    {
+      "id": "HC-0048",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent submits the telehealth invite request and promises the clinic will be in touch before Thursday, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0103",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to call back with his mailing address to confirm the pending Thursday 2:15 appointment."
+    },
+    {
+      "id": "HC-0187",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to decide on the visit type and call back to get scheduled, so the patient must call back with that information."
+    },
+    {
+      "id": "HC-0190",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the clinic will call the patient back to confirm the appointment and clarify the balance, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0206",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to check with the pharmacy or his notes and call back with the visit type before the appointment can be rescheduled."
+    },
+    {
+      "id": "HC-0279",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to check the portal for the exact appointment date and time and call back or message with that confirmation before the cancellation can be processed."
+    },
+    {
+      "id": "HC-0283",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent flags a callback request and says someone will call the patient's mother directly to confirm the cancellation."
+    },
+    {
+      "id": "HC-0370",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to call the billing line to settle the $78.68 balance before the appointment can be finalized."
+    },
+    {
+      "id": "HC-0372",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to pay the balance and call back once it shows zero to book the Monday follow-up."
+    },
+    {
+      "id": "HC-0408",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the scheduling team will call the patient back to confirm the cancellation, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0411",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the scheduling team will call the patient back to confirm the cancellation, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-0412",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call the clinic back tomorrow or stop by to confirm the cancellation directly with Dr. Considine's clinical team."
+    },
+    {
+      "id": "HC-0433",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "low",
+      "rationale": "The agent says the follow-up request will be noted and sent for Dr. Parker's nurse review before the Wednesday slot can be confirmed, though the patient may also need to call back."
+    },
+    {
+      "id": "HC-0434",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "low",
+      "rationale": "The agent says he will put in a note for the nurse to review whether the Monday opening fits a routine checkup, though routing is uncertain."
+    },
+    {
+      "id": "HC-0437",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs Marcus to call Lakeside Benefits about the $302.10 balance and then call the clinic back to book."
+    },
+    {
+      "id": "HC-0439",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to confirm Friday with her mother and then call back or contact scheduling, with nothing booked or flagged yet."
+    },
+    {
+      "id": "HC-0442",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the request will be put in for review and someone should reach out, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0449",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The patient plans to try the portal and call billing if needed, with no appointment change completed or clinic follow-up promised."
+    },
+    {
+      "id": "HC-0450",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent says a note will be left and the patient should hear something by tomorrow, but the handling of the scheduling and refill requests remains unclear."
+    },
+    {
+      "id": "HC-0456",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to check with billing about the balance and coverage question before calling back to reschedule."
+    },
+    {
+      "id": "HC-0455",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent says someone should follow up about scheduling and the refill, but no specific handler or timeframe is confirmed."
+    },
+    {
+      "id": "HC-0459",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent flags the fee question for billing and the patient waits for a callback, but the agent is explicitly uncertain whether billing will call."
+    },
+    {
+      "id": "HC-0465",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent submitted the cancellation request and confirmed the scheduling team will follow up with the patient, who only needs to wait for the callback."
+    },
+    {
+      "id": "HC-0470",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent leaves the cancellation unfinalized and asks the caller to confirm with the patient and call back with her decision."
+    },
+    {
+      "id": "HC-0473",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent advises the patient to call the billing office directly about the cancellation fee, and the patient agrees to do so."
+    },
+    {
+      "id": "HC-0476",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back to confirm the cancellation and decide whether to send a message to Dr. Greenfelder."
+    },
+    {
+      "id": "HC-0488",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "call_patient_when_slot_opens",
+      "confidence": "high",
+      "rationale": "The agent confirms the patient is added to Dr. Runte's Friday cancellation callback list with no appointment booked, so the clinic calls when a slot opens."
+    },
+    {
+      "id": "HC-0482",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "call_patient_when_slot_opens",
+      "confidence": "high",
+      "rationale": "The patient is added to the Thursday cancellation list with no appointment booked, and the clinic will call if a slot opens."
+    },
+    {
+      "id": "HC-0541",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent confirms the patient should call Summit Care to find out the required documentation, and the patient agrees to do so."
+    },
+    {
+      "id": "HC-0523",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to check his father's pill count and pharmacy receipts and call back, so the patient must gather information and return the call."
+    },
+    {
+      "id": "HC-0542",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agreed plan is for the patient to call Lakeside Benefits first to check and expedite the prior authorization."
+    },
+    {
+      "id": "HC-0543",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Northstar first to determine whether the insurer needs anything from them."
+    },
+    {
+      "id": "HC-0544",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent says they will put a note in the chart so the nurse sees it, routing the prior auth request for clinical handling."
+    },
+    {
+      "id": "HC-0546",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Summit Care about the prior authorization and obtain a reference number."
+    },
+    {
+      "id": "HC-0545",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs Marcus to call Northstar to open the prior authorization request, and the patient confirms he will call the insurer now."
+    },
+    {
+      "id": "HC-0640",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to check his bottle for refill count and fill date, then call back or use the portal so the prescription can be sent to Lakeview Rx."
+    },
+    {
+      "id": "HC-0685",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to confirm the dose with her mother and then call the clinic back before the refill can proceed."
+    },
+    {
+      "id": "HC-0756",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to confirm the dose and call back so the prior authorization request can proceed."
+    },
+    {
+      "id": "HC-0767",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent told the patient to check the bottle and call back with the exact daily dose and pickup date, and the patient confirmed he will call back later."
+    },
+    {
+      "id": "HC-0775",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back with the Lakeview Rx phone number so the transfer request can be started."
+    },
+    {
+      "id": "HC-0780",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back with the pharmacy's contact details and the medication strength and directions from the bottle."
+    },
+    {
+      "id": "HC-0811",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the clinic will follow up by phone after sorting out the account question, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0824",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to check the bottle's fill date and remaining pill count at home and call back with that information."
+    },
+    {
+      "id": "HC-0877",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to check the bottle label for the exact dose and call back before the refill can be sent."
+    },
+    {
+      "id": "HC-0886",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "high",
+      "rationale": "The agent states the refill cannot proceed without the doctor reviewing it and that the request will be passed to Dr. Durgan's team."
+    },
+    {
+      "id": "HC-0908",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The patient must call Greenleaf Drugstore to confirm the Summit Care copay for lisinopril before calling the clinic back to complete the transfer."
+    },
+    {
+      "id": "HC-0928",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The patient says they will contact Cornerstone Pharmacy first and then call the nurse if needed, so the immediate next step is contacting a third party."
+    },
+    {
+      "id": "HC-0933",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "low",
+      "rationale": "The agent leaves a note for the nursing side to authorize the refill, though the patient is also told to retry the portal or call the nursing line."
+    },
+    {
+      "id": "HC-0943",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The agent directs the patient to call the main line or contact Dr. Mertz directly, with no clinic action confirmed."
+    },
+    {
+      "id": "HC-0942",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the refill request is flagged for follow-up and someone from the clinic will call the patient back, with no specific time or person promised."
+    },
+    {
+      "id": "HC-0947",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to count the remaining tablets and then contact the pharmacy or clinic with that number, with no callback promised."
+    },
+    {
+      "id": "HC-0949",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent submits a request for Dr. Grant's nurse line to review the early refill and increased inhaler use and call the patient."
+    },
+    {
+      "id": "HC-0955",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says a note will be left for the nurse and billing to review and that someone may call the patient back later today or tomorrow, with no more specific single callback pathway clearly established."
+    },
+    {
+      "id": "HC-0962",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent flags the request for follow-up and says someone from the clinic will be in touch, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-0964",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to start by calling Summit Street Pharmacy about the transfer, with the clinic only contacted again if the pharmacy cannot help."
+    },
+    {
+      "id": "HC-0978",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent routed the sertraline side-effect question to the nurse team for clinical review, with follow-up timing left uncertain."
+    },
+    {
+      "id": "HC-0983",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent is transferring the caller to the nurse desk for clinical review of the metformin question."
+    },
+    {
+      "id": "HC-0985",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent escalates the clinical question and refill timing for triage nurse review, making nurse routing the specific next step."
+    },
+    {
+      "id": "HC-0988",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "route_to_nurse",
+      "confidence": "high",
+      "rationale": "The agent is transferring the caller to the nurse's line to determine the clinical follow-up for the dizziness question."
+    },
+    {
+      "id": "HC-1015",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent ends by telling Karen to call back with her mother's member ID and group number, which she must first obtain from the insurance card."
+    },
+    {
+      "id": "HC-1017",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to find the Northstar member ID and effective date and call billing back before the claim can be resubmitted."
+    },
+    {
+      "id": "HC-1036",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to call back with her Summit Care card or bring it in, and she confirms she will call back with the card."
+    },
+    {
+      "id": "HC-1020",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to call back with the member ID and group number, and the patient confirms he must find his card and call back with the policy details."
+    },
+    {
+      "id": "HC-1037",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to check with Blue Peak Coverage about whether the claim is on file, and he agrees to call them."
+    },
+    {
+      "id": "HC-1038",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call Blue Peak about the denial and report back if the insurer says the issue is on the clinic's end."
+    },
+    {
+      "id": "HC-1039",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Lakeside Benefits to check whether a claim was submitted and then report back."
+    },
+    {
+      "id": "HC-1040",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The patient agrees to call Evergreen Mutual Health first to check the claim, and the agent asks them to call back with a reference number if the issue is on the clinic's side."
+    },
+    {
+      "id": "HC-1041",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call the billing office directly tomorrow to confirm what is needed for the resubmission."
+    },
+    {
+      "id": "HC-1082",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the billing team will call the patient to collect the member ID and visit date, so a clinic callback is the clear next step."
+    },
+    {
+      "id": "HC-1149",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to confirm the mailing address and call back so the itemized statement can be sent."
+    },
+    {
+      "id": "HC-1187",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the billing team will call the patient tomorrow morning to review the balance and schedule her follow-up."
+    },
+    {
+      "id": "HC-1237",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to find the statement description line and date of service, then call back so the balance can be reviewed."
+    },
+    {
+      "id": "HC-1239",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to find the receipt and call back with the payment date and method, so the patient must gather information and return the call."
+    },
+    {
+      "id": "HC-1274",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to find the account number on the bill and call back before the payment plan can be set up."
+    },
+    {
+      "id": "HC-1277",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back once they have the verified mailing address and ZIP code needed to set up the payment plan."
+    },
+    {
+      "id": "HC-1295",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to call back with the street address so the itemized statement can be sent."
+    },
+    {
+      "id": "HC-1336",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to ask her mother for a monthly amount and plan authorization, then call the clinic back."
+    },
+    {
+      "id": "HC-1363",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to check the EOB and contact Summit Care for claim details before calling the clinic back."
+    },
+    {
+      "id": "HC-1368",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to call Northstar to clarify the denial and obtain a reference number before the clinic can rebill."
+    },
+    {
+      "id": "HC-1377",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to call Evergreen Mutual Health and obtain the explanation of benefits before the clinic can review the charge."
+    },
+    {
+      "id": "HC-1390",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to call Anchor Health Assurance to reprocess the claim before the clinic can adjust the balance."
+    },
+    {
+      "id": "HC-1419",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to call back with their current mailing address so the itemized statement request can be submitted."
+    },
+    {
+      "id": "HC-1421",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to check the correct mailing address and call back or update the portal before the itemized statement can be sent."
+    },
+    {
+      "id": "HC-1430",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises someone will contact Marcus after reviewing the claim, but no specific callback type is confirmed."
+    },
+    {
+      "id": "HC-1439",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent repeatedly instructs the patient to call Anchor Health Assurance first to reprocess the claim, and the patient agrees to do so."
+    },
+    {
+      "id": "HC-1440",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The patient decides to call Summit Care first, and the agent endorses that as the next step."
+    },
+    {
+      "id": "HC-1458",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the payment plan request is noted and billing will review and call the patient back."
+    },
+    {
+      "id": "HC-1457",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The agent ends by telling the caller to sort out authorization with her father and check with the billing office about the correct form, with no clinic follow-up confirmed."
+    },
+    {
+      "id": "HC-1456",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The agent ends by telling Dana to call the billing office if she does not hear back, leaving the patient to contact that third party, though the follow-up is conditional and ambiguous."
+    },
+    {
+      "id": "HC-1469",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The agent says nothing is confirmed and the patient may need to contact billing herself to finalize the payment plan."
+    },
+    {
+      "id": "HC-1470",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Northstar to confirm claim finalization and deductible status before calling the clinic back."
+    },
+    {
+      "id": "HC-1471",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent advises the caller to contact the billing office directly if the itemized statement does not arrive, and the caller agrees to do so."
+    },
+    {
+      "id": "HC-1472",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the billing team will call the patient, likely tomorrow, to clarify details before the statement is sent."
+    },
+    {
+      "id": "HC-1478",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent takes the patient's number and says the billing team or the agent will follow up about the itemized statement, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-1479",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent says the request cannot be submitted until Dana decides which statement she wants, and Dana says she will think about it and get back to the clinic."
+    },
+    {
+      "id": "HC-1481",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to have the patient call the clinic directly or come in so the address can be confirmed before the itemized statement is sent."
+    },
+    {
+      "id": "HC-1484",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "send_itemized_statement",
+      "confidence": "high",
+      "rationale": "The agent submits the request for the full itemized statement to be sent to the patient's address on file."
+    },
+    {
+      "id": "HC-1485",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "high",
+      "rationale": "The agent ends by directing the patient to call the billing office if they do not hear anything, so the patient must contact another party."
+    },
+    {
+      "id": "HC-1488",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Dana to find the referral notice and provide the specialist or office name by calling back, bringing it in, or sending a portal photo."
+    },
+    {
+      "id": "HC-1487",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the referral team will call the patient to clarify the denial and next steps, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-1495",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says Dr. Berge's team will clarify and the clinic will call back within a couple of days with next steps."
+    },
+    {
+      "id": "HC-1489",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Karen to find the denial letter and call back with the reference number or specialist's name so the clinic can proceed."
+    },
+    {
+      "id": "HC-1499",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the referral team will call back within one business day after clarifying the denial, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-1517",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to find the denial letter's reference number and deadline and call back, and the patient agrees to do so."
+    },
+    {
+      "id": "HC-1511",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to find the denial letter and call back with the reference number and reason code before anything can proceed."
+    },
+    {
+      "id": "HC-1519",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly instructs the patient to call back with the denial reason code from the letter they need to find at home."
+    },
+    {
+      "id": "HC-1527",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises the referral coordinator will call the patient back after reviewing the denial, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-1520",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the referral coordinator will call the patient back to clarify the denial, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-1528",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent explicitly instructs the patient to call Summit Care Insurance to get the denial reason, required information, and reference number before calling the clinic back."
+    },
+    {
+      "id": "HC-1530",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the team will clarify the denial with the insurer and Dr. Breitenberg's office and then call the patient back, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-1531",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient's mother to call Northstar's member services number to confirm who must submit the appeal."
+    },
+    {
+      "id": "HC-1532",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to start by calling Anchor Health Assurance to get the denial details and find out what is needed."
+    },
+    {
+      "id": "HC-1533",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to check the denial letter for details and call back once they know what it says."
+    },
+    {
+      "id": "HC-1535",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "high",
+      "rationale": "The agent sent an urgent message to Dr. Beatty's team to review the denial and decide who files the appeal, so provider review is the next step."
+    },
+    {
+      "id": "HC-1536",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Northstar first to obtain the exact denial reason and appeal deadline."
+    },
+    {
+      "id": "HC-1534",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the caller to contact Anchor Health Assurance first to determine what is needed for the appeal."
+    },
+    {
+      "id": "HC-1661",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to obtain the specialist's office and fax details and call the clinic back so the records can be sent."
+    },
+    {
+      "id": "HC-1760",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to find their Summit Care member ID and call back before the referral request can be submitted."
+    },
+    {
+      "id": "HC-1765",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The patient agreed to find the specialist list and call back with the new specialist's name, so the referral change is not completed on this call."
+    },
+    {
+      "id": "HC-1850",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises the records team will verify the receiving office and call the patient back today with the next step."
+    },
+    {
+      "id": "HC-1859",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises the referral coordinator will call the patient back with a status update, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-1921",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "follow_up_with_specialist_office",
+      "confidence": "high",
+      "rationale": "The agent agrees to make a note to follow up with the cardiology office about the pending referral."
+    },
+    {
+      "id": "HC-1919",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent leaves a note for the referral coordinator to review the status and get back to the caller, but the follow-up is vague and not guaranteed."
+    },
+    {
+      "id": "HC-1927",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "high",
+      "rationale": "The agent flags the referral for Dr. Towne-Waelchi's team to review and confirm whether it was sent, with follow-up after that review."
+    },
+    {
+      "id": "HC-1928",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent will flag the referral for Dr. Ruecker's team and says the referral coordinator or nurse will follow up, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-1933",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "follow_up_with_specialist_office",
+      "confidence": "low",
+      "rationale": "The agent marks the referral urgent and asks the coordinator to check with the specialist office and reach out, though the follow-up is not firmly guaranteed."
+    },
+    {
+      "id": "HC-1934",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "low",
+      "rationale": "The patient will request the referral through the portal so Dr. Mayer can review and place it, though the ending also includes a conditional patient callback."
+    },
+    {
+      "id": "HC-1935",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "low",
+      "rationale": "The agent states the referral must come from Dr. Gislason and cannot be approved by staff, so provider review is required before the referral proceeds."
+    },
+    {
+      "id": "HC-1939",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent noted the referral request and said someone from the clinic should call the patient, without a more specific routing commitment."
+    },
+    {
+      "id": "HC-1943",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "provider_review_required",
+      "confidence": "high",
+      "rationale": "The agent will send the request to Dr. Friesen, who must place the referral order before scheduling and follow-up can occur."
+    },
+    {
+      "id": "HC-1950",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises someone from the clinic will call Marcus back about the referral next step, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-1953",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to find a new in-network specialist and then call back with that name before the referral can be changed."
+    },
+    {
+      "id": "HC-1955",
+      "split": "train",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_other_party",
+      "confidence": "low",
+      "rationale": "The agent directs the patient to decide whether to call Dr. King's office or the referral desk, so the patient must contact another party."
+    },
+    {
+      "id": "HC-1959",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the referral team has the patient's number and a note, and someone should follow up about the specialist change."
+    },
+    {
+      "id": "HC-1971",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to obtain the specialist's requirements and fax or secure email, then call back so the records transfer can proceed."
+    },
+    {
+      "id": "HC-2010",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back once they have the full member ID so the clinic can check the prior auth status."
+    },
+    {
+      "id": "HC-2026",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent agrees the fastest next step is for the patient to call Anchor Health Assurance directly to check on the authorization."
+    },
+    {
+      "id": "HC-2027",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Northstar Health Plan first to confirm whether the insurer needs anything for the pending prior authorization."
+    },
+    {
+      "id": "HC-2028",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to check whether the patient received any insurer letters or calls and call back if she has not, so the patient must gather information and follow up."
+    },
+    {
+      "id": "HC-2031",
+      "split": "test_novel",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent flags the prior authorization for a follow-up call after checking with Evergreen, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-2243",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back with the member ID and group number from his insurance card to complete the update."
+    },
+    {
+      "id": "HC-2260",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to find the member ID and call back so the clinic can confirm coverage before Thursday."
+    },
+    {
+      "id": "HC-2353",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Northstar directly to confirm the prior authorization and coverage before Friday's procedure."
+    },
+    {
+      "id": "HC-2362",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "verify_coverage_with_payer",
+      "confidence": "high",
+      "rationale": "The agent says they will check with Lakeside Benefits and call the patient back with the coverage details."
+    },
+    {
+      "id": "HC-2374",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the insurance update and billing question are being passed to billing and that someone will call the patient back to confirm."
+    },
+    {
+      "id": "HC-2375",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent ends by saying the insurance will be updated once Jamie calls back with the member ID and group number from the card."
+    },
+    {
+      "id": "HC-2384",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent confirms the patient must call Anchor Health Assurance to check out-of-network reimbursement before calling back to schedule."
+    },
+    {
+      "id": "HC-2388",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "verify_coverage_with_payer",
+      "confidence": "high",
+      "rationale": "The agent confirms the billing team will verify the patient's specific Summit Care plan and call back with the network status."
+    },
+    {
+      "id": "HC-2412",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs Marcus to call Summit Care member services for the EOB breakdown and report back if a clinic billing issue is identified."
+    },
+    {
+      "id": "HC-2414",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Summit Care to confirm coverage details for the Friday service, so the patient must contact the insurer."
+    },
+    {
+      "id": "HC-2419",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to confirm coverage with Evergreen Mutual Health and call back only if a reference number is obtained."
+    },
+    {
+      "id": "HC-2433",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says someone should get back to the patient about which plan applies to the visit, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-2436",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises to note the new plan and start date and says the clinic will be in touch, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-2438",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises someone will call back about the insurance update and balance, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-2439",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent says the member ID is required to update the insurance and the caller ends by saying she will find the card and try again."
+    },
+    {
+      "id": "HC-2454",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to confirm out-of-network benefits with Evergreen Mutual Health before calling back to schedule."
+    },
+    {
+      "id": "HC-2456",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent advises Marcus to call Evergreen directly to confirm Dr. Berge's network status before booking, and the patient agrees to do so."
+    },
+    {
+      "id": "HC-2475",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to call Evergreen Mutual Health first to clarify the EOB, and the patient agrees to call the insurance."
+    },
+    {
+      "id": "HC-2533",
+      "split": "unassigned_held_out",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "low",
+      "rationale": "The call ends with the daughter planning to have the patient call the clinic herself to verify identity and arrange the telehealth link, so the patient must call back rather than the clinic promising follow-up."
+    },
+    {
+      "id": "HC-2535",
+      "split": "unassigned_held_out",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "low",
+      "rationale": "The agent says someone should follow up about the video link before Thursday, but no specific team or timing is confirmed."
+    },
+    {
+      "id": "HC-2564",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to find their member ID and call back to complete the booking."
+    },
+    {
+      "id": "HC-2567",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent promises to follow up directly with the patient to clarify the medication and balance before booking, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-2568",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "low",
+      "rationale": "The patient must find his Lakeside Benefits member number and provide it before the Wednesday appointment can be scheduled, though the agent's callback wording is somewhat mixed."
+    },
+    {
+      "id": "HC-2574",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent told the patient to find their Summit Care card and call back or visit the front desk to complete the booking."
+    },
+    {
+      "id": "HC-2577",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back once he has the member ID so the appointment can be rescheduled."
+    },
+    {
+      "id": "HC-2587",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the front desk will call the patient back to finish the reschedule once the reference number is available."
+    },
+    {
+      "id": "HC-2635",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The caller must check the appointment time and get back to the clinic before the cancellation can be processed."
+    },
+    {
+      "id": "HC-2643",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the clinic will call back to finish the cancellation once the member ID is available, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-2646",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent confirms the appointment is not cancelled and instructs the patient to find their ID or member number and call back."
+    },
+    {
+      "id": "HC-2650",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to find the confirmation number and call back to complete the cancellation."
+    },
+    {
+      "id": "HC-2654",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs the patient to find the member number and call back to complete the cancellation."
+    },
+    {
+      "id": "HC-2655",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms nothing is canceled yet and the clinic will call back to confirm which Friday appointment to cancel."
+    },
+    {
+      "id": "HC-2700",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to find the member number and call back or bring the card in before anything else can proceed."
+    },
+    {
+      "id": "HC-2703",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient to call back with their Anchor Health Assurance member ID so the appointment can be scheduled."
+    },
+    {
+      "id": "HC-2711",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs Marcus to find his current member ID and call back so the clinic can verify coverage and book the Monday appointment."
+    },
+    {
+      "id": "HC-2735",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly tells the caller to check with her mom and call back with the exact appointment time or calendar date before anything is cancelled."
+    },
+    {
+      "id": "HC-2777",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly tells the patient to find the follow-up order number and call back to schedule the appointment."
+    },
+    {
+      "id": "HC-2778",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the patient to call back with their member ID so coverage can be verified and the booking completed."
+    },
+    {
+      "id": "HC-2795",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly tells the patient to find the confirmation number or exact appointment time and call back to complete the rescheduling."
+    },
+    {
+      "id": "HC-2801",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells Marcus to find his Summit Care member ID and call back so the appointment can be rescheduled."
+    },
+    {
+      "id": "HC-2802",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly asks the patient to find the original booking confirmation number and call back, since the appointment cannot be changed without it."
+    },
+    {
+      "id": "HC-2880",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to find the correct date of birth and call the clinic back to reschedule, with no change made today."
+    },
+    {
+      "id": "HC-2935",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_contact_insurer",
+      "confidence": "high",
+      "rationale": "The agent instructs Marta to call Blue Peak Coverage to verify the charge and obtain a corrected EOB or payment confirmation before calling back to schedule."
+    },
+    {
+      "id": "HC-2940",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the patient the appointment cannot be moved until she calls back with her verified phone number."
+    },
+    {
+      "id": "HC-2949",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly tells Dana to find the exact Monday appointment date and call back before the appointment can be rescheduled."
+    },
+    {
+      "id": "HC-2963",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the cancellation request is logged and the scheduling team will call the patient at 555-0147 to confirm removal."
+    },
+    {
+      "id": "HC-2967",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the request will be passed along and someone will call the patient back about the cancellation and fee."
+    },
+    {
+      "id": "HC-2966",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent could not verify the record and told the patient to call back or visit with a photo ID to complete the cancellation."
+    },
+    {
+      "id": "HC-2970",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The patient must find the appointment confirmation number and call back before the clinic can cancel the appointment."
+    },
+    {
+      "id": "HC-2974",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent instructs Marcus to find his Northstar Health Plan card and call back with the member ID to complete the cancellation."
+    },
+    {
+      "id": "HC-2998",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the caller to find the referral details and authorization and call back, so the request remains incomplete pending that information."
+    },
+    {
+      "id": "HC-3000",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the scheduling team will call the patient back about the Thursday slot and collect the member ID then."
+    },
+    {
+      "id": "HC-3003",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent ends by confirming the patient is on a callback list pending insurance verification, with no more specific callback label fitting."
+    },
+    {
+      "id": "HC-3013",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the scheduling team will call back to confirm the new appointment time once a suitable slot is found."
+    },
+    {
+      "id": "HC-3030",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the caller to get her mom's Blue Peak member ID from the card and call back with it, so the patient must find the missing detail and return the call."
+    },
+    {
+      "id": "HC-3032",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent confirms the cancellation request is noted and that the billing and nursing team will call the patient back within one to two business days."
+    },
+    {
+      "id": "HC-3037",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly instructs Marcus to find his Northstar member ID and call back to complete the pending cancellation."
+    },
+    {
+      "id": "HC-3043",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says someone from the clinic will call back to finish the cancellation and sort out the billing, and the patient is only advised to optionally find the confirmation number before that call."
+    },
+    {
+      "id": "HC-3049",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent explicitly instructs Dana to find the insurance card and call back with the member ID to complete the cancellation."
+    },
+    {
+      "id": "HC-3050",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "clinic_to_call_back",
+      "confidence": "high",
+      "rationale": "The agent says the clinic will call back after checking the balance before finalizing the cancellation, and no more specific callback label fits."
+    },
+    {
+      "id": "HC-3052",
+      "split": "val",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent tells the caller to find the Northstar member ID and call it in, so the patient must call back with that information."
+    },
+    {
+      "id": "HC-3058",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent directs the patient to find her insurance member ID and call back, which takes precedence over the final redundant question since she already said she does not have it."
+    },
+    {
+      "id": "HC-3065",
+      "split": "test_iid",
+      "check_id": "C1",
+      "field": "next_step",
+      "old": "clarify_with_patient",
+      "new": "patient_to_call_back_with_info",
+      "confidence": "high",
+      "rationale": "The agent asks the caller to confirm with her mother whether she would accept another day or provider and then call back with that information."
+    },
+    {
+      "id": "HC-0014",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect,' showing clear satisfaction beyond plain politeness."
+    },
+    {
+      "id": "HC-0017",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect, I see the email,' showing clear satisfaction and relief beyond plain politeness."
+    },
+    {
+      "id": "HC-0006",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes warmly with 'Great, thank you' and a cooperative plan to watch for the item."
+    },
+    {
+      "id": "HC-0082",
+      "split": "val",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller expresses clear satisfaction with the appointment time and closes warmly with 'Thanks so much.'"
+    },
+    {
+      "id": "HC-0180",
+      "split": "test_iid",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect, thanks for your help,' where 'Perfect' signals clear satisfaction beyond plain politeness."
+    },
+    {
+      "id": "HC-0283",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing turns are grudging and distrustful, with 'Fine. Just make sure someone actually calls' showing annoyance despite the final plain thanks."
+    },
+    {
+      "id": "HC-0333",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with a resigned 'Fine' and a distrustful 'Just don't forget,' showing annoyance rather than plain politeness."
+    },
+    {
+      "id": "HC-0355",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with a grudging 'Thanks, I guess' after expressing frustration and pleading 'Just please actually call.'"
+    },
+    {
+      "id": "HC-0361",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' is explicitly grudging and resigned, matching the negative definition."
+    },
+    {
+      "id": "HC-0508",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller expresses clear appreciation and satisfaction with 'Thanks for helping, I appreciate it,' indicating a warm close."
+    },
+    {
+      "id": "HC-0529",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's 'please actually follow through this time' expresses frustration and distrust, and 'Alright. Bye.' is a resigned close."
+    },
+    {
+      "id": "HC-0534",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing turns are resigned and distrustful, emphasizing prior failure and demanding follow-through."
+    },
+    {
+      "id": "HC-0546",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Fine' and 'Thanks, I guess,' showing clear resignation and annoyance."
+    },
+    {
+      "id": "HC-0589",
+      "split": "val",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect, that works. Thanks for checking,' which is clearly warm and satisfied."
+    },
+    {
+      "id": "HC-0654",
+      "split": "train",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "low",
+      "rationale": "The caller's 'That would be great, thank you' and 'Sounds good, I'll hold' show mild warmth and satisfaction, though not strongly effusive."
+    },
+    {
+      "id": "HC-0791",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's last two turns are grudging and distrustful, with 'Fine. Just make sure someone actually calls' followed by a resigned 'Okay. I'll wait for the call.'"
+    },
+    {
+      "id": "HC-0824",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Fine' and 'Thanks, I guess' are grudging and resigned."
+    },
+    {
+      "id": "HC-0947",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' is explicitly grudging and resigned, following frustration about vague instructions."
+    },
+    {
+      "id": "HC-0991",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect, thank you' and a cooperative plan to watch for the call, showing clear warmth and relief."
+    },
+    {
+      "id": "HC-0985",
+      "split": "val",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's last two turns are resigned and dissatisfied, saying 'That's not great' and flatly agreeing to wait."
+    },
+    {
+      "id": "HC-0995",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes warmly with 'Great, thank you' and calmly agrees to wait for follow-up."
+    },
+    {
+      "id": "HC-1003",
+      "split": "test_novel",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller's 'Perfect, that works' expresses clear satisfaction and warmth beyond plain politeness."
+    },
+    {
+      "id": "HC-1023",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller remains frustrated and distrustful, ending with a resigned demand to fix the insurance issue rather than a polite or warm close."
+    },
+    {
+      "id": "HC-1027",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with a grudging, distrustful demand to make sure the issue actually goes through this time."
+    },
+    {
+      "id": "HC-1060",
+      "split": "val",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Perfect. Thank you.' after confirming the account is clear, showing clear satisfaction and relief."
+    },
+    {
+      "id": "HC-1224",
+      "split": "val",
+      "check_id": "C3b",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "positive",
+      "confidence": "high",
+      "rationale": "The caller's 'Perfect' signals clear satisfaction beyond plain politeness."
+    },
+    {
+      "id": "HC-1311",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with a grudging 'Fine' and qualified thanks, showing lingering annoyance."
+    },
+    {
+      "id": "HC-1330",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' is explicitly grudging and resigned, matching the negative definition."
+    },
+    {
+      "id": "HC-1365",
+      "split": "test_iid",
+      "check_id": "C3c",
+      "field": "sentiment",
+      "old": "negative",
+      "new": "neutral",
+      "confidence": "high",
+      "rationale": "The caller closes with plain politeness, thanking the agent for explaining without clear warmth or relief."
+    },
+    {
+      "id": "HC-1439",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with a grudging 'Thanks, I guess' after expressing frustration and resignation."
+    },
+    {
+      "id": "HC-1478",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's last two turns are grudging and distrustful, ending with a resigned 'Fine. Thanks.'"
+    },
+    {
+      "id": "HC-1519",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' is explicitly grudging and resigned, matching the negative definition."
+    },
+    {
+      "id": "HC-1520",
+      "split": "test_novel",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' and demand to 'make sure someone actually calls' are grudging and distrustful."
+    },
+    {
+      "id": "HC-1846",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller closes with 'Thanks, I guess,' a grudging and resigned sign-off."
+    },
+    {
+      "id": "HC-1850",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing turns are resigned and distrustful, with 'Just make sure someone actually calls' showing annoyance."
+    },
+    {
+      "id": "HC-1947",
+      "split": "train",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "low",
+      "rationale": "The caller's final 'Okay. I'll wait for the call. Thanks.' is resigned and follows a grudging 'Fine. Just make sure someone does,' indicating lingering frustration rather than plain politeness."
+    },
+    {
+      "id": "HC-2302",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' is explicitly grudging and resigned, matching the negative definition."
+    },
+    {
+      "id": "HC-2323",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller explicitly states unhappiness and closes with a grudging 'Thanks, I guess.'"
+    },
+    {
+      "id": "HC-2333",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Alright. I'll call them. Thanks, I guess.' is explicitly grudging and resigned, matching the negative definition."
+    },
+    {
+      "id": "HC-2810",
+      "split": "val",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's final turns are resigned and annoyed, ending with 'Fine' and a pointed demand to ensure someone calls."
+    },
+    {
+      "id": "HC-2880",
+      "split": "test_iid",
+      "check_id": "C3a",
+      "field": "sentiment",
+      "old": "neutral",
+      "new": "negative",
+      "confidence": "high",
+      "rationale": "The caller's closing 'Thanks, I guess' and resigned tone about having to dig up information and call back indicate annoyance and resignation."
+    }
+  ]
+}
