@@ -38,7 +38,7 @@ export function difficultyInstructions(difficulty: string): string {
       return [
         "Call ends before the issue is fixed. Do NOT complete the refill, booking, auth, or billing fix on this call.",
         "Enact required_next_step in substance (do not speak the label):",
-        "- clarify_with_patient: the LAST agent turn must ask the caller one specific question for a missing detail; do NOT escalate, transfer, or tell them to call back later instead of asking now.",
+        "- clarify_with_patient: the LAST agent turn must ask the caller for one specific missing detail (as a question or a request like 'I need the member ID'); do NOT escalate, transfer, or tell them to call back later instead of asking now.",
         "- patient_to_call_back_with_info: tell the caller to find the missing detail and call the clinic back; do not ask the question on this call.",
         "- clinic_to_call_back: promise that the clinic will call the patient back; do not finish the request now.",
         "- patient_to_contact_other_party: tell the caller they must contact a third party that is not the insurer.",
@@ -52,7 +52,7 @@ export function difficultyInstructions(difficulty: string): string {
     case "asr_errors":
       return "Write a clean conversation; noise is added later by code. Keep facts clear and recoverable.";
     case "ambiguous_next_step":
-      return "End with unclear ownership of the follow-up. Multiple possible next actions; no clear owner.";
+      return "End with unclear ownership of the follow-up. The agent should explicitly leave next-step ownership uncertain (for example not sure who will take the lead) and make no concrete commitment. Multiple possible next actions; no clear owner.";
     default:
       return "";
   }

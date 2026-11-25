@@ -17,7 +17,13 @@ export type Difficulty =
 
 export type CallerRole = "patient" | "caregiver" | "family_member";
 
-export type Split = "train" | "val" | "test_iid" | "test_novel" | "pending";
+export type Split =
+  | "train"
+  | "val"
+  | "test_iid"
+  | "test_novel"
+  | "unassigned_held_out"
+  | "pending";
 
 export type Turn = { speaker: "agent" | "patient"; text: string };
 
@@ -31,6 +37,11 @@ export type Scenario = {
   caller_mood_end: Sentiment;
   outcome: Outcome;
   required_next_step: string;
+  /** Preserved when labels are corrected after generation. */
+  original_required_next_step?: string;
+  original_outcome?: Outcome;
+  original_caller_mood_end?: Sentiment;
+  original_intent?: string;
   key_facts: string[];
   constraints: {
     target_turns: [number, number];
@@ -49,6 +60,8 @@ export type ExpectedOutput = {
   summary: string;
   outcome: Outcome;
   next_step: string;
+  /** false only when the agent explicitly leaves next-step ownership uncertain and makes no concrete commitment. */
+  next_step_clear?: boolean;
   sentiment: Sentiment;
   disposition_code: string;
 };
@@ -79,6 +92,16 @@ export type FullRecord = {
     prompt_version: string;
     noise_level: string;
     noise_log?: Array<Record<string, unknown>>;
+    quarantine?: boolean;
+    drop_reason?: string;
+    audit_changes?: Array<{
+      field: string;
+      old: string;
+      new: string;
+      reason: string;
+      check_id: string;
+      confidence?: string;
+    }>;
     validation: {
       blind_match: boolean;
       fidelity_pass: boolean;
@@ -110,6 +133,8 @@ export type Taxonomy = {
   outcome_definitions: Record<string, string>;
   next_step_definitions: Record<string, string>;
   sentiment_definitions?: Record<string, string>;
+  next_step_clear_definition?: string;
+  label_decision_rules?: Record<string, string>;
   difficulties: Difficulty[];
   quotas: {
     per_category: number;

@@ -83,34 +83,21 @@ function pickCombo(
     );
     if (natural.length > 0 && rng.chance(0.85)) {
       const chosen = rng.pick(natural);
-      const next = chosen.next_steps.includes("clarify_with_patient")
-        ? "clarify_with_patient"
-        : rng.pick(chosen.next_steps);
+      // Target ~8–12% clarify_with_patient overall: prefer it often on incomplete calls.
+      const next =
+        chosen.next_steps.includes("clarify_with_patient") && rng.chance(0.6)
+          ? "clarify_with_patient"
+          : rng.pick(chosen.next_steps);
       return { outcome: chosen.outcome, next_step: next };
     }
   }
 
   if (difficulty === "ambiguous_next_step") {
-    const withClarify = combos
-      .map((c) => ({
-        outcome: c.outcome,
-        next_steps: c.next_steps.filter((n) => n === "clarify_with_patient"),
-      }))
-      .filter((c) => c.next_steps.length > 0);
-
-    if (withClarify.length > 0) {
-      const chosen = rng.pick(withClarify);
-      return { outcome: chosen.outcome, next_step: "clarify_with_patient" };
-    }
-
-    // Force clarify_with_patient even if not listed — taxonomy should allow it;
-    // fall back to a non-resolved outcome when possible.
-    const fallback = rng.pick(
-      combos.filter((c) => c.outcome !== "resolved").length
-        ? combos.filter((c) => c.outcome !== "resolved")
-        : combos,
-    );
-    return { outcome: fallback.outcome, next_step: "clarify_with_patient" };
+    // Unclear ownership — pick a plausible next_step; next_step_clear is set false on the record.
+    const nonResolved = combos.filter((c) => c.outcome !== "resolved");
+    const pool = nonResolved.length > 0 ? nonResolved : combos;
+    const chosen = rng.pick(pool);
+    return { outcome: chosen.outcome, next_step: rng.pick(chosen.next_steps) };
   }
 
   // Prior-auth dialogues almost always end as callback (submit PA), not escalation.
@@ -253,10 +240,6 @@ export function sampleScenarios(options?: {
         rowRng,
       );
 
-      if (cell.difficulty === "ambiguous_next_step") {
-        next_step = "clarify_with_patient";
-      }
-
       // For incomplete_resolution, outcome must not be resolved
       if (cell.difficulty === "incomplete_resolution" && outcome === "resolved") {
         const alt = pickCombo(
@@ -269,17 +252,7 @@ export function sampleScenarios(options?: {
         next_step = alt.next_step;
       }
 
-      // Only assert taxonomy combo when not forcing clarify outside the table
-      if (
-        cell.difficulty !== "ambiguous_next_step" ||
-        taxonomy.valid_combos[cell.sub_intent]?.some(
-          (c) =>
-            c.outcome === outcome &&
-            c.next_steps.includes("clarify_with_patient"),
-        )
-      ) {
-        assertValidCombo(taxonomy, cell.sub_intent, outcome, next_step);
-      }
+      assertValidCombo(taxonomy, cell.sub_intent, outcome, next_step);
 
       const facts = buildFactBundle(cell.sub_intent, rowRng);
       const secondary =
@@ -294,6 +267,40 @@ export function sampleScenarios(options?: {
       const disposition = dispositionCode(taxonomy, cell.intent, outcome);
       const tid = templateId(cell.intent, cell.sub_intent, cell.difficulty, i + 1);
 
+      // Only attach amount for billing/insurance. ~5% of appointment calls get a deliberate
+      // "balance hold blocks booking" storyline so the model still sees that pattern.
+      const wantsAmount =
+        cell.intent === "billing" ||
+        cell.intent === "insurance" ||
+        (cell.intent === "appointment_scheduling" && rowRng.chance(0.05));
+      const wantsPayer =
+        cell.intent === "insurance" ||
+        cell.intent === "billing" ||
+        cell.sub_intent === "preauth_status" ||
+        cell.sub_intent === "prior_auth_needed" ||
+        cell.sub_intent === "coverage_verification" ||
+        cell.sub_intent === "update_insurance_info" ||
+        cell.sub_intent === "out_of_network_question" ||
+        cell.sub_intent === "eob_explanation" ||
+        cell.sub_intent === "insurance_not_applied" ||
+        cell.sub_intent === "referral_denied";
+      const wantsMedication =
+        cell.intent === "prescription_refill" ||
+        cell.sub_intent === "preauth_status" ||
+        cell.sub_intent === "prior_auth_needed";
+
+      let keyFacts = [...facts.key_facts];
+      if (
+        cell.intent === "appointment_scheduling" &&
+        wantsAmount &&
+        !keyFacts.some((f) => f.toLowerCase().includes("balance"))
+      ) {
+        keyFacts = [
+          ...keyFacts,
+          `A balance of ${facts.amount} is holding the booking until it is cleared`,
+        ].slice(0, 6);
+      }
+
       const record: ScenarioRecord = {
         id: padId(idNum),
         scenario: {
@@ -306,15 +313,15 @@ export function sampleScenarios(options?: {
           caller_mood_end: moods.end,
           outcome,
           required_next_step: next_step,
-          key_facts: facts.key_facts,
+          key_facts: keyFacts,
           constraints: {
             target_turns: [turnLo, turnHi],
             clinic: facts.clinic,
-            payer: facts.payer,
-            medication: facts.medication,
             provider: facts.provider,
-            amount: facts.amount,
             date: facts.date,
+            ...(wantsPayer ? { payer: facts.payer } : {}),
+            ...(wantsMedication ? { medication: facts.medication } : {}),
+            ...(wantsAmount ? { amount: facts.amount } : {}),
           },
         },
         expected_output: {
@@ -322,6 +329,7 @@ export function sampleScenarios(options?: {
           secondary_intents: secondary,
           outcome,
           next_step,
+          next_step_clear: cell.difficulty !== "ambiguous_next_step",
           sentiment: moods.end,
           disposition_code: disposition,
         },

@@ -23,19 +23,23 @@ Minimum comparison, on the same cases and schema:
 
 Metrics: field accuracy and macro F1 for intent, outcome, disposition code, and sentiment; rubric scores for summary and next step; valid-JSON rate; unseen call types; long calls versus short calls; training time and peak VRAM; throughput, p95 latency, and cost per 1,000 calls with stated local-GPU and Gemini price assumptions. A learning curve (for example 100 / 250 / 500 / 1,000 examples) is in scope if time allows.
 
-## Where things stand (2026-11-17)
+## Where things stand (2026-11-25)
 
-Two folders. This repo builds the labelled calls. Training runs on the 4090 in a separate WSL project.
+Two folders. This repo builds the labelled calls. Training runs on the 4090 / Mac MLX in a separate project.
 
 | | State |
 | --- | --- |
-| This repo | Taxonomy, sampler, generator, noise, validator, and tests are in place. Scenarios are sampled in code; one open-weight model writes the call; a different-family model checks it. |
-| Data | The first 1,000 accepted calls are being generated (`npm run` equivalent: `npx tsx gen/run_all.ts --target 1000 --skip-split`). Generation is still running. The full plan is about 2,000 calls. Train, validation, and held-out counts are set after that run finishes. The test set is not frozen. |
-| GPU environment | Verified on Windows 11, Ubuntu 24.04.4 LTS under WSL2, project `D:\projects\gecx-qwen-setup` (`/mnt/d/projects/gecx-qwen-setup`). venv `~/venvs/gecx-qwen`, Python 3.12.3. RTX 4090 24 GiB. PyTorch 2.14.1+cu132 with CUDA available. Triton 3.8.0, GPU target `arch=89`. `import unsloth` succeeds. |
-| Still open on the GPU box | Qwen weights have not been confirmed downloaded. A forward pass and a training step have not been run. xFormers cannot load with this PyTorch build and falls back to PyTorch attention; that warning is recorded and left alone unless inference or training actually fails. |
-| Not started | Untuned smoke test, frozen evaluation, Gemini baseline, fine-tune, learning curve, write-up. |
+| This repo | Taxonomy, sampler, generator, noise, validator, audit (v2→v4.1), and SFT export are in place. |
+| **Final training set** | `reports/gecx_stable_v4_2.jsonl` — **train + eval**, not train-only. Export: `data/sft/{train,val,test_iid,test_novel}.jsonl`. |
+| Quarantine | `reports/gecx_quarantine_v4_2.jsonl` — D10 drops; export guard refuses quarantined rows. |
+| Docs | `reports/stable_audit_v4_2.md`, `reports/GECX_FINAL_REVIEW_AND_TRAINING.md`, `reports/nsc_review_v4.md` (79 optional clarity decisions). |
+| GPU / MLX | Separate fine-tune env (Unsloth on 4090 or MLX-LM on Mac). Copy `data/sft/` + `system_prompt.txt` + `label_schema.json`. |
 
-Next, in order: one untuned Qwen3.5-4B BF16 inference smoke test on a short synthetic call (GPU load, six JSON fields, peak VRAM), then freeze the evaluation set once the 1,000-call batch is in, then a small LoRA pilot (about 50–100 examples) before any full train.
+### Stable v4.1 split counts (source of truth after D10R)
+
+See `reports/stable_audit_v4_1.md` for the live table. Typical shape after v4.1: ~1.9k stable across `train` / `val` / `test_iid` / `test_novel` / `unassigned_held_out` (held-out not exported).
+
+Next: fine-tune on `data/sft/train.jsonl`, early-stop on `val`, report `test_iid` and `test_novel` separately with `python eval/score.py`.
 
 ## How the calls are built
 

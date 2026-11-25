@@ -227,11 +227,15 @@ def audit(records: list[dict]) -> dict:
         full = join_turns(T)
         summ = eo.get("summary", "")
 
-        # C1
+        # C1 — warning only (statement-form clarify is allowed). Allowlist HC-2780.
+        C1_ALLOWLIST = {"HC-2780"}
         if eo.get("next_step") == "clarify_with_patient":
             last_two_agent = agent_turns[-2:] if agent_turns else []
             if not any("?" in a for a in last_two_agent):
-                out["C1_clarify_no_question"].append(rid)
+                if rid in C1_ALLOWLIST:
+                    out["C1_clarify_no_question_allowlisted"].append(rid)
+                else:
+                    out["C1_clarify_no_question_warning"].append(rid)
                 caller_tail = " ".join(caller_turns[-2:]).lower() if caller_turns else ""
                 if (
                     contains_any(agent_end, PATIENT_CALLS_BACK)
@@ -245,6 +249,39 @@ def audit(records: list[dict]) -> dict:
                     out["C1b_clinic_will_call"].append(rid)
                 else:
                     out["C1c_unclear"].append(rid)
+
+        # Scenario vs expected_output sync
+        if sc.get("required_next_step") != eo.get("next_step"):
+            out["scenario_next_step_mismatch"].append(rid)
+        if sc.get("caller_mood_end") != eo.get("sentiment"):
+            out["scenario_sentiment_mismatch"].append(rid)
+        if sc.get("outcome") != eo.get("outcome"):
+            out["scenario_outcome_mismatch"].append(rid)
+
+        # disposition_code must be PREFIX[intent] + "_" + outcome.upper()
+        PREFIX = {
+            "appointment_scheduling": "APPT",
+            "prescription_refill": "RX",
+            "billing": "BILL",
+            "referral": "REF",
+            "insurance": "INS",
+        }
+        intent = eo.get("intent")
+        outcome = eo.get("outcome")
+        if intent in PREFIX and isinstance(outcome, str):
+            want = PREFIX[intent] + "_" + outcome.upper()
+            if eo.get("disposition_code") != want:
+                out["disposition_code_mismatch"].append(rid)
+
+        # next_step_clear required
+        if "next_step_clear" not in eo or not isinstance(eo.get("next_step_clear"), bool):
+            out["missing_next_step_clear"].append(rid)
+        elif eo.get("next_step_clear") is False:
+            out["next_step_clear_false"].append(rid)
+
+        # Quarantine must not appear in a "stable" audit input
+        if (r.get("meta") or {}).get("quarantine") is True:
+            out["quarantined_in_stable_file"].append(rid)
 
         # C2
         bad = []

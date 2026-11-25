@@ -109,13 +109,26 @@ next_step_definitions:
   patient_to_contact_other_party: "The patient must contact someone other than the insurer themselves (for example a specialist office, pharmacy, or billing third party)."
   patient_to_call_back_with_info: "The call ends with the patient needing to find a missing detail and call the clinic back. The agent does not ask for that detail on this call."
   clinic_to_call_back: "The clinic will call the patient back later about this request. Use a more specific callback next step when one fits (for example call_patient_when_slot_opens or provider_review_required)."
-  clarify_with_patient: "Only when the agent asks the caller, in one of the last two agent turns, for one specific missing detail (for example an ID, member number, date, or which appointment). If the caller is told to find it and call back, use patient_to_call_back_with_info instead. The request is not completed on this call."
+  clarify_with_patient: "Only when the agent asks the caller, in one of the last two agent turns, for one specific missing detail (for example an ID, member number, date, or which appointment) — as a question or as a request like 'I need X'. If the caller is told to find it and call back, use patient_to_call_back_with_info instead. The request is not completed on this call."
 
 # Sentiment is read from the caller's last two turns, not from the planned scenario mood.
 sentiment_definitions:
   negative: "Grudging, resigned, or annoyed close (for example Thanks I guess, Fine, just make sure it happens)."
   neutral: "Plain politeness (for example Okay thanks, Thanks for your help)."
   positive: "Clearly warm or relieved (for example Perfect thank you so much, That's exactly what I needed)."
+
+# next_step_clear: always fill next_step with the best guess; set clear=false only when ownership is explicitly uncertain.
+next_step_clear_definition: >
+  next_step_clear = false only when the agent explicitly says the next step or its owner is uncertain
+  (for example "not sure who will take the lead", "could go either way", "it may be a different person")
+  and makes no concrete commitment (no "we'll call you after Tuesday", no "call your insurer").
+  Otherwise true. next_step is always filled with the most plausible label even when clear is false.
+
+# Decision rules for intent/outcome edge cases (v3 audit).
+label_decision_rules:
+  D8_prior_auth_medication_intent: "Prior authorization for a medication → intent insurance (sub_intent preauth_status)."
+  D9_dual_next_move_outcome: "When both sides have a next move, outcome follows who must act first: patient must supply info first → patient_action_required; clinic acts first → callback_needed."
+  D10_cancellation_to_billing_drift: "A cancellation call that turns into a billing call is drift → call_quality_ok = false (drop, do not promote)."
 
 difficulties:
   - straightforward

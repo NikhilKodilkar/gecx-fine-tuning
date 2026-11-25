@@ -1,7 +1,8 @@
+import { dispositionCode } from "./lib/disposition.js";
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig, loadTaxonomy } from "./lib/loadConfig.js";
 import { readPrompt } from "./lib/prompts.js";
-import type { Scenario, Taxonomy, Turn } from "./lib/types.js";
+import type { Outcome, Scenario, Taxonomy, Turn } from "./lib/types.js";
 
 export type BlindPrediction = {
   intent: string;
@@ -285,20 +286,43 @@ export function sentimentsCompatible(
   return soft.has(expected) && soft.has(predicted);
 }
 
+/** Optional expected_output targets for post-audit blind match (prefer over scenario). */
+export type BlindTargets = {
+  intent?: string;
+  outcome?: string;
+  next_step?: string;
+  sentiment?: string;
+  disposition_code?: string;
+};
+
+/** disposition_code must be PREFIX[intent] + "_" + outcome.upper(). */
+export function dispositionMatches(
+  intent: string,
+  outcome: string,
+  code: string,
+): boolean {
+  return dispositionCode(loadTaxonomy(), intent, outcome as Outcome) === code;
+}
+
 export function scoreValidation(options: {
   scenario: Scenario;
   blind: BlindPrediction;
   fidelity: FidelityResult;
+  expected?: BlindTargets;
 }): ValidationResult {
   const reasons: string[] = [];
   const { scenario, blind, fidelity } = options;
+  const intentTarget = options.expected?.intent ?? scenario.intent;
+  const outcomeTarget = options.expected?.outcome ?? scenario.outcome;
+  const nextTarget = options.expected?.next_step ?? scenario.required_next_step;
+  const sentTarget = options.expected?.sentiment ?? scenario.caller_mood_end;
 
-  const intentOk = blind.intent === scenario.intent;
-  const outcomeOk = blind.outcome === scenario.outcome;
-  const nextOk = blind.next_step === scenario.required_next_step;
-  const sentExact = blind.sentiment === scenario.caller_mood_end;
+  const intentOk = blind.intent === intentTarget;
+  const outcomeOk = blind.outcome === outcomeTarget;
+  const nextOk = blind.next_step === nextTarget;
+  const sentExact = blind.sentiment === sentTarget;
   const sentOk = sentimentsCompatible(
-    scenario.caller_mood_end,
+    sentTarget,
     blind.sentiment,
     scenario.difficulty,
   );
@@ -328,9 +352,9 @@ export function scoreValidation(options: {
   ) {
     console.log(
       `[incomplete_diag] ${scenario.intent}|${scenario.sub_intent} ` +
-        `out ${scenario.outcome}->${blind.outcome} ` +
-        `next ${scenario.required_next_step}->${blind.next_step} ` +
-        `sent ${scenario.caller_mood_end}->${blind.sentiment} ` +
+        `out ${outcomeTarget}->${blind.outcome} ` +
+        `next ${nextTarget}->${blind.next_step} ` +
+        `sent ${sentTarget}->${blind.sentiment} ` +
         `reasons=${reasons.join(",")}`,
     );
   }
@@ -368,16 +392,39 @@ export function scoreValidation(options: {
   };
 }
 
-/** Audit C1 gate: clarify_with_patient must ask a question in the last two agent turns. */
+/** Warning-only C1 helper: last two agent turns contain a '?'. */
 export function clarifyHasQuestion(turns: Turn[]): boolean {
   const agent = turns.filter((t) => t.speaker === "agent").map((t) => t.text);
   const lastTwo = agent.slice(-2);
   return lastTwo.some((t) => t.includes("?"));
 }
 
+/** LLM judge: agent asks for one specific missing detail (question or request). */
+export async function clarifyAsksForDetail(turns: Turn[]): Promise<boolean> {
+  const agent = turns.filter((t) => t.speaker === "agent");
+  const lastTwo = agent.slice(-2);
+  const config = loadConfig();
+  const content = await chatCompletion({
+    model: config.validator.model,
+    temperature: 0,
+    json: true,
+    max_tokens: 256,
+    messages: [
+      { role: "system", content: readPrompt("clarify_request_judge.md") },
+      {
+        role: "user",
+        content: JSON.stringify({ last_two_agent_turns: lastTwo }),
+      },
+    ],
+  });
+  const parsed = extractAndUnwrapJson(content) as { asks_for_detail?: boolean };
+  return parsed.asks_for_detail === true;
+}
+
 export async function validateRecord(options: {
   scenario: Scenario;
   turns: Turn[];
+  expected?: BlindTargets;
 }): Promise<ValidationResult> {
   const blind = await blindLabel(options.turns);
   const fidelity = await fidelityCheck(options.scenario, options.turns);
@@ -385,14 +432,29 @@ export async function validateRecord(options: {
     scenario: options.scenario,
     blind,
     fidelity,
+    expected: options.expected,
   });
 
-  if (
-    options.scenario.required_next_step === "clarify_with_patient" &&
-    !clarifyHasQuestion(options.turns)
-  ) {
-    scored.reasons.push("clarify_without_question");
-    scored.accept = false;
+  const nextTarget =
+    options.expected?.next_step ?? options.scenario.required_next_step;
+  if (nextTarget === "clarify_with_patient") {
+    const asks = await clarifyAsksForDetail(options.turns);
+    if (!asks) {
+      scored.reasons.push("clarify_without_detail_request");
+      scored.accept = false;
+    } else if (!clarifyHasQuestion(options.turns)) {
+      // Statement-form requests are allowed; keep ? absence as a soft warning only.
+      scored.reasons.push("soft:clarify_without_question_mark");
+    }
+  }
+
+  if (options.expected?.disposition_code) {
+    const intent = options.expected.intent ?? options.scenario.intent;
+    const outcome = options.expected.outcome ?? options.scenario.outcome;
+    if (!dispositionMatches(intent, outcome, options.expected.disposition_code)) {
+      scored.reasons.push("disposition_code_mismatch");
+      scored.accept = false;
+    }
   }
 
   return scored;

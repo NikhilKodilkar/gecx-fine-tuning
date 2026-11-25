@@ -1,0 +1,125 @@
+# Quarantine review v3
+
+Items for Nikhil (stay quarantined until approved).
+
+## REVIEW (4)
+- HC-1650
+- HC-2006
+- HC-2030
+- HC-2479
+
+## DROP (33)
+- HC-0124: D10: cancellation call drifted into billing follow-up/dispute about $193.57 balance and gabapentin; call_quality_ok must be false
+- HC-0135: D10: cancellation call drifted into a billing/balance issue; call_quality_ok must be false.
+- HC-0148: D10: The call began as an appointment cancellation but drifted into a billing balance review and follow-up, so call_quality_ok must be false.; The cancellation was completed without rebooking, and the clinic committed to a billing-team callback; the patient has no immediate action.
+- HC-0150: D10: cancellation call drifted into a billing/fee dispute; call_quality_ok must be false
+- HC-0208: D10: Rescheduling call drifted into a billing dispute regarding the $832.65 statement and Anchor Health Assurance claim.
+- HC-0218: D10: cancellation call drifted into billing dispute over $845.66 charge; clinic acts first with callback within two business days, so callback_needed and clinic_to_call_back are correct
+- HC-0219: D10: cancellation call drifted into a billing dispute over the $154.65 charge; call_quality_ok must be false.
+- HC-0221: D10: cancellation call drifted into billing dispute; call_quality_ok must be false
+- HC-0225: D10: cancellation call drifted into billing dispute ($48.20 balance blocking refill); next_step should be clinic_to_call_back per final agent commitment to clarify with patient and call back; sentiment from last two caller turns is neutral ('Okay. Just make sure someone actually calls.')
+- HC-0280: D10: cancellation call drifted into a billing/balance discussion (turns 12-16), so call_quality_ok is false; next_step_clear is true: agent made a concrete commitment to have scheduling lead or billing desk call back today or tomorrow (turn 18)
+- HC-0341: D10: cancellation call drifted into a billing dispute over the $426.62 charge and Northstar claim; call_quality_ok must be false.; Intent remains appointment_scheduling per scenario cancel; billing drift is not promoted to intent.
+- HC-0342: D10: cancellation call drifted into a billing dispute over the $295.82 charge; call_quality_ok must be false.; Intent remains appointment_scheduling (cancel) per scenario; billing drift is dropped, not promoted.; Clinic acts first with the callback, so outcome callback_needed and next_step clinic_to_call_back are consistent with D9.
+- HC-0347: D10: cancellation call drifted into billing dispute ($359.07 balance, Evergreen Mutual Health claims) → call_quality_ok false; Albuterol refill mentioned but no prior-auth status check, so D8 does not change primary intent; Clinic acts first (callback today/tomorrow) → callback_needed per D9
+- HC-0348: D10: cancellation call drifted into a billing dispute over the $671.50 charge; cancellation not finalized; priority callback set up for both cancellation and billing
+- HC-0352: D10: cancellation call drifted into billing dispute over the $54.25 late-cancellation fee; agent also introduced an unrelated omeprazole topic (turn 12).
+- HC-0353: D10: cancellation call drifted into billing discussion ($314.29 balance, Lakeside Benefits, no-show charge concern) → call_quality_ok = false; Agent introduced billing balance unprompted mid-cancellation (turn 8), causing caller frustration; Metformin mention is incidental (timing of call), not a prior-auth issue, so D8 does not apply
+- HC-0416: D10: cancellation call drifted into a billing dispute over the unrecognized $131 charge, so call_quality_ok is false despite the cancellation and callback being completed.
+- HC-0485: D10 drift: scheduling call turns into a balance/billing discussion at turns 11-12 and again at turn 19; Summary omits the gabapentin question and the $716.45 balance, which are key facts on the call; next_step_clear should be true: despite the agent's uncertainty at turn 15, a concrete commitment exists (cancellation callback list, turns 6 and 17)
+- HC-0781: D9: Patient must supply strength/dose from bottle first before clinic can process transfer; outcome should be patient_action_required, not callback_needed; Next step should be patient_to_call_back_with_info (caller told to check bottle at home and provide strength/dose), not provider_review_required; Summary omits that the caller must check the bottle and call back with the strength/dose before the transfer can proceed; misstates the ending as clinic-side only; Call quality: key fact (patient must supply bottle info first) not reflected in labels/summary; ending owner mislabeled
+- HC-1510: D9: patient must confirm appeal/new referral and Northstar contact first, so outcome should be patient_action_required, not callback_needed.; Summary omits the captured denial reference number NR-4471-22 and the caregiver being used as the contact.; Call ends with an unresolved repeated question about whether the mother was told of the denial or only saw the letter, after that was already answered, so the ending does not make sense.
+- HC-1512: D9: Patient must supply denial notice details first, so outcome should be patient_action_required, not callback_needed.; Next step should be patient_to_call_back_with_info because the caller was told to find the notice details and call back.; Summary omits the final unresolved question about whether the denial notice was mailed to the patient or sent to Dr. Jones's office.; Call ends with an unanswered agent question, so the ending is incomplete and does not make sense as a finished call.
+- HC-1514: D9: Patient must supply the claim/reference number or member ID before the agent can investigate with the referral team, so outcome should be patient_action_required rather than callback_needed.; Summary says the call ended with the agent needing to check with the referral team but omits the immediate unresolved request for the patient to read the claim/reference number or member ID; the transcript ends before that detail is supplied.; Key facts are present and there is no intent drift, but the ending is incomplete: the agent's final request is unanswered and no concrete follow-up commitment is made.
+- HC-1739: Summary omits the final request for the preferred endocrinologist and does not state that the call ended awaiting that detail.; Call ends with an unanswered agent question, so the ending is incomplete despite the earlier coordinator callback commitment.
+- HC-1762: D9: patient must supply the exact last-visit date before the clinic can submit the referral, so outcome should be patient_action_required, not callback_needed.; Summary omits the callback number and the chronic knee-issue detail, and does not state how the call ended (agent's final question about whether the date is handy is left unanswered).; Transcript ends with an unanswered agent question, so the ending is incomplete; call quality marked not ok.
+- HC-2738: D10: cancellation call drifted into billing dispute; D9: patient must supply member number first, so outcome is patient_action_required; next_step should reflect patient providing member number
+- HC-2743: D9: patient must supply member ID first, so outcome should be patient_action_required, not callback_needed; D10: cancellation call drifted into billing dispute over $843.68 balance; next_step correctly patient_to_call_back_with_info since caller told to call back with member ID
+- HC-2744: D9: Patient must supply member ID first before clinic can act, so outcome should be patient_action_required not callback_needed; D10: Cancellation call drifted into billing dispute over $797.04 charge, marking call_quality_ok false
+- HC-2746: D10 drift: cancellation call turned into a billing dispute about the $842.65 balance; Outcome should be patient_action_required: Dana must call Blue Peak Coverage first about the balance
+- HC-2751: D9: Patient must supply the appointment location first, so outcome should be patient_action_required rather than callback_needed.; D10: The cancellation call drifted into a billing question about the $606.48 Lakeside Benefits claim, so call_quality_ok is false.
+- HC-2753: D10: cancellation callback scheduling call drifts into a billing dispute over the $414.38 charge; call_quality_ok must be false.
+- HC-3035: D10: cancellation call drifted into a billing dispute over the $611.41 balance; cancellation was not finalized.
+- HC-3040: D10: cancellation call drifted into a billing dispute over the $671.49 balance; call_quality_ok set to false.
+- HC-3046: D9: Patient must supply the current phone number first, so outcome should be patient_action_required rather than callback_needed.; Sentiment should be neutral: the caller's final turns are plain and cooperative, without clear annoyance or resignation.; D10: The cancellation call drifts into discussion of the $457.03 balance and billing involvement, so call_quality_ok is false.; The final transcript turn assigns patient instructions to the patient speaker, but the requested next step is still explicit.
+
+## NSC low-confidence (stable + quarantine labelling)
+- HC-0433
+- HC-0435
+- HC-0436
+- HC-0439
+- HC-0440
+- HC-0446
+- HC-0448
+- HC-0450
+- HC-0455
+- HC-0457
+- HC-0459
+- HC-0460
+- HC-0467
+- HC-0476
+- HC-0485
+- HC-0494
+- HC-0929
+- HC-0933
+- HC-0937
+- HC-0940
+- HC-0946
+- HC-0948
+- HC-0950
+- HC-0957
+- HC-0958
+- HC-0959
+- HC-0960
+- HC-0962
+- HC-0969
+- HC-0971
+- HC-0972
+- HC-0982
+- HC-0985
+- HC-0988
+- HC-1424
+- HC-1428
+- HC-1429
+- HC-1445
+- HC-1447
+- HC-1453
+- HC-1463
+- HC-1464
+- HC-1466
+- HC-1468
+- HC-1469
+- HC-1473
+- HC-1919
+- HC-1922
+- HC-1924
+- HC-1927
+- HC-1928
+- HC-1937
+- HC-1938
+- HC-1946
+- HC-1949
+- HC-1950
+- HC-1953
+- HC-1955
+- HC-1960
+- HC-1961
+- HC-1963
+- HC-1964
+- HC-1966
+- HC-1975
+- HC-1978
+- HC-2415
+- HC-2425
+- HC-2427
+- HC-2428
+- HC-2430
+- HC-2442
+- HC-2443
+- HC-2451
+- HC-2474
+- HC-2530
+- HC-2535
+- HC-3001
+- HC-3028
+- HC-3062

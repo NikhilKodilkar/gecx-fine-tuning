@@ -1,4 +1,3 @@
-import { faker } from "@faker-js/faker";
 import { chatCompletion, extractAndUnwrapJson } from "./lib/llm.js";
 import { loadConfig } from "./lib/loadConfig.js";
 import {
@@ -16,17 +15,78 @@ function personaPrompt(seed: number): string {
   return readPrompt(`generator_v${variant}.md`);
 }
 
-/** Sample distinct agent/caller names so the model does not collapse to "Dana"/"Marcus". */
+/** Fixed pools so no agent name dominates (>5%) and callers stay diverse. */
+const AGENT_FIRST_NAMES = [
+  "Aisha", "Blake", "Carmen", "Devon", "Elena", "Farah", "Gabe", "Harper",
+  "Ivan", "Jade", "Kai", "Lena", "Marco", "Noor", "Owen", "Priya",
+  "Quinn", "Ravi", "Sofia", "Talia", "Uma", "Viktor", "Willa", "Xander",
+  "Yara", "Zane", "Amira", "Brett", "Celia", "Darius", "Eve", "Felix",
+  "Gina", "Hector", "Ines", "Jonah", "Kira", "Luis", "Mira", "Nolan",
+  "Opal", "Pavel", "Rosa", "Seth",
+];
+
+const CALLER_FIRST_NAMES = [
+  "Aaron", "Abby", "Adam", "Adrian", "Aiden", "Alan", "Albert", "Alex",
+  "Alice", "Alicia", "Amanda", "Amber", "Amy", "Andrea", "Andrew", "Angela",
+  "Anna", "Anthony", "Ashley", "Austin", "Barbara", "Becky", "Ben", "Betty",
+  "Bill", "Bobby", "Bonnie", "Brad", "Brenda", "Brian", "Brittany", "Bruce",
+  "Bryan", "Caleb", "Carl", "Carol", "Carolyn", "Carrie", "Casey", "Catherine",
+  "Charles", "Cheryl", "Chris", "Christina", "Christine", "Christopher", "Cindy", "Claire",
+  "Clara", "Colin", "Connie", "Craig", "Crystal", "Curtis", "Cynthia", "Dale",
+  "Daniel", "Danielle", "David", "Dawn", "Dean", "Deborah", "Debra", "Denise",
+  "Dennis", "Derek", "Diana", "Diane", "Donald", "Donna", "Doris", "Douglas",
+  "Dylan", "Earl", "Edith", "Edward", "Elaine", "Elizabeth", "Ellen", "Emily",
+  "Emma", "Eric", "Erica", "Erik", "Erin", "Ethan", "Eugene", "Eva",
+  "Evelyn", "Faith", "Frances", "Frank", "Fred", "Gabriel", "Gary", "George",
+  "Gerald", "Gloria", "Grace", "Gregory", "Hannah", "Harold", "Heather", "Helen",
+  "Henry", "Holly", "Howard", "Ian", "Irene", "Isaac", "Jack", "Jacob",
+  "James", "Jamie", "Jane", "Janet", "Janice", "Jason", "Jean", "Jeffrey",
+  "Jennifer", "Jeremy", "Jerry", "Jesse", "Jessica", "Joan", "Joanne", "Joe",
+  "John", "Jonathan", "Jordan", "Jose", "Joseph", "Joshua", "Joyce", "Juan",
+  "Judith", "Judy", "Julia", "Julie", "Justin", "Karen", "Katherine", "Kathleen",
+  "Kathryn", "Kathy", "Katie", "Keith", "Kelly", "Kenneth", "Kevin", "Kim",
+  "Kimberly", "Kristen", "Kristin", "Kyle", "Larry", "Laura", "Lauren", "Lawrence",
+  "Lee", "Leslie", "Linda", "Lisa", "Logan", "Lori", "Louis", "Lucas",
+  "Lynn", "Madison", "Margaret", "Maria", "Marie", "Marilyn", "Mark", "Martha",
+  "Martin", "Mary", "Matthew", "Megan", "Melissa", "Michael", "Michelle", "Mike",
+  "Nancy", "Natalie", "Nathan", "Nicholas", "Nicole", "Noah", "Norman", "Olivia",
+  "Pamela", "Patricia", "Patrick", "Paul", "Paula", "Peter", "Philip", "Rachel",
+  "Ralph", "Randy", "Raymond", "Rebecca", "Richard", "Rita", "Robert", "Robin",
+  "Roger", "Ronald", "Rose", "Roy", "Russell", "Ruth", "Ryan", "Samantha",
+  "Samuel", "Sandra", "Sara", "Sarah", "Scott", "Sean", "Sharon", "Sheila",
+  "Sherry", "Shirley", "Stephanie", "Stephen", "Steve", "Steven", "Susan", "Tammy",
+  "Teresa", "Terry", "Thomas", "Tiffany", "Timothy", "Todd", "Tony", "Tracy",
+  "Travis", "Tyler", "Valerie", "Vanessa", "Victor", "Victoria", "Vincent", "Virginia",
+  "Walter", "Warren", "Wayne", "Wendy", "William", "Willie", "Zachary", "Zoe",
+];
+
+const CALLER_LAST_NAMES = [
+  "Anderson", "Baker", "Bennett", "Brooks", "Brown", "Bryant", "Butler", "Campbell",
+  "Carter", "Clark", "Collins", "Cook", "Cooper", "Cox", "Cruz", "Davis",
+  "Diaz", "Edwards", "Evans", "Fisher", "Flores", "Foster", "Garcia", "Gonzalez",
+  "Gray", "Green", "Griffin", "Hall", "Harris", "Hayes", "Henderson", "Hernandez",
+  "Hill", "Howard", "Hughes", "Jackson", "James", "Jenkins", "Johnson", "Jones",
+  "Kelly", "Kennedy", "King", "Lee", "Lewis", "Long", "Lopez", "Martin",
+  "Martinez", "Mason", "Miller", "Mitchell", "Moore", "Morgan", "Morris", "Murphy",
+  "Myers", "Nelson", "Nguyen", "Ortiz", "Owen", "Parker", "Patel", "Perez",
+  "Perry", "Peterson", "Phillips", "Powell", "Price", "Ramirez", "Reed", "Reyes",
+  "Reynolds", "Richardson", "Rivera", "Roberts", "Robinson", "Rodriguez", "Rogers", "Ross",
+  "Russell", "Sanchez", "Sanders", "Scott", "Shaw", "Simpson", "Smith", "Stewart",
+  "Sullivan", "Taylor", "Thomas", "Thompson", "Torres", "Turner", "Walker", "Ward",
+  "Washington", "Watson", "White", "Williams", "Wilson", "Wood", "Wright", "Young",
+];
+
+/** Sample distinct agent/caller names so the model does not collapse to one name. */
 function nameLocks(seed: number): string[] {
-  faker.seed(seed);
-  const agent = faker.person.firstName();
-  let callerFirst = faker.person.firstName();
+  const rng = new SeededRng(seed);
+  const agent = AGENT_FIRST_NAMES[rng.int(0, AGENT_FIRST_NAMES.length - 1)]!;
+  let callerFirst = CALLER_FIRST_NAMES[rng.int(0, CALLER_FIRST_NAMES.length - 1)]!;
   let guard = 0;
-  while (callerFirst.toLowerCase() === agent.toLowerCase() && guard < 10) {
-    callerFirst = faker.person.firstName();
+  while (callerFirst.toLowerCase() === agent.toLowerCase() && guard < 20) {
+    callerFirst = CALLER_FIRST_NAMES[rng.int(0, CALLER_FIRST_NAMES.length - 1)]!;
     guard += 1;
   }
-  const callerLast = faker.person.lastName();
+  const callerLast = CALLER_LAST_NAMES[rng.int(0, CALLER_LAST_NAMES.length - 1)]!;
   return [
     `Agent first name for this call: ${agent}. Introduce yourself with that name.`,
     `Caller first/last name for this call: ${callerFirst} ${callerLast}. Do not reuse the agent name for the caller.`,
@@ -140,7 +200,7 @@ export async function generateCall(
             ...(record.scenario.difficulty === "incomplete_resolution"
               ? [
                   "incomplete_resolution lock: the primary request must still be unfinished when the call ends.",
-                  `If next_step is clarify_with_patient: the FINAL agent turn must ask the caller a question for a specific missing detail (must include ?) — do not tell them to call back later instead of asking now.`,
+                  `If next_step is clarify_with_patient: the FINAL agent turn must ask the caller for one specific missing detail as a question or a request like "I need the member ID" — do not tell them to call back later instead of asking now.`,
                   `If next_step is patient_to_call_back_with_info: tell the caller to find the missing detail and call the clinic back.`,
                   `If next_step is clinic_to_call_back: promise a clinic callback without finishing the request.`,
                   `If outcome is patient_action_required: the patient must leave with a clear to-do (call back with info, bring ID, contact insurer, etc.).`,

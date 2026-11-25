@@ -115,15 +115,34 @@ export function writeFinalSplits(records: FullRecord[]): void {
   }
 }
 
+/** Refuse quarantined rows so they cannot enter training by accident. */
+export function assertNoQuarantine(records: FullRecord[], label: string): void {
+  const bad = records.filter((r) => r.meta?.quarantine === true);
+  if (bad.length) {
+    throw new Error(
+      `${label}: refusing to export ${bad.length} quarantined record(s) (e.g. ${bad[0]?.id})`,
+    );
+  }
+}
+
 export function writeSftFiles(records: FullRecord[]): void {
   const taxonomy = loadTaxonomy();
+  const forSft = records.filter((r) => {
+    if (r.meta?.quarantine === true) return false;
+    const accepted = (r as FullRecord & { accepted?: boolean }).accepted;
+    if (accepted === false) return false;
+    return true;
+  });
+  assertNoQuarantine(forSft, "writeSftFiles");
+
   const system = [
     "You extract post-call labels from a clinic phone transcript.",
-    "Return compact JSON with keys: intent, secondary_intents, summary, outcome, next_step, sentiment, disposition_code.",
+    "Return compact JSON with keys: intent, secondary_intents, summary, outcome, next_step, next_step_clear, sentiment, disposition_code.",
     `intent enum: ${Object.keys(taxonomy.intents).join(", ")}`,
     `outcome enum: ${taxonomy.outcomes.join(", ")}`,
     `next_step enum: ${taxonomy.next_steps.join(", ")}`,
     `sentiment enum: ${taxonomy.sentiments.join(", ")}`,
+    "next_step_clear: true unless the agent explicitly leaves next-step ownership uncertain and makes no concrete commitment.",
   ].join("\n");
 
   const toSft = (row: FullRecord) => {
@@ -144,11 +163,11 @@ export function writeSftFiles(records: FullRecord[]): void {
 
   writeJsonl(
     rootJoin("data", "sft", "train.jsonl"),
-    records.filter((r) => r.split === "train").map(toSft),
+    forSft.filter((r) => r.split === "train").map(toSft),
   );
   writeJsonl(
     rootJoin("data", "sft", "val.jsonl"),
-    records.filter((r) => r.split === "val").map(toSft),
+    forSft.filter((r) => r.split === "val").map(toSft),
   );
 }
 

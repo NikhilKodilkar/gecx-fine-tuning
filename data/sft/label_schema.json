@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "required": [
+    "intent",
+    "secondary_intents",
+    "outcome",
+    "next_step",
+    "next_step_clear",
+    "sentiment",
+    "disposition_code",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "appointment_scheduling",
+        "prescription_refill",
+        "billing",
+        "referral",
+        "insurance"
+      ]
+    },
+    "secondary_intents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "appointment_scheduling",
+          "prescription_refill",
+          "billing",
+          "referral",
+          "insurance"
+        ]
+      }
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "resolved",
+        "callback_needed",
+        "escalated",
+        "transferred",
+        "patient_action_required"
+      ]
+    },
+    "next_step": {
+      "type": "string",
+      "enum": [
+        "none",
+        "call_patient_when_slot_opens",
+        "send_appointment_confirmation",
+        "send_refill_to_pharmacy",
+        "submit_prior_auth",
+        "route_to_nurse",
+        "provider_review_required",
+        "send_itemized_statement",
+        "set_up_payment_plan",
+        "open_billing_dispute",
+        "resubmit_claim_to_insurance",
+        "follow_up_with_specialist_office",
+        "request_medical_records",
+        "verify_coverage_with_payer",
+        "update_insurance_on_file",
+        "patient_to_contact_insurer",
+        "patient_to_contact_other_party",
+        "patient_to_call_back_with_info",
+        "clinic_to_call_back",
+        "clarify_with_patient"
+      ]
+    },
+    "next_step_clear": {
+      "type": "boolean"
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ]
+    },
+    "disposition_code": {
+      "type": "string",
+      "enum": [
+        "APPT_RESOLVED",
+        "APPT_CALLBACK_NEEDED",
+        "APPT_ESCALATED",
+        "APPT_TRANSFERRED",
+        "APPT_PATIENT_ACTION_REQUIRED",
+        "RX_RESOLVED",
+        "RX_CALLBACK_NEEDED",
+        "RX_ESCALATED",
+        "RX_TRANSFERRED",
+        "RX_PATIENT_ACTION_REQUIRED",
+        "BILL_RESOLVED",
+        "BILL_CALLBACK_NEEDED",
+        "BILL_ESCALATED",
+        "BILL_TRANSFERRED",
+        "BILL_PATIENT_ACTION_REQUIRED",
+        "REF_RESOLVED",
+        "REF_CALLBACK_NEEDED",
+        "REF_ESCALATED",
+        "REF_TRANSFERRED",
+        "REF_PATIENT_ACTION_REQUIRED",
+        "INS_RESOLVED",
+        "INS_CALLBACK_NEEDED",
+        "INS_ESCALATED",
+        "INS_TRANSFERRED",
+        "INS_PATIENT_ACTION_REQUIRED"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

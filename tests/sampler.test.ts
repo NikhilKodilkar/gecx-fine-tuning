@@ -34,7 +34,7 @@ describe("scenario sampler", () => {
         expect(row.scenario.outcome).not.toBe("resolved");
       }
       if (row.scenario.difficulty === "ambiguous_next_step") {
-        expect(row.scenario.required_next_step).toBe("clarify_with_patient");
+        expect(row.expected_output.next_step_clear).toBe(false);
       }
       if (row.scenario.difficulty === "multi_issue") {
         expect(row.scenario.secondary_intents.length).toBeGreaterThan(0);

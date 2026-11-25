@@ -121,10 +121,17 @@ async function main(): Promise<void> {
     pending.map((row) =>
       limit(async () => {
         const blind = await blindWithRetry(row.transcript, row.id);
+        const expectedTargets = {
+          intent: row.expected_output?.intent ?? row.scenario.intent,
+          outcome: row.expected_output?.outcome ?? row.scenario.outcome,
+          next_step: row.expected_output?.next_step ?? row.scenario.required_next_step,
+          sentiment: row.expected_output?.sentiment ?? row.scenario.caller_mood_end,
+        };
         const scored = scoreValidation({
           scenario: row.scenario,
           blind,
           fidelity: passingFidelity(row.scenario),
+          expected: expectedTargets,
         });
         const stable = scored.blind_match;
         const entry: RereadRow = {
@@ -134,9 +141,9 @@ async function main(): Promise<void> {
           intent: row.scenario.intent,
           sub_intent: row.scenario.sub_intent,
           difficulty: row.scenario.difficulty,
-          outcome: row.scenario.outcome,
-          next_step: row.scenario.required_next_step,
-          sentiment: row.scenario.caller_mood_end,
+          outcome: expectedTargets.outcome,
+          next_step: expectedTargets.next_step,
+          sentiment: expectedTargets.sentiment,
           stable,
           blind_match: scored.blind_match,
           reasons: scored.reasons.filter(
@@ -148,12 +155,7 @@ async function main(): Promise<void> {
               r !== "real_org" &&
               r !== "length",
           ),
-          expected: {
-            intent: row.scenario.intent,
-            outcome: row.scenario.outcome,
-            next_step: row.scenario.required_next_step,
-            sentiment: row.scenario.caller_mood_end,
-          },
+          expected: expectedTargets,
           reread: blind,
           original_blind: row.meta.validation?.blind_prediction,
         };
