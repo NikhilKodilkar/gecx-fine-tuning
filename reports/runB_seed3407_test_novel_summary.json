@@ -1,0 +1,14 @@
+{
+  "n": 205,
+  "adapter": "/home/nikhil/gecx-training-checkpoints/runB/final_lr2e-4_seed3407/adapter",
+  "baseline_untuned": false,
+  "model": "unsloth/Qwen3.5-4B",
+  "pred_path": "reports/runB_seed3407_test_novel_preds.jsonl",
+  "score_path": "reports/runB_seed3407_test_novel_score.json",
+  "think_leak_ids": [],
+  "invalid_ids": [],
+  "think_leak_count": 0,
+  "invalid_count": 0,
+  "valid_json_rate": 1.0,
+  "score_exit": 0
+}

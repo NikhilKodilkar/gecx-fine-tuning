@@ -1,0 +1,459 @@
+{
+  "stop_flag": false,
+  "template_overlap": [],
+  "combo_overlap_count": 0,
+  "sub_intent_overlap": [],
+  "near_dups": [],
+  "train_held_ids": [
+    "HC-1186",
+    "HC-2188"
+  ],
+  "novel_held_ids": [
+    "HC-0991",
+    "HC-0992",
+    "HC-0995",
+    "HC-0996",
+    "HC-0997",
+    "HC-0999",
+    "HC-1000",
+    "HC-1001",
+    "HC-1003",
+    "HC-1004",
+    "HC-1005",
+    "HC-1007",
+    "HC-1012",
+    "HC-1013",
+    "HC-1018",
+    "HC-1022",
+    "HC-1023",
+    "HC-1027",
+    "HC-1029",
+    "HC-1031",
+    "HC-1032",
+    "HC-1035"
+  ],
+  "winner_held_list": [
+    {
+      "id": "HC-0991",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-0992",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-0995",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-0996",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-0997",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-0999",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1000",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1001",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1003",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1004",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1005",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1007",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1012",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1013",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1018",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1022",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1023",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1027",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1029",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1031",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1032",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    },
+    {
+      "id": "HC-1035",
+      "gold": "resubmit_claim_to_insurance",
+      "pred": "resubmit_claim_to_insurance",
+      "correct": true
+    }
+  ],
+  "model_scores": {
+    "run0": {
+      "n": 205,
+      "accuracy": 0.4,
+      "macro_f1_all": 0.3364,
+      "macro_f1_excluding_low_train_support": 0.3604,
+      "excluded_labels_train_lt_5": [
+        "resubmit_claim_to_insurance"
+      ],
+      "per_label": {
+        "call_patient_when_slot_opens": {
+          "count": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 171,
+          "note": ""
+        },
+        "clarify_with_patient": {
+          "count": 5,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333,
+          "train_count": 35,
+          "note": ""
+        },
+        "clinic_to_call_back": {
+          "count": 26,
+          "correct": 11,
+          "precision": 0.234,
+          "recall": 0.4231,
+          "f1": 0.3014,
+          "train_count": 179,
+          "note": ""
+        },
+        "follow_up_with_specialist_office": {
+          "count": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 93,
+          "note": ""
+        },
+        "none": {
+          "count": 4,
+          "correct": 1,
+          "precision": 0.1,
+          "recall": 0.25,
+          "f1": 0.1429,
+          "train_count": 95,
+          "note": ""
+        },
+        "open_billing_dispute": {
+          "count": 3,
+          "correct": 2,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "train_count": 35,
+          "note": ""
+        },
+        "patient_to_call_back_with_info": {
+          "count": 30,
+          "correct": 22,
+          "precision": 0.8462,
+          "recall": 0.7333,
+          "f1": 0.7857,
+          "train_count": 270,
+          "note": ""
+        },
+        "patient_to_contact_insurer": {
+          "count": 26,
+          "correct": 26,
+          "precision": 0.7647,
+          "recall": 1.0,
+          "f1": 0.8667,
+          "train_count": 65,
+          "note": ""
+        },
+        "patient_to_contact_other_party": {
+          "count": 3,
+          "correct": 2,
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1": 0.5714,
+          "train_count": 52,
+          "note": ""
+        },
+        "provider_review_required": {
+          "count": 21,
+          "correct": 4,
+          "precision": 1.0,
+          "recall": 0.1905,
+          "f1": 0.32,
+          "train_count": 70,
+          "note": ""
+        },
+        "resubmit_claim_to_insurance": {
+          "count": 22,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 2,
+          "note": "held-out label"
+        },
+        "route_to_nurse": {
+          "count": 1,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 72,
+          "note": ""
+        },
+        "send_appointment_confirmation": {
+          "count": 5,
+          "correct": 5,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "train_count": 33,
+          "note": ""
+        },
+        "send_itemized_statement": {
+          "count": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 18,
+          "note": "train<20 (18)"
+        },
+        "submit_prior_auth": {
+          "count": 59,
+          "correct": 8,
+          "precision": 0.4706,
+          "recall": 0.1356,
+          "f1": 0.2105,
+          "train_count": 0,
+          "note": "low train support (0)"
+        }
+      }
+    },
+    "winner_bf16": {
+      "n": 205,
+      "accuracy": 0.922,
+      "macro_f1_all": 0.7545,
+      "macro_f1_excluding_low_train_support": 0.7356,
+      "excluded_labels_train_lt_5": [
+        "resubmit_claim_to_insurance"
+      ],
+      "per_label": {
+        "clarify_with_patient": {
+          "count": 5,
+          "correct": 5,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091,
+          "train_count": 35,
+          "note": ""
+        },
+        "clinic_to_call_back": {
+          "count": 26,
+          "correct": 21,
+          "precision": 1.0,
+          "recall": 0.8077,
+          "f1": 0.8936,
+          "train_count": 179,
+          "note": ""
+        },
+        "follow_up_with_specialist_office": {
+          "count": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 93,
+          "note": ""
+        },
+        "none": {
+          "count": 4,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "train_count": 95,
+          "note": ""
+        },
+        "open_billing_dispute": {
+          "count": 3,
+          "correct": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "train_count": 35,
+          "note": ""
+        },
+        "patient_to_call_back_with_info": {
+          "count": 30,
+          "correct": 28,
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "train_count": 270,
+          "note": ""
+        },
+        "patient_to_contact_insurer": {
+          "count": 26,
+          "correct": 25,
+          "precision": 0.9615,
+          "recall": 0.9615,
+          "f1": 0.9615,
+          "train_count": 65,
+          "note": ""
+        },
+        "patient_to_contact_other_party": {
+          "count": 3,
+          "correct": 3,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "train_count": 52,
+          "note": ""
+        },
+        "provider_review_required": {
+          "count": 21,
+          "correct": 19,
+          "precision": 0.9048,
+          "recall": 0.9048,
+          "f1": 0.9048,
+          "train_count": 70,
+          "note": ""
+        },
+        "resubmit_claim_to_insurance": {
+          "count": 22,
+          "correct": 22,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "train_count": 2,
+          "note": "held-out label"
+        },
+        "route_to_nurse": {
+          "count": 1,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "train_count": 72,
+          "note": ""
+        },
+        "send_appointment_confirmation": {
+          "count": 5,
+          "correct": 5,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "train_count": 33,
+          "note": ""
+        },
+        "submit_prior_auth": {
+          "count": 59,
+          "correct": 56,
+          "precision": 0.9655,
+          "recall": 0.9492,
+          "f1": 0.9573,
+          "train_count": 0,
+          "note": "low train support (0)"
+        },
+        "verify_coverage_with_payer": {
+          "count": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "train_count": 25,
+          "note": ""
+        }
+      }
+    },
+    "q8_0": {
+      "missing": true,
+      "path": "D:\\projects\\gecx-optimizer\\reports\\runC_q8_0_test_novel_preds.jsonl"
+    }
+  },
+  "conclusion": "No template_id or TF-IDF>0.5 transcript leakage. Winner held-out label accuracy 22/22. High test_novel next-step is consistent with real generalisation across novel sub-intents rather than train/test transcript leakage (shared taxonomy combo overlap is expected)."
+}
