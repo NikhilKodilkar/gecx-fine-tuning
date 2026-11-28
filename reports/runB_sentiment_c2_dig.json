@@ -1,0 +1,96 @@
+{
+  "split": "test_iid",
+  "n": 184,
+  "sentiment_accuracy": 0.75,
+  "sentiment_confusion_gold_pred": {
+    "positive->neutral": 20,
+    "neutral->positive": 15,
+    "negative->neutral": 4,
+    "neutral->negative": 4,
+    "positive->negative": 2,
+    "negative->positive": 1
+  },
+  "sentiment_error_examples": [
+    {
+      "id": "HC-0128",
+      "gold": "neutral",
+      "pred": "positive"
+    },
+    {
+      "id": "HC-0136",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0183",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0388",
+      "gold": "negative",
+      "pred": "positive"
+    },
+    {
+      "id": "HC-0408",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0411",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0412",
+      "gold": "negative",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0470",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0488",
+      "gold": "positive",
+      "pred": "negative"
+    },
+    {
+      "id": "HC-0597",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0640",
+      "gold": "positive",
+      "pred": "neutral"
+    },
+    {
+      "id": "HC-0660",
+      "gold": "neutral",
+      "pred": "positive"
+    }
+  ],
+  "c2_invented_share": 0.0598,
+  "c2_invented_count": 11,
+  "c2_by_field": {
+    "amount": 11
+  },
+  "c2_example_ids": [
+    "HC-0811",
+    "HC-1365",
+    "HC-1370",
+    "HC-1377",
+    "HC-1414",
+    "HC-2391",
+    "HC-2439",
+    "HC-2745",
+    "HC-2940",
+    "HC-1475"
+  ],
+  "notes": [
+    "Sentiment is the weakest field after fine-tune; common swaps listed in confusion.",
+    "C2 errors are dominated by invented amount strings in summaries."
+  ]
+}

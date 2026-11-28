@@ -1,0 +1,40 @@
+# GECX Run B (RTX 4090) — pin after a successful check_env.py and record versions in run_config.json.
+# Python 3.12 required (flash-linear-attention / causal-conv1d have had issues on other versions).
+# Install order matters — see train/README.md and setup_venv.ps1.
+#
+# Verified against Unsloth Qwen3.5 guide (https://unsloth.ai/docs/models/qwen3.5/fine-tune):
+#   - transformers v5 required
+#   - bf16 LoRA only (no 4-bit QLoRA for Qwen3.5)
+#   - FLA + causal-conv1d required for fast Gated DeltaNet path
+
+# Core training stack (Unsloth pulls transformers v5 / peft / trl)
+# Observed on this host after setup (2026-11-26) — re-pin inside WSL after green check_env:
+#   unsloth==2026.11.12  unsloth_zoo==2026.11.12  transformers==5.17.0
+#   peft==0.22.0  trl==1.15.0  datasets==4.8.5  accelerate==1.16.0
+#   torch==2.11.0+cu128 (must reinstall AFTER unsloth so it is not replaced by CPU torch)
+unsloth
+unsloth_zoo
+torch
+torchvision
+datasets
+accelerate
+peft
+trl
+transformers>=5.0.0
+sentencepiece
+protobuf
+huggingface_hub
+safetensors
+bitsandbytes
+xformers
+
+# Qwen3.5 hybrid linear-attention fast path (install with --no-build-isolation).
+# Install via setup_venv.ps1 AFTER CUDA torch is restored — do not let a soft
+# `pip install -r` rebuild causal-conv1d against a CPU torch.
+# flash-linear-attention>=0.4.2
+# causal-conv1d   # often fails on native Windows; prefer WSL2 if check_env fails
+
+# Eval / utilities
+numpy
+tqdm
+pyyaml

@@ -1,0 +1,170 @@
+{
+  "split": "run0_baseline_test_novel_score",
+  "n_gold": 205,
+  "missing_predictions": 0,
+  "invalid_json": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 0.7561,
+      "macro_f1": 0.7408,
+      "n": 205
+    },
+    "outcome": {
+      "accuracy": 0.8293,
+      "macro_f1": 0.7573,
+      "n": 205
+    },
+    "next_step": {
+      "accuracy": 0.4,
+      "macro_f1": 0.3364,
+      "n": 205
+    },
+    "sentiment": {
+      "accuracy": 0.6976,
+      "macro_f1": 0.6938,
+      "n": 205
+    },
+    "disposition_code": {
+      "accuracy": 0.4195,
+      "macro_f1": 0.2864,
+      "n": 205
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 0.3364
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 0.4,
+    "n": 205
+  },
+  "next_step_clear_false": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0
+  },
+  "next_step_per_label": {
+    "call_patient_when_slot_opens": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 171,
+      "note": ""
+    },
+    "clarify_with_patient": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "support_tp": 1,
+      "train_count": 35,
+      "note": ""
+    },
+    "clinic_to_call_back": {
+      "precision": 0.234,
+      "recall": 0.4231,
+      "support_tp": 11,
+      "train_count": 179,
+      "note": ""
+    },
+    "follow_up_with_specialist_office": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 93,
+      "note": ""
+    },
+    "none": {
+      "precision": 0.1,
+      "recall": 0.25,
+      "support_tp": 1,
+      "train_count": 95,
+      "note": ""
+    },
+    "open_billing_dispute": {
+      "precision": 1.0,
+      "recall": 0.6667,
+      "support_tp": 2,
+      "train_count": 35,
+      "note": ""
+    },
+    "patient_to_call_back_with_info": {
+      "precision": 0.8462,
+      "recall": 0.7333,
+      "support_tp": 22,
+      "train_count": 270,
+      "note": ""
+    },
+    "patient_to_contact_insurer": {
+      "precision": 0.7647,
+      "recall": 1.0,
+      "support_tp": 26,
+      "train_count": 65,
+      "note": ""
+    },
+    "patient_to_contact_other_party": {
+      "precision": 0.5,
+      "recall": 0.6667,
+      "support_tp": 2,
+      "train_count": 52,
+      "note": ""
+    },
+    "provider_review_required": {
+      "precision": 1.0,
+      "recall": 0.1905,
+      "support_tp": 4,
+      "train_count": 70,
+      "note": ""
+    },
+    "resubmit_claim_to_insurance": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 2,
+      "note": "held-out label"
+    },
+    "route_to_nurse": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 72,
+      "note": ""
+    },
+    "send_appointment_confirmation": {
+      "precision": 0.5556,
+      "recall": 1.0,
+      "support_tp": 5,
+      "train_count": 33,
+      "note": ""
+    },
+    "send_itemized_statement": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 18,
+      "note": ""
+    },
+    "submit_prior_auth": {
+      "precision": 0.4706,
+      "recall": 0.1356,
+      "support_tp": 8,
+      "train_count": 0,
+      "note": "low train support (0)"
+    }
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0293,
+    "invented_count": 6,
+    "scored": 205,
+    "by_field": {
+      "amount": 6
+    },
+    "example_ids": [
+      "HC-0502",
+      "HC-0537",
+      "HC-1007",
+      "HC-1031",
+      "HC-1032",
+      "HC-1040"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "winner_run": "final_lr2e-4_seed4242",
+  "best_lr": "2e-4",
+  "combo_outcome_nextstep_macro_f1": 0.97995,
+  "adapter": "/home/nikhil/gecx-training-checkpoints/runB/final_lr2e-4_seed4242/adapter"
+}

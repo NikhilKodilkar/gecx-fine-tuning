@@ -7,3 +7,20 @@ dist/
 .vite/
 review-ui/node_modules/
 review-ui/dist/
+
+# Training (4090 / MLX)
+train/.venv/
+train/.venv-wsl/
+train/outputs/
+train/check_env_report.json
+train/check_lora_report.json
+train/__pycache__/
+train/_check_run_c.sh
+scripts/__pycache__/
+.tools/
+unsloth_compiled_cache/
+F16
+reports/_dummy*
+reports/_gold*
+reports/_inj*
+reports/_score*

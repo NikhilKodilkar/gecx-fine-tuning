@@ -1,0 +1,68 @@
+{
+  "model_name": "Qwen/Qwen3.5-4B",
+  "model_revision": null,
+  "precision": "bf16",
+  "load_in_4bit": false,
+  "max_seq_length": 2048,
+  "packing": false,
+  "enable_thinking": false,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "in_proj_qkv",
+      "in_proj_z",
+      "in_proj_a",
+      "in_proj_b",
+      "out_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "use_gradient_checkpointing": "unsloth",
+    "modules_never": ["lm_head", "embed_tokens"],
+    "finetune_vision_layers": false
+  },
+  "train": {
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "num_train_epochs": 3,
+    "max_steps": null,
+    "optim": "adamw_8bit",
+    "seed": 3407,
+    "logging_steps": 1,
+    "eval_steps": 50,
+    "save_steps": 50,
+    "train_on_responses_only": true,
+    "instruction_part": "<|im_start|>user",
+    "response_part": "<|im_start|>assistant"
+  },
+  "decode": {
+    "do_sample": false,
+    "max_new_tokens": 400,
+    "eos_token": "<|im_end|>"
+  },
+  "data": {
+    "train": "data/sft/train.jsonl",
+    "val": "data/sft/val.jsonl",
+    "test_iid": "data/sft/test_iid.jsonl",
+    "test_novel": "data/sft/test_novel.jsonl",
+    "system_prompt": "data/sft/system_prompt.txt",
+    "label_schema": "data/sft/label_schema.json",
+    "stable": "reports/gecx_stable_v4_2.jsonl"
+  },
+  "paths": {
+    "output_dir": "train/outputs/runB",
+    "chat_template": "train/chat_template.jinja",
+    "rendered_samples": "train/rendered_samples.txt"
+  }
+}

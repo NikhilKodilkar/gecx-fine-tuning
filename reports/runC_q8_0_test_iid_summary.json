@@ -1,0 +1,10 @@
+{
+  "n": 184,
+  "gguf": "/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf/Qwen3.5-4B.Q8_0.gguf",
+  "think_leak_count": 0,
+  "invalid_count": 0,
+  "valid_json_rate": 1.0,
+  "score_exit": 0,
+  "pred_path": "reports/runC_q8_0_test_iid_preds.jsonl",
+  "score_path": "reports/runC_q8_0_test_iid_score.json"
+}

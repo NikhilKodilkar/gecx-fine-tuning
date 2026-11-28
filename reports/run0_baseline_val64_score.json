@@ -1,0 +1,167 @@
+{
+  "split": "run0_baseline_val64_score",
+  "n_gold": 64,
+  "missing_predictions": 0,
+  "invalid_json": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 0.8281,
+      "macro_f1": 0.5167,
+      "n": 64
+    },
+    "outcome": {
+      "accuracy": 0.8906,
+      "macro_f1": 0.84,
+      "n": 64
+    },
+    "next_step": {
+      "accuracy": 0.6094,
+      "macro_f1": 0.4051,
+      "n": 64
+    },
+    "sentiment": {
+      "accuracy": 0.7344,
+      "macro_f1": 0.7372,
+      "n": 64
+    },
+    "disposition_code": {
+      "accuracy": 0.4219,
+      "macro_f1": 0.1934,
+      "n": 64
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 0.4051
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 0.6167,
+    "n": 60
+  },
+  "next_step_clear_false": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "tp": 3,
+    "fp": 0,
+    "fn": 1
+  },
+  "next_step_per_label": {
+    "call_patient_when_slot_opens": {
+      "precision": 0.619,
+      "recall": 1.0,
+      "support_tp": 13,
+      "train_count": 171,
+      "note": ""
+    },
+    "clarify_with_patient": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 35,
+      "note": ""
+    },
+    "clinic_to_call_back": {
+      "precision": 0.2222,
+      "recall": 0.3333,
+      "support_tp": 2,
+      "train_count": 179,
+      "note": ""
+    },
+    "escalated": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 0,
+      "note": "low train support (0)"
+    },
+    "none": {
+      "precision": 0.3333,
+      "recall": 1.0,
+      "support_tp": 2,
+      "train_count": 95,
+      "note": ""
+    },
+    "open_billing_dispute": {
+      "precision": 1.0,
+      "recall": 0.3333,
+      "support_tp": 1,
+      "train_count": 35,
+      "note": ""
+    },
+    "patient_to_call_back_with_info": {
+      "precision": 0.8182,
+      "recall": 0.9,
+      "support_tp": 9,
+      "train_count": 270,
+      "note": ""
+    },
+    "patient_to_contact_insurer": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 65,
+      "note": ""
+    },
+    "patient_to_contact_other_party": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_tp": 1,
+      "train_count": 52,
+      "note": ""
+    },
+    "provider_review_required": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 70,
+      "note": ""
+    },
+    "route_to_nurse": {
+      "precision": 0.8571,
+      "recall": 0.375,
+      "support_tp": 6,
+      "train_count": 72,
+      "note": ""
+    },
+    "send_appointment_confirmation": {
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "support_tp": 2,
+      "train_count": 33,
+      "note": ""
+    },
+    "send_itemized_statement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_tp": 3,
+      "train_count": 18,
+      "note": ""
+    },
+    "send_refill_to_pharmacy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 23,
+      "note": ""
+    },
+    "set_up_payment_plan": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "support_tp": 0,
+      "train_count": 27,
+      "note": ""
+    }
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0469,
+    "invented_count": 3,
+    "scored": 64,
+    "by_field": {
+      "amount": 3
+    },
+    "example_ids": [
+      "HC-0908",
+      "HC-1206",
+      "HC-1321"
+    ]
+  }
+}

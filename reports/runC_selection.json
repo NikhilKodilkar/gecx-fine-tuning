@@ -1,0 +1,69 @@
+{
+  "bf16_ref": "/mnt/d/projects/gecx-optimizer/reports/runB_winner_test_iid_score.json",
+  "rule": "ship smallest export with macro-F1 loss <= 0.01 on intent, outcome, next_step vs bf16",
+  "candidates": [
+    {
+      "method": "q4_k_m",
+      "within_1pt": false,
+      "deltas_macro_f1": {
+        "intent": -0.006299999999999972,
+        "outcome": 0.029899999999999927,
+        "next_step": 0.010300000000000087
+      },
+      "scores": {
+        "intent": 1.0,
+        "outcome": 0.9481,
+        "next_step": 0.7756
+      },
+      "bf16_scores": {
+        "intent": 0.9937,
+        "outcome": 0.978,
+        "next_step": 0.7859
+      },
+      "bytes": 2741242144,
+      "score_path": "/mnt/d/projects/gecx-optimizer/reports/runC_q4_k_m_test_iid_score.json"
+    },
+    {
+      "method": "q8_0",
+      "within_1pt": true,
+      "deltas_macro_f1": {
+        "intent": 0.0,
+        "outcome": 0.0,
+        "next_step": -0.0047999999999999154
+      },
+      "scores": {
+        "intent": 0.9937,
+        "outcome": 0.978,
+        "next_step": 0.7907
+      },
+      "bf16_scores": {
+        "intent": 0.9937,
+        "outcome": 0.978,
+        "next_step": 0.7859
+      },
+      "bytes": 4610577344,
+      "score_path": "/mnt/d/projects/gecx-optimizer/reports/runC_q8_0_test_iid_score.json"
+    }
+  ],
+  "ship": {
+    "method": "q8_0",
+    "within_1pt": true,
+    "deltas_macro_f1": {
+      "intent": 0.0,
+      "outcome": 0.0,
+      "next_step": -0.0047999999999999154
+    },
+    "scores": {
+      "intent": 0.9937,
+      "outcome": 0.978,
+      "next_step": 0.7907
+    },
+    "bf16_scores": {
+      "intent": 0.9937,
+      "outcome": 0.978,
+      "next_step": 0.7859
+    },
+    "bytes": 4610577344,
+    "score_path": "/mnt/d/projects/gecx-optimizer/reports/runC_q8_0_test_iid_score.json"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "best_lr": "2e-4",
+  "best_run": "sweep_lr2e-4_seed3407",
+  "combo_outcome_nextstep_macro_f1": 0.9663,
+  "seed_sweep": 3407
+}
