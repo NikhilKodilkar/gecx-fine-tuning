@@ -1,0 +1,1 @@
+{"id": "RP-SMOKE", "source": "roleplay", "audio_path": "pub/roleplay/sample/cpu_smoke.wav", "transcript": "", "messages_preview": "", "stt": {"model": "tiny", "device": "cpu", "speaker_mode": "mono", "gpu_used": false}}
