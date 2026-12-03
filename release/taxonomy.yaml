@@ -1,0 +1,362 @@
+version: 1
+intents:
+  appointment_scheduling:
+    prefix: APPT
+    held_out: telehealth_setup
+    sub_intents:
+      - new_appointment
+      - reschedule
+      - cancel
+      - waitlist
+      - telehealth_setup
+  prescription_refill:
+    prefix: RX
+    held_out: prior_auth_needed
+    sub_intents:
+      - routine_refill
+      - refill_too_soon
+      - pharmacy_transfer
+      - med_question_route_to_nurse
+      - prior_auth_needed
+  billing:
+    prefix: BILL
+    held_out: insurance_not_applied
+    sub_intents:
+      - balance_inquiry
+      - dispute_charge
+      - payment_plan
+      - itemized_statement
+      - insurance_not_applied
+  referral:
+    prefix: REF
+    held_out: referral_denied
+    sub_intents:
+      - referral_status
+      - new_referral_request
+      - specialist_change
+      - records_transfer
+      - referral_denied
+  insurance:
+    prefix: INS
+    held_out: preauth_status
+    sub_intents:
+      - coverage_verification
+      - update_insurance_info
+      - out_of_network_question
+      - eob_explanation
+      - preauth_status
+
+outcomes:
+  - resolved
+  - callback_needed
+  - escalated
+  - transferred
+  - patient_action_required
+
+sentiments:
+  - positive
+  - neutral
+  - negative
+
+next_steps:
+  - none
+  - call_patient_when_slot_opens
+  - send_appointment_confirmation
+  - send_refill_to_pharmacy
+  - submit_prior_auth
+  - route_to_nurse
+  - provider_review_required
+  - send_itemized_statement
+  - set_up_payment_plan
+  - open_billing_dispute
+  - resubmit_claim_to_insurance
+  - follow_up_with_specialist_office
+  - request_medical_records
+  - verify_coverage_with_payer
+  - update_insurance_on_file
+  - patient_to_contact_insurer
+  - patient_to_contact_other_party
+  - patient_to_call_back_with_info
+  - clinic_to_call_back
+  - clarify_with_patient
+
+# What each label means on a call. The generator is given these so the ending of a transcript
+# actually shows the outcome and next_step it was asked for.
+outcome_definitions:
+  resolved: "The request is fully handled on this call and nothing is left pending for the clinic."
+  callback_needed: "The request is not finished. The call ends with the clinic promising to call the patient back later."
+  escalated: "The agent explicitly hands the case to a provider or supervisor right now and says it is being escalated for review. The call ends on that handoff, not on a promised callback time."
+  transferred: "The agent explicitly transfers the caller to another desk or the nurse line during the call."
+  patient_action_required: "The request is not finished. The patient leaves with a specific task they must do themselves."
+
+next_step_definitions:
+  none: "Nothing further is promised: no confirmation, message, callback, or follow-up."
+  call_patient_when_slot_opens: "The patient is on a waitlist and the clinic will call when an earlier slot opens. No appointment is booked."
+  send_appointment_confirmation: "An appointment is booked or changed and the agent says a confirmation will be sent."
+  send_refill_to_pharmacy: "The refill is sent, or will be sent, to the patient's pharmacy."
+  submit_prior_auth: "The clinic will submit a prior authorization to the insurer and the refill waits on it."
+  route_to_nurse: "The request goes to a nurse for clinical review."
+  provider_review_required: "The provider must review the request before anything else happens."
+  send_itemized_statement: "An itemized statement is sent to the patient."
+  set_up_payment_plan: "A payment plan is set up, or will be set up, for the patient."
+  open_billing_dispute: "A billing dispute is opened on the patient's account."
+  resubmit_claim_to_insurance: "The clinic will resubmit the claim to the insurer."
+  follow_up_with_specialist_office: "The clinic will follow up with the specialist's office."
+  request_medical_records: "Medical records are requested, or will be requested."
+  verify_coverage_with_payer: "The clinic will verify the patient's coverage with the payer."
+  update_insurance_on_file: "The patient's insurance information is updated on file."
+  patient_to_contact_insurer: "The patient must contact their insurer themselves."
+  patient_to_contact_other_party: "The patient must contact someone other than the insurer themselves (for example a specialist office, pharmacy, or billing third party)."
+  patient_to_call_back_with_info: "The call ends with the patient needing to find a missing detail and call the clinic back. The agent does not ask for that detail on this call."
+  clinic_to_call_back: "The clinic will call the patient back later about this request. Use a more specific callback next step when one fits (for example call_patient_when_slot_opens or provider_review_required)."
+  clarify_with_patient: "Only when the agent asks the caller, in one of the last two agent turns, for one specific missing detail (for example an ID, member number, date, or which appointment) — as a question or as a request like 'I need X'. If the caller is told to find it and call back, use patient_to_call_back_with_info instead. The request is not completed on this call."
+
+# Sentiment is read from the caller's last two turns, not from the planned scenario mood.
+sentiment_definitions:
+  negative: "Grudging, resigned, or annoyed close (for example Thanks I guess, Fine, just make sure it happens)."
+  neutral: "Plain politeness (for example Okay thanks, Thanks for your help)."
+  positive: "Clearly warm or relieved (for example Perfect thank you so much, That's exactly what I needed)."
+
+# next_step_clear: always fill next_step with the best guess; set clear=false only when ownership is explicitly uncertain.
+next_step_clear_definition: >
+  next_step_clear = false only when the agent explicitly says the next step or its owner is uncertain
+  (for example "not sure who will take the lead", "could go either way", "it may be a different person")
+  and makes no concrete commitment (no "we'll call you after Tuesday", no "call your insurer").
+  Otherwise true. next_step is always filled with the most plausible label even when clear is false.
+
+# Decision rules for intent/outcome edge cases (v3 audit).
+label_decision_rules:
+  D8_prior_auth_medication_intent: "Prior authorization for a medication → intent insurance (sub_intent preauth_status)."
+  D9_dual_next_move_outcome: "When both sides have a next move, outcome follows who must act first: patient must supply info first → patient_action_required; clinic acts first → callback_needed."
+  D10_cancellation_to_billing_drift: "A cancellation call that turns into a billing call is drift → call_quality_ok = false (drop, do not promote)."
+
+difficulties:
+  - straightforward
+  - multi_issue
+  - incomplete_resolution
+  - frustrated_caller
+  - asr_errors
+  - ambiguous_next_step
+
+quotas:
+  per_category: 400
+  held_out_per_category: 40
+  seen_per_category: 360
+  difficulty_per_category:
+    straightforward: 120
+    multi_issue: 56
+    incomplete_resolution: 56
+    frustrated_caller: 56
+    asr_errors: 56
+    ambiguous_next_step: 56
+  difficulty_held_out:
+    straightforward: 12
+    multi_issue: 6
+    incomplete_resolution: 6
+    frustrated_caller: 6
+    asr_errors: 5
+    ambiguous_next_step: 5
+  splits:
+    train: 1440
+    val: 180
+    test_iid: 180
+    test_novel: 200
+
+disposition_map:
+  appointment_scheduling: APPT
+  prescription_refill: RX
+  billing: BILL
+  referral: REF
+  insurance: INS
+
+# sub_intent -> list of {outcome, next_steps[]}
+valid_combos:
+  new_appointment:
+    - outcome: resolved
+      next_steps: [send_appointment_confirmation, none]
+    - outcome: callback_needed
+      next_steps: [call_patient_when_slot_opens, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+  reschedule:
+    - outcome: resolved
+      next_steps: [send_appointment_confirmation, none]
+    - outcome: callback_needed
+      next_steps: [call_patient_when_slot_opens, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+  cancel:
+    - outcome: resolved
+      next_steps: [none]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+  waitlist:
+    - outcome: callback_needed
+      next_steps: [call_patient_when_slot_opens]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+  telehealth_setup:
+    - outcome: resolved
+      next_steps: [send_appointment_confirmation, none]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+  routine_refill:
+    - outcome: resolved
+      next_steps: [send_refill_to_pharmacy, none]
+    - outcome: callback_needed
+      next_steps: [send_refill_to_pharmacy, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: escalated
+      next_steps: [provider_review_required, route_to_nurse]
+  refill_too_soon:
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [route_to_nurse, clarify_with_patient, clinic_to_call_back]
+    - outcome: transferred
+      next_steps: [route_to_nurse]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+  pharmacy_transfer:
+    - outcome: resolved
+      next_steps: [send_refill_to_pharmacy, none]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, send_refill_to_pharmacy, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  med_question_route_to_nurse:
+    - outcome: transferred
+      next_steps: [route_to_nurse]
+    - outcome: escalated
+      next_steps: [route_to_nurse, provider_review_required]
+    - outcome: callback_needed
+      next_steps: [route_to_nurse]
+  prior_auth_needed:
+    - outcome: callback_needed
+      next_steps: [submit_prior_auth]
+    - outcome: escalated
+      next_steps: [provider_review_required, submit_prior_auth]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  balance_inquiry:
+    - outcome: resolved
+      next_steps: [none, send_itemized_statement]
+    - outcome: patient_action_required
+      next_steps: [set_up_payment_plan, clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+  dispute_charge:
+    - outcome: escalated
+      next_steps: [open_billing_dispute]
+    - outcome: callback_needed
+      next_steps: [open_billing_dispute, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  payment_plan:
+    - outcome: resolved
+      next_steps: [set_up_payment_plan]
+    - outcome: patient_action_required
+      next_steps: [set_up_payment_plan, clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+  itemized_statement:
+    - outcome: resolved
+      next_steps: [send_itemized_statement, none]
+    - outcome: callback_needed
+      next_steps: [send_itemized_statement, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  insurance_not_applied:
+    - outcome: callback_needed
+      next_steps: [resubmit_claim_to_insurance]
+    - outcome: escalated
+      next_steps: [resubmit_claim_to_insurance, open_billing_dispute]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_contact_insurer, patient_to_call_back_with_info, patient_to_contact_other_party]
+  referral_status:
+    - outcome: resolved
+      next_steps: [none]
+    - outcome: callback_needed
+      next_steps: [follow_up_with_specialist_office, clarify_with_patient, clinic_to_call_back]
+    - outcome: escalated
+      next_steps: [follow_up_with_specialist_office]
+  new_referral_request:
+    - outcome: resolved
+      next_steps: [follow_up_with_specialist_office, none]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+    - outcome: callback_needed
+      next_steps: [follow_up_with_specialist_office, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  specialist_change:
+    - outcome: callback_needed
+      next_steps: [follow_up_with_specialist_office, clarify_with_patient, clinic_to_call_back]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  records_transfer:
+    - outcome: resolved
+      next_steps: [request_medical_records, none]
+    - outcome: callback_needed
+      next_steps: [request_medical_records, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+  referral_denied:
+    - outcome: escalated
+      next_steps: [provider_review_required]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_contact_insurer, patient_to_call_back_with_info, patient_to_contact_other_party]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+  coverage_verification:
+    - outcome: resolved
+      next_steps: [verify_coverage_with_payer, none]
+    - outcome: callback_needed
+      next_steps: [verify_coverage_with_payer, clarify_with_patient, clinic_to_call_back]
+    - outcome: patient_action_required
+      next_steps: [patient_to_contact_insurer, clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party]
+  update_insurance_info:
+    - outcome: resolved
+      next_steps: [update_insurance_on_file, none]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [update_insurance_on_file, clarify_with_patient, clinic_to_call_back]
+  out_of_network_question:
+    - outcome: resolved
+      next_steps: [none]
+    - outcome: patient_action_required
+      next_steps: [patient_to_contact_insurer, clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party]
+    - outcome: callback_needed
+      next_steps: [verify_coverage_with_payer, clarify_with_patient, clinic_to_call_back]
+  eob_explanation:
+    - outcome: resolved
+      next_steps: [none]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]
+    - outcome: callback_needed
+      next_steps: [clarify_with_patient, clinic_to_call_back]
+  preauth_status:
+    - outcome: resolved
+      next_steps: [none]
+    - outcome: callback_needed
+      next_steps: [submit_prior_auth, clarify_with_patient, clinic_to_call_back]
+    - outcome: escalated
+      next_steps: [provider_review_required]
+    - outcome: patient_action_required
+      next_steps: [clarify_with_patient, patient_to_call_back_with_info, patient_to_contact_other_party, patient_to_contact_insurer]

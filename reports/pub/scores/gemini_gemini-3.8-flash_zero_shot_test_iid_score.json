@@ -1,0 +1,140 @@
+{
+  "split": "gemini_zero_shot_test_iid",
+  "n_gold": 1,
+  "missing_predictions": 0,
+  "invalid_json": 1,
+  "fields": {
+    "intent": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "n": 0
+    },
+    "outcome": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "n": 0
+    },
+    "next_step": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "n": 0
+    },
+    "sentiment": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "n": 0
+    },
+    "disposition_code": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "n": 0
+    }
+  },
+  "bootstrap_95": {
+    "intent": {
+      "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "macro_f1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "n_boot": 1000
+    },
+    "outcome": {
+      "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "macro_f1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "n_boot": 1000
+    },
+    "next_step": {
+      "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "macro_f1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "n_boot": 1000
+    },
+    "sentiment": {
+      "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "macro_f1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "n_boot": 1000
+    },
+    "disposition_code": {
+      "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "macro_f1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "n_boot": 1000
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 0.0
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 0.0,
+    "n": 0
+  },
+  "next_step_clear_false": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+  },
+  "per_label": {
+    "next_step": {},
+    "outcome": {},
+    "sentiment": {}
+  },
+  "next_step_per_label": {},
+  "disposition_consistency": {
+    "match_share": 0.0,
+    "matched": 0,
+    "scored": 0
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0,
+    "invented_count": 0,
+    "scored": 0,
+    "by_field": {},
+    "example_ids": [],
+    "examples": []
+  },
+  "summary_c2_amount_only_naive": {
+    "invented_share": 0.0,
+    "invented_count": 0,
+    "scored": 0,
+    "example_ids": []
+  },
+  "scored_ids": []
+}

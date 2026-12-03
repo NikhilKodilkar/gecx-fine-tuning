@@ -2,18 +2,18 @@
   "date": "2026-11-28",
   "key_masked": "****MDHw",
   "models_chosen": {
-    "flagship": "gemini-4-carbon",
+    "flagship": "gemini-3.7-flash",
     "fast_cheap": "gemini-3.5-flash-lite"
   },
   "models_listed_flagship": true,
   "models_listed_fast_cheap": true,
   "smoke_model": "gemini-3.5-flash-lite",
   "ok": true,
-  "latency_ms": 587,
+  "latency_ms": 604,
   "tokens": {
     "prompt_tokens": 1435,
-    "candidates_tokens": 66,
-    "total_tokens": 1501,
+    "candidates_tokens": 79,
+    "total_tokens": 1514,
     "thoughts_tokens": null
   },
   "parse_error": null,

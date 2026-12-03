@@ -1,0 +1,279 @@
+{
+  "split": "gemini_zero_shot_test_iid",
+  "n_gold": 8,
+  "missing_predictions": 0,
+  "invalid_json": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 8
+    },
+    "outcome": {
+      "accuracy": 0.875,
+      "macro_f1": 0.7143,
+      "n": 8
+    },
+    "next_step": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 8
+    },
+    "sentiment": {
+      "accuracy": 0.75,
+      "macro_f1": 0.6667,
+      "n": 8
+    },
+    "disposition_code": {
+      "accuracy": 0.875,
+      "macro_f1": 0.7143,
+      "n": 8
+    }
+  },
+  "bootstrap_95": {
+    "intent": {
+      "accuracy": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    },
+    "outcome": {
+      "accuracy": {
+        "point": 0.875,
+        "lo": 0.625,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 0.7143,
+        "lo": 0.5,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    },
+    "next_step": {
+      "accuracy": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    },
+    "sentiment": {
+      "accuracy": {
+        "point": 0.75,
+        "lo": 0.375,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 0.6667,
+        "lo": 0.3333,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    },
+    "disposition_code": {
+      "accuracy": {
+        "point": 0.875,
+        "lo": 0.625,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 0.7143,
+        "lo": 0.5,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 1.0
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 1.0,
+    "n": 8
+  },
+  "next_step_clear_false": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+  },
+  "per_label": {
+    "next_step": {
+      "call_patient_when_slot_opens": {
+        "count": 3,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 171,
+        "note": ""
+      },
+      "none": {
+        "count": 2,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 95,
+        "note": ""
+      },
+      "patient_to_call_back_with_info": {
+        "count": 2,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 270,
+        "note": ""
+      },
+      "provider_review_required": {
+        "count": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 70,
+        "note": ""
+      }
+    },
+    "outcome": {
+      "callback_needed": {
+        "count": 3,
+        "correct": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "train_count": 576,
+        "note": ""
+      },
+      "escalated": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 70,
+        "note": ""
+      },
+      "patient_action_required": {
+        "count": 2,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 413,
+        "note": ""
+      },
+      "resolved": {
+        "count": 2,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 214,
+        "note": ""
+      }
+    },
+    "sentiment": {
+      "neutral": {
+        "count": 2,
+        "correct": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "train_count": 496,
+        "note": ""
+      },
+      "positive": {
+        "count": 6,
+        "correct": 5,
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "train_count": 439,
+        "note": ""
+      }
+    }
+  },
+  "next_step_per_label": {
+    "call_patient_when_slot_opens": {
+      "count": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 171,
+      "note": ""
+    },
+    "none": {
+      "count": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 95,
+      "note": ""
+    },
+    "patient_to_call_back_with_info": {
+      "count": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 270,
+      "note": ""
+    },
+    "provider_review_required": {
+      "count": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 70,
+      "note": ""
+    }
+  },
+  "disposition_consistency": {
+    "match_share": 1.0,
+    "matched": 8,
+    "scored": 8
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0,
+    "invented_count": 0,
+    "scored": 8,
+    "by_field": {},
+    "example_ids": [],
+    "examples": []
+  },
+  "summary_c2_amount_only_naive": {
+    "invented_share": 0.0,
+    "invented_count": 0,
+    "scored": 8,
+    "example_ids": []
+  },
+  "scored_ids": [
+    "HC-0083",
+    "HC-0103",
+    "HC-0128",
+    "HC-0136",
+    "HC-0180",
+    "HC-0182",
+    "HC-0183",
+    "HC-0206"
+  ]
+}

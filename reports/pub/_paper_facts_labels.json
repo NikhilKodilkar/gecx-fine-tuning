@@ -1,0 +1,243 @@
+﻿{
+  "train": {
+    "n": 1302,
+    "labels": {
+      "outcome": {
+        "callback_needed": 576,
+        "patient_action_required": 413,
+        "resolved": 214,
+        "escalated": 70,
+        "transferred": 29
+      },
+      "next_step": {
+        "patient_to_call_back_with_info": 270,
+        "clinic_to_call_back": 179,
+        "call_patient_when_slot_opens": 171,
+        "none": 95,
+        "follow_up_with_specialist_office": 93,
+        "route_to_nurse": 72,
+        "provider_review_required": 70,
+        "patient_to_contact_insurer": 65,
+        "patient_to_contact_other_party": 52,
+        "clarify_with_patient": 35,
+        "open_billing_dispute": 35,
+        "send_appointment_confirmation": 33,
+        "set_up_payment_plan": 27,
+        "verify_coverage_with_payer": 25,
+        "send_refill_to_pharmacy": 23,
+        "update_insurance_on_file": 21,
+        "send_itemized_statement": 18,
+        "request_medical_records": 16,
+        "resubmit_claim_to_insurance": 2
+      },
+      "sentiment": {
+        "neutral": 496,
+        "positive": 439,
+        "negative": 367
+      },
+      "disposition_code": {
+        "APPT_CALLBACK_NEEDED": 251,
+        "APPT_PATIENT_ACTION_REQUIRED": 135,
+        "REF_CALLBACK_NEEDED": 129,
+        "BILL_PATIENT_ACTION_REQUIRED": 86,
+        "RX_PATIENT_ACTION_REQUIRED": 78,
+        "APPT_RESOLVED": 72,
+        "INS_PATIENT_ACTION_REQUIRED": 69,
+        "RX_CALLBACK_NEEDED": 69,
+        "BILL_CALLBACK_NEEDED": 64,
+        "INS_CALLBACK_NEEDED": 63,
+        "INS_RESOLVED": 51,
+        "REF_PATIENT_ACTION_REQUIRED": 45,
+        "BILL_RESOLVED": 37,
+        "REF_RESOLVED": 35,
+        "APPT_ESCALATED": 33,
+        "RX_TRANSFERRED": 28,
+        "RX_RESOLVED": 19,
+        "BILL_ESCALATED": 18,
+        "REF_ESCALATED": 11,
+        "RX_ESCALATED": 8,
+        "BILL_TRANSFERRED": 1
+      }
+    },
+    "words_mean": 361.3517665130568,
+    "words_median": 351,
+    "turns_mean": 18.65514592933948,
+    "minutes_words_150wpm_mean": 2.409011776753712
+  },
+  "val": {
+    "n": 192,
+    "labels": {
+      "outcome": {
+        "callback_needed": 77,
+        "patient_action_required": 62,
+        "resolved": 36,
+        "escalated": 10,
+        "transferred": 7
+      },
+      "next_step": {
+        "patient_to_call_back_with_info": 33,
+        "call_patient_when_slot_opens": 24,
+        "clinic_to_call_back": 22,
+        "patient_to_contact_insurer": 19,
+        "route_to_nurse": 17,
+        "none": 13,
+        "follow_up_with_specialist_office": 11,
+        "provider_review_required": 10,
+        "send_appointment_confirmation": 6,
+        "send_itemized_statement": 6,
+        "clarify_with_patient": 5,
+        "patient_to_contact_other_party": 5,
+        "request_medical_records": 5,
+        "open_billing_dispute": 4,
+        "set_up_payment_plan": 4,
+        "send_refill_to_pharmacy": 3,
+        "verify_coverage_with_payer": 3,
+        "update_insurance_on_file": 2
+      },
+      "sentiment": {
+        "neutral": 80,
+        "positive": 65,
+        "negative": 47
+      },
+      "disposition_code": {
+        "APPT_CALLBACK_NEEDED": 36,
+        "APPT_PATIENT_ACTION_REQUIRED": 19,
+        "BILL_PATIENT_ACTION_REQUIRED": 18,
+        "INS_PATIENT_ACTION_REQUIRED": 15,
+        "REF_CALLBACK_NEEDED": 15,
+        "REF_RESOLVED": 13,
+        "RX_CALLBACK_NEEDED": 13,
+        "APPT_RESOLVED": 9,
+        "BILL_CALLBACK_NEEDED": 8,
+        "BILL_RESOLVED": 7,
+        "RX_TRANSFERRED": 7,
+        "APPT_ESCALATED": 5,
+        "INS_CALLBACK_NEEDED": 5,
+        "INS_RESOLVED": 5,
+        "REF_PATIENT_ACTION_REQUIRED": 5,
+        "RX_PATIENT_ACTION_REQUIRED": 5,
+        "BILL_ESCALATED": 2,
+        "REF_ESCALATED": 2,
+        "RX_RESOLVED": 2,
+        "RX_ESCALATED": 1
+      }
+    },
+    "words_mean": 368.0364583333333,
+    "words_median": 359,
+    "turns_mean": 18.557291666666668,
+    "minutes_words_150wpm_mean": 2.4535763888888886
+  },
+  "test_iid": {
+    "n": 184,
+    "labels": {
+      "outcome": {
+        "callback_needed": 73,
+        "patient_action_required": 67,
+        "resolved": 33,
+        "transferred": 7,
+        "escalated": 4
+      },
+      "next_step": {
+        "patient_to_call_back_with_info": 44,
+        "clinic_to_call_back": 24,
+        "call_patient_when_slot_opens": 22,
+        "none": 17,
+        "route_to_nurse": 14,
+        "patient_to_contact_insurer": 10,
+        "send_itemized_statement": 10,
+        "follow_up_with_specialist_office": 9,
+        "patient_to_contact_other_party": 8,
+        "provider_review_required": 8,
+        "set_up_payment_plan": 7,
+        "verify_coverage_with_payer": 4,
+        "clarify_with_patient": 3,
+        "open_billing_dispute": 1,
+        "request_medical_records": 1,
+        "send_appointment_confirmation": 1,
+        "send_refill_to_pharmacy": 1
+      },
+      "sentiment": {
+        "neutral": 81,
+        "positive": 61,
+        "negative": 42
+      },
+      "disposition_code": {
+        "APPT_CALLBACK_NEEDED": 31,
+        "APPT_PATIENT_ACTION_REQUIRED": 22,
+        "BILL_PATIENT_ACTION_REQUIRED": 16,
+        "INS_PATIENT_ACTION_REQUIRED": 13,
+        "REF_CALLBACK_NEEDED": 13,
+        "RX_CALLBACK_NEEDED": 11,
+        "APPT_RESOLVED": 10,
+        "BILL_CALLBACK_NEEDED": 10,
+        "BILL_RESOLVED": 9,
+        "RX_PATIENT_ACTION_REQUIRED": 9,
+        "INS_CALLBACK_NEEDED": 8,
+        "INS_RESOLVED": 8,
+        "REF_PATIENT_ACTION_REQUIRED": 7,
+        "RX_TRANSFERRED": 7,
+        "REF_RESOLVED": 5,
+        "APPT_ESCALATED": 3,
+        "REF_ESCALATED": 1,
+        "RX_RESOLVED": 1
+      }
+    },
+    "words_mean": 368.4076086956522,
+    "words_median": 362,
+    "turns_mean": 18.793478260869566,
+    "minutes_words_150wpm_mean": 2.4560507246376813
+  },
+  "test_novel": {
+    "n": 205,
+    "labels": {
+      "outcome": {
+        "callback_needed": 98,
+        "patient_action_required": 67,
+        "escalated": 30,
+        "resolved": 10
+      },
+      "next_step": {
+        "submit_prior_auth": 59,
+        "patient_to_call_back_with_info": 30,
+        "clinic_to_call_back": 26,
+        "patient_to_contact_insurer": 26,
+        "resubmit_claim_to_insurance": 22,
+        "provider_review_required": 21,
+        "clarify_with_patient": 5,
+        "send_appointment_confirmation": 5,
+        "none": 4,
+        "open_billing_dispute": 3,
+        "patient_to_contact_other_party": 3,
+        "route_to_nurse": 1
+      },
+      "sentiment": {
+        "neutral": 79,
+        "negative": 69,
+        "positive": 57
+      },
+      "disposition_code": {
+        "RX_CALLBACK_NEEDED": 35,
+        "INS_CALLBACK_NEEDED": 26,
+        "BILL_PATIENT_ACTION_REQUIRED": 21,
+        "REF_PATIENT_ACTION_REQUIRED": 19,
+        "APPT_CALLBACK_NEEDED": 15,
+        "BILL_CALLBACK_NEEDED": 15,
+        "INS_PATIENT_ACTION_REQUIRED": 13,
+        "APPT_ESCALATED": 10,
+        "BILL_ESCALATED": 10,
+        "APPT_RESOLVED": 9,
+        "APPT_PATIENT_ACTION_REQUIRED": 7,
+        "REF_CALLBACK_NEEDED": 7,
+        "RX_PATIENT_ACTION_REQUIRED": 7,
+        "REF_ESCALATED": 6,
+        "RX_ESCALATED": 3,
+        "INS_ESCALATED": 1,
+        "INS_RESOLVED": 1
+      }
+    },
+    "words_mean": 412.98536585365855,
+    "words_median": 410,
+    "turns_mean": 19.585365853658537,
+    "minutes_words_150wpm_mean": 2.7532357723577237
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "model": "gemini-3.7-flash",
+  "split": "test_novel",
+  "setting": "structured",
+  "setting_key": "structured",
+  "thinking": "minimal",
+  "n": 205,
+  "n_ok": 204,
+  "n_fail": 1,
+  "n_cached": 0,
+  "token_totals": {
+    "prompt_tokens": 407282,
+    "candidates_tokens": 23948,
+    "total_tokens": 432134
+  },
+  "latency_ms_mean": 3229.131707317073,
+  "pred_path": "D:/projects/gecx-optimizer/reports/pub/preds/gemini_gemini-3.7-flash_structured_test_novel_preds.jsonl",
+  "cache_root": "D:/projects/gecx-optimizer/reports/pub/cache/gemini-3.7-flash/test_novel",
+  "evaluation_only": true,
+  "note": "Failed calls are kept as invalid rows; never dropped."
+}

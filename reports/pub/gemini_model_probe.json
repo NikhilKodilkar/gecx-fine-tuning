@@ -1,0 +1,132 @@
+[
+  {
+    "status": 503,
+    "ms": 2470,
+    "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "label": "gemini-3.8-flash__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": null,
+    "ms": 120029,
+    "error": "transport: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)",
+    "label": "gemini-3.8-flash__tl=None__json=True__mt=400"
+  },
+  {
+    "status": 200,
+    "ms": 95791,
+    "finish": "STOP",
+    "text_len": 579,
+    "thought_lens": [],
+    "parse_ok": true,
+    "parse_err": null,
+    "usage": {
+      "promptTokenCount": 2052,
+      "candidatesTokenCount": 133,
+      "totalTokenCount": 2185,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2052
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "snippet": "{\"intent\":\"appointment_scheduling\",\"secondary_intents\":[\"prescription_refill\",\"billing\"],\"outcome\":\"escalated\",\"next_step\":\"provider_review_required\",\"next_step_clear\":true,\"sentiment\":\"positive\",\"disposition_code\":\"APPT_ESCALATED\",\"summary",
+    "label": "gemini-3.7-flash__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": 200,
+    "ms": 75506,
+    "finish": "MAX_TOKENS",
+    "text_len": 468,
+    "thought_lens": [],
+    "parse_ok": false,
+    "parse_err": "no_json_object",
+    "usage": {
+      "promptTokenCount": 2052,
+      "candidatesTokenCount": 140,
+      "totalTokenCount": 2445,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2052
+        }
+      ],
+      "thoughtsTokenCount": 253,
+      "serviceTier": "standard"
+    },
+    "snippet": "{\n  \"intent\": \"appointment_scheduling\",\n  \"secondary_intents\": [\n    \"prescription_refill\",\n    \"billing\"\n  ],\n  \"outcome\": \"escalated\",\n  \"next_step\": \"provider_review_required\",\n  \"next_step_clear\": true,\n  \"sentiment\": \"positive\",\n  \"dis",
+    "label": "gemini-3.6-flash__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": 200,
+    "ms": 35710,
+    "finish": "MAX_TOKENS",
+    "text_len": 273,
+    "thought_lens": [],
+    "parse_ok": false,
+    "parse_err": "no_json_object",
+    "usage": {
+      "promptTokenCount": 2052,
+      "candidatesTokenCount": 96,
+      "totalTokenCount": 2445,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2052
+        }
+      ],
+      "thoughtsTokenCount": 297,
+      "serviceTier": "standard"
+    },
+    "snippet": "{\n  \"intent\": \"appointment_scheduling\",\n  \"secondary_intents\": [\n    \"prescription_refill\",\n    \"billing\"\n  ],\n  \"outcome\": \"escalated\",\n  \"next_step\": \"provider_review_required\",\n  \"next_step_clear\": true,\n  \"sentiment\": \"positive\",\n  \"dis",
+    "label": "gemini-3.5-flash__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": 404,
+    "ms": 103,
+    "error": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.1-pro-preview for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "label": "gemini-2.5-pro__tl=None__json=True__mt=400"
+  },
+  {
+    "status": 429,
+    "ms": 107,
+    "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+    "label": "gemini-3.1-pro-preview__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": 404,
+    "ms": 105,
+    "error": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "label": "gemini-2.5-flash__tl=MINIMAL__json=True__mt=400"
+  },
+  {
+    "status": 429,
+    "ms": 126,
+    "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g",
+    "label": "gemini-4-carbon__tl=LOW__json=True__mt=400"
+  },
+  {
+    "status": 200,
+    "ms": 846,
+    "finish": "STOP",
+    "text_len": 628,
+    "thought_lens": [],
+    "parse_ok": true,
+    "parse_err": null,
+    "usage": {
+      "promptTokenCount": 2052,
+      "candidatesTokenCount": 173,
+      "totalTokenCount": 2225,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2052
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "snippet": "{\n  \"intent\": \"appointment_scheduling\",\n  \"secondary_intents\": [\n    \"prescription_refill\",\n    \"billing\"\n  ],\n  \"outcome\": \"escalated\",\n  \"next_step\": \"provider_review_required\",\n  \"next_step_clear\": true,\n  \"sentiment\": \"positive\",\n  \"dis",
+    "label": "gemini-3.5-flash-lite__tl=MINIMAL__json=False__mt=400"
+  }
+]

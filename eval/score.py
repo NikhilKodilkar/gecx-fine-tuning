@@ -75,8 +75,22 @@ def pred_from_row(row: dict) -> tuple[dict | None, str | None]:
     return None, "missing_prediction"
 
 
-def f1_macro(y_true: list[str], y_pred: list[str], exclude: set[str] | None = None) -> float:
-    labels = sorted(set(y_true) | set(y_pred))
+def f1_macro(
+    y_true: list[str],
+    y_pred: list[str],
+    exclude: set[str] | None = None,
+    labels_from: str = "union",
+) -> float:
+    """Macro-F1 over a label set.
+
+    labels_from:
+      - \"union\": gold ∪ pred (legacy; OOV pred-only classes dilute the mean)
+      - \"gold\": gold labels only (invalid/OOV preds still hurt recall/precision of gold classes)
+    """
+    if labels_from == "gold":
+        labels = sorted(set(y_true))
+    else:
+        labels = sorted(set(y_true) | set(y_pred))
     if exclude:
         labels = [l for l in labels if l not in exclude]
     if not labels:
@@ -251,15 +265,20 @@ def paired_bootstrap_diff(
     metric: str = "accuracy",
     n_boot: int = 1000,
     seed: int = 0,
+    f1_labels_from: str = "gold",
 ) -> dict:
-    """Paired bootstrap of (metric_A - metric_B). Significant if 95% CI excludes 0."""
+    """Paired bootstrap of (metric_A - metric_B). Significant if 95% CI excludes 0.
+
+    For macro_f1, default label set is gold-only so pred-only OOV classes do not
+    inflate/deflate the macro mean. Invalid/OOV preds still hurt via FN/FP on gold labels.
+    """
     n = len(y_true)
     if n == 0 or len(y_pred_a) != n or len(y_pred_b) != n:
         return {"diff_point": 0.0, "lo": 0.0, "hi": 0.0, "significant": False, "metric": metric}
 
     def metric_fn(yt, yp):
         if metric == "macro_f1":
-            return f1_macro(yt, yp)
+            return f1_macro(yt, yp, labels_from=f1_labels_from)
         return accuracy(yt, yp)
 
     point = metric_fn(y_true, y_pred_a) - metric_fn(y_true, y_pred_b)

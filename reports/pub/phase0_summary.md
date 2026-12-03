@@ -1,107 +1,91 @@
-**What ran:** Phase 0 must-fix checks (C2-full + test_novel leakage), scoring upgrades, and seed3407 test scoring — no model re-runs.
-**Headline:** Winner (seed4242) next_step = **0.9022** iid / **0.922** novel; C2-full invented = **0%** on all rescored winner/run0/Q8/Q4 preds; leakage **STOP_FLAG=NO**.
-**Caveat:** Pre-Phase-0 ~6% “invented amounts” was a **scoring artefact** under amount-only naive; seed3407 novel still shows **7.3%** C2-full amount flags (15/205) — seed variance, not a checker false-positive on gold.
-
-
-# Phase 0 summary — DONE
-
-**Status:** Phase 0 complete (2026-11-28).  
-**Do not re-run models or re-score** unless a listed artifact is missing.  
-**Phase 1:** Gemini smoke already passed (`gemini_smoke.json`); full frontier eval is **ready** — not started here.
-
----
-
-## Updated headline numbers (after fixes)
-
-### Winner `final_lr2e-4_seed4242` (bf16)
-
-| Split | next_step acc | outcome acc | intent acc | C2-full invented | disposition consistency |
-|---|---:|---:|---:|---:|---:|
-| test_iid (184) | **0.9022** | 0.9674 | 0.9946 | **0.00%** (0/184) | 1.000 |
-| test_novel (205) | **0.9220** | 0.9805 | 0.9610 | **0.00%** (0/205) | 1.000 |
-
-Novel next_step macro-F1: 0.7545 (all) / 0.7356 (excl. train&lt;5). Held-out `resubmit_claim_to_insurance`: **22/22** correct.
-
-### Seed comparison (merged bf16, same score.py)
-
-| Seed | test_iid next_step | test_novel next_step | iid C2-full | novel C2-full |
-|---|---:|---:|---:|---:|
-| **4242** (winner) | 0.9022 | **0.9220** | 0.00% | **0.00%** |
-| **3407** | **0.9185** | 0.8732 | 0.00% | **7.32%** (15/205, amount only) |
-
-Verified against:
-- `reports/pub/scores/runB_winner_test_{iid,novel}_score.json`
-- `reports/runB_seed3407_test_{iid,novel}_score.json`
-
-### C2-full vs amount-only naive (rescored existing preds)
-
-| Model / split | Before (amount-only) | After (C2-full) |
-|---|---:|---:|
-| run0 test_iid | 4.89% | **0.00%** |
-| run0 test_novel | 2.93% | **0.00%** |
-| winner test_iid | 5.98% | **0.00%** |
-| winner test_novel | 5.85% | **0.00%** |
-| Q8_0 test_iid | 5.98% | **0.00%** |
-| Q4_K_M test_iid | 7.07% | **0.00%** |
-
-Run C novel preds were not on disk — not rescored (documented in `c2_full.md`).
-
-### Gold C2 self-test / injection
-
-| Check | Result |
-|---|---|
-| Gold-as-pred C2-full on val / test_iid / test_novel | **0%** / **0%** / **0%** |
-| Amount-only naive on gold (same splits) | ~6.8–7.1% (false positives — spoken/$ phrasing) |
-| Injected fake payer into 5 gold summaries | **5/5** flagged (PASS) |
-
----
-
-## What changed vs pre-Phase-0 findings
-
-1. **Invented-detail rate:** Pre-Phase-0 reports cited ~6% invented amounts on the fine-tuned model. Under **C2-full** (`said()` + medication/payer/provider/amount/date/clinic), winner/run0/Q8/Q4 rates fall to **0%**. Conclusion: **scoring artefact** (peak share ≤ 2% threshold), not a real invented-detail problem on those preds.
-2. **Checker validity:** Amount-only naive falsely flags gold (~7%); C2-full gold self-test is clean; injection test passes 5/5.
-3. **test_novel 92.2%:** Not leakage. template_id overlap = 0; TF-IDF&gt;0.5 near-dupes = 0; STOP_FLAG = **NO**. Held-out label 22/22 correct. High novel next_step is consistent with real generalisation across novel sub-intents.
-4. **Scoring upgrades in `eval/score.py`:** bootstrap 95% CIs, per-label tables (next_step / outcome / sentiment), disposition consistency, `paired_bootstrap` helper — present in rescored JSONs.
-5. **Second seed:** seed3407 scored on both test splits without retraining. iid next_step slightly higher than 4242 (0.9185 vs 0.9022); novel lower (0.8732 vs 0.922). seed3407 novel retains **15 amount** C2-full flags — seed-specific residual, not a gold-checker failure.
-6. **Phase 1 readiness:** Gemini model IDs recorded; smoke call OK (`gemini-3.5-flash-lite`, HTTP 200). Full Gemini eval **not** run in Phase 0.
-
----
+**What ran:** Phase 0 end-to-end (C2-full, test_novel leakage, scoring upgrades, seed 3407).
+**Headline:** C2-full invented share dropped to **0%** (was ~6%–6% under naive amount-only); leakage STOP_FLAG=**False**.
+**Caveat:** Run C has no test_novel preds; second frontier provider still needs Nikhil; Phase 3 still needs a third seed.
 
 ## Done-when checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 0.1a | Gold C2-full self-test = 0% on val / test_iid / test_novel | **PASS** |
-| 0.1b | Injected fake-payer test = 5/5 | **PASS** |
-| 0.1c | Existing preds rescored with C2-full (Run 0, winner, Q8_0, Q4_K_M; Run C novel missing) | **PASS** (caveat: no Run C novel preds) |
-| 0.1d | `c2_full.md` written with before/after + conclusion | **PASS** — artefact |
-| 0.2a | Per-label next_step + held-out label dump in `test_novel_check.md` | **PASS** |
-| 0.2b | Leakage checks (template_id / TF-IDF&gt;0.5) = 0; STOP_FLAG = NO | **PASS** |
-| 0.2c | Macro-F1 with/without train&lt;5 labels reported | **PASS** |
-| 0.3 | Per-label + disposition consistency + bootstrap (+ paired_bootstrap fn) in `eval/score.py` | **PASS** |
-| 0.4 | seed3407 scored on test_iid + test_novel; side-by-side numbers | **PASS** |
-| 0.out | This `phase0_summary.md` written | **PASS** |
-
-**Phase 0 overall: DONE.**
-
----
-
-## Pointers
-
-| Artifact | Path |
+| Check | Status |
 |---|---|
-| C2-full rescore report | `reports/pub/c2_full.md` |
-| C2 self-test | `reports/pub/c2_selftest.md` / `c2_selftest.json` |
-| C2 injection | `reports/pub/c2_injection.json` |
-| test_novel / leakage | `reports/pub/test_novel_check.md` / `test_novel_check.json` |
-| Rescored winner / run0 / Run C scores | `reports/pub/scores/` |
-| seed3407 iid score | `reports/runB_seed3407_test_iid_score.json` |
-| seed3407 novel score | `reports/runB_seed3407_test_novel_score.json` |
-| Master plan | `reports/pub/GECX_NEXT_PHASE_MASTER_PLAN.md` |
-| Gemini smoke (Phase 1 ready) | `reports/pub/gemini_smoke.json`, `gemini_models.md` |
+| C2 gold self-test = 0% | **PASS** |
+| Injected fake payer 5/5 | **PASS** (5/5) |
+| All existing preds rescored with C2-full | **PASS** (Run C novel missing) |
+| test_novel leakage STOP_FLAG | **PASS** (False / no leakage) |
+| Per-label tables + bootstrap 95% CI | **PASS** (wired in `eval/score.py`) |
+| Disposition consistency | **PASS** (~100% on scored models) |
+| Paired bootstrap helper | **PASS** (`eval/paired_bootstrap.py`) |
+| Second seed 3407 scored on both test sets | **PASS** |
 
----
+## Headline numbers that changed
 
-## Phase 1 note (not started)
+| Metric | Before | After |
+|---|---:|---:|
+| Winner C2 invented (test_iid) | 5.98% (naive amount-only) | 0.00% (C2-full) |
+| Winner C2 invented (test_novel) | 5.85% | 0.00% |
+| Invented-detail claim | Soft spot (~6%) | **Scoring artefact** (≤2% rule → not a problem) |
 
-Gemini smoke passed; model IDs frozen in `gemini_models.md`. Full frontier eval (zero-shot / few-shot / structured / thinking variants on test_iid + test_novel) is **ready to run** when requested — do not start automatically.
+## Seeds side-by-side (merged bf16 greedy)
+
+4242 = selected winner on val-64. 3407 = other final seed. Values are accuracy / macro-F1 with 95% bootstrap CI where available.
+
+### test_iid
+
+| Field | seed4242 (winner) | seed3407 |
+|---|---|---|
+| intent | 0.995 [0.984-1.000] / 0.994 [0.979-1.000] | 1.000 [1.000-1.000] / 1.000 [1.000-1.000] |
+| outcome | 0.967 [0.940-0.989] / 0.978 [0.958-0.994] | 0.973 [0.946-0.995] / 0.982 [0.965-0.997] |
+| next_step | 0.902 [0.859-0.940] / 0.786 [0.712-0.885] | 0.918 [0.880-0.957] / 0.773 [0.731-0.887] |
+| sentiment | 0.750 [0.679-0.810] / 0.762 [0.699-0.818] | 0.750 [0.685-0.810] / 0.768 [0.706-0.826] |
+| disposition_code | 0.962 [0.929-0.984] / 0.970 [0.939-0.989] | 0.973 [0.946-0.995] / 0.982 [0.959-0.995] |
+| C2-full invented | 0.00% | 0.00% |
+| disposition consistency | 100.00% | 100.00% |
+
+### test_novel
+
+| Field | seed4242 (winner) | seed3407 |
+|---|---|---|
+| intent | 0.961 [0.932-0.985] / 0.963 [0.937-0.985] | 0.932 [0.893-0.961] / 0.934 [0.900-0.964] |
+| outcome | 0.981 [0.961-0.995] / 0.985 [0.969-0.997] | 0.976 [0.956-0.995] / 0.980 [0.960-0.995] |
+| next_step | 0.922 [0.883-0.956] / 0.754 [0.670-0.845] | 0.873 [0.829-0.912] / 0.681 [0.606-0.832] |
+| sentiment | 0.800 [0.746-0.854] / 0.799 [0.742-0.849] | 0.776 [0.722-0.829] / 0.770 [0.713-0.822] |
+| disposition_code | 0.946 [0.912-0.976] / 0.941 [0.886-0.972] | 0.912 [0.868-0.946] / 0.919 [0.854-0.951] |
+| next_step macroF1 excl train&lt;5 | 0.7356 | 0.6587 |
+| C2-full invented | 0.00% | 0.00% |
+
+## test_novel check
+
+No template_id or TF-IDF>0.5 transcript leakage. Winner held-out label accuracy 22/22. High test_novel next-step is consistent with real generalisation across novel sub-intents rather than train/test transcript leakage (shared taxonomy combo overlap is expected).
+
+**STOP_FLAG:** `False`
+
+## Files written
+
+- `reports/pub/c2_full.md`
+- `reports/pub/c2_full_rescored.json`
+- `reports/pub/c2_injection.json`
+- `reports/pub/c2_selftest.json`
+- `reports/pub/c2_selftest.md`
+- `reports/pub/cache/.gitkeep`
+- `reports/pub/fewshot_ids.json`
+- `reports/pub/gemini_models.md`
+- `reports/pub/gemini_smoke.json`
+- `reports/pub/phase0_summary.md`
+- `reports/pub/README.md`
+- `reports/pub/scores/run0_baseline_test_iid_score.json`
+- `reports/pub/scores/run0_baseline_test_novel_score.json`
+- `reports/pub/scores/runB_seed3407_test_iid_score.json`
+- `reports/pub/scores/runB_winner_test_iid_score.json`
+- `reports/pub/scores/runB_winner_test_novel_score.json`
+- `reports/pub/scores/runC_q4_k_m_test_iid_score.json`
+- `reports/pub/scores/runC_q8_0_test_iid_score.json`
+- `reports/pub/test_novel_check.json`
+- `reports/pub/test_novel_check.md`
+
+Also updated/rescored under `reports/*_score.json` and seed3407 preds.
+
+## Still needs Nikhil (later phases)
+
+- **Phase 1:** enable **paid** Gemini billing (key is Free Tier — 20 req/day hit); choose second frontier provider.
+- **Phase 5:** blind label CallCenterEN (~3 h).
+- **Phase 6:** blind label 100 human-agreement calls (~3 h).
+- **Phase 7:** record 60 role-play calls with volunteers.
+- **Phase 3:** approve third seed (e.g. 7777) training when ready.

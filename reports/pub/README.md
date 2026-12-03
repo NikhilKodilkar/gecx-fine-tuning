@@ -1,7 +1,5 @@
 # GECX publication reports (`reports/pub/`)
 
-**Ordering:** `GECX_NEXT_PHASE_MASTER_PLAN.md` supersedes `GECX_PUBLICATION_GAPS_PLAN.md` for phase order and what to run next.
-
 ## Ground rules
 
 - **Frontier models = evaluation only.** Never use frontier outputs for training labels, data selection, few-shot pools, or prompt / hyperparameter tuning.

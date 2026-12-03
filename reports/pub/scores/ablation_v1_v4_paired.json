@@ -1,0 +1,278 @@
+{
+  "per_seed": {
+    "test_iid": {
+      "3407": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4239,
+          "lo": 0.3533,
+          "hi": 0.5,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0163,
+          "lo": 0.0,
+          "hi": 0.038,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      },
+      "4242": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4511,
+          "lo": 0.375,
+          "hi": 0.5326,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0,
+          "lo": -0.0163,
+          "hi": 0.0163,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      },
+      "7777": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4457,
+          "lo": 0.3696,
+          "hi": 0.5217,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0054,
+          "lo": -0.0163,
+          "hi": 0.0326,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      }
+    },
+    "test_novel": {
+      "3407": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.3463,
+          "lo": 0.2732,
+          "hi": 0.4244,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": -0.0049,
+          "lo": -0.0244,
+          "hi": 0.0098,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      },
+      "4242": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4927,
+          "lo": 0.4244,
+          "hi": 0.561,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": -0.0049,
+          "lo": -0.0244,
+          "hi": 0.0195,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      },
+      "7777": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4098,
+          "lo": 0.3415,
+          "hi": 0.4829,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0049,
+          "lo": 0.0,
+          "hi": 0.0146,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      }
+    }
+  },
+  "vs_winner": {
+    "test_iid": {
+      "3407": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4076,
+          "lo": 0.337,
+          "hi": 0.4837,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0109,
+          "lo": 0.0,
+          "hi": 0.0272,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      },
+      "4242": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4511,
+          "lo": 0.375,
+          "hi": 0.5326,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0,
+          "lo": -0.0163,
+          "hi": 0.0163,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      },
+      "7777": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4076,
+          "lo": 0.3315,
+          "hi": 0.4837,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 184
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0109,
+          "lo": -0.0109,
+          "hi": 0.0326,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 184
+        }
+      }
+    },
+    "test_novel": {
+      "3407": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.3951,
+          "lo": 0.3317,
+          "hi": 0.4634,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0,
+          "lo": -0.0195,
+          "hi": 0.0244,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      },
+      "4242": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.4927,
+          "lo": 0.4244,
+          "hi": 0.561,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": -0.0049,
+          "lo": -0.0244,
+          "hi": 0.0195,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      },
+      "7777": {
+        "next_step": {
+          "metric": "accuracy",
+          "diff_point": 0.439,
+          "lo": 0.3707,
+          "hi": 0.5122,
+          "significant": true,
+          "n_boot": 1000,
+          "field": "next_step",
+          "n_paired": 205
+        },
+        "outcome": {
+          "metric": "accuracy",
+          "diff_point": 0.0,
+          "lo": -0.0195,
+          "hi": 0.0195,
+          "significant": false,
+          "n_boot": 1000,
+          "field": "outcome",
+          "n_paired": 205
+        }
+      }
+    }
+  }
+}

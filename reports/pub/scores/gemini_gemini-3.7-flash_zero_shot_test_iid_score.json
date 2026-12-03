@@ -1,0 +1,718 @@
+{
+  "split": "gemini_gemini-3.7-flash_zero_shot_test_iid",
+  "n_gold": 184,
+  "missing_predictions": 0,
+  "invalid_json": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 0.9783,
+      "macro_f1": 0.9744,
+      "n": 184
+    },
+    "outcome": {
+      "accuracy": 0.962,
+      "macro_f1": 0.848,
+      "n": 184
+    },
+    "next_step": {
+      "accuracy": 0.8804,
+      "macro_f1": 0.7096,
+      "n": 184
+    },
+    "sentiment": {
+      "accuracy": 0.6467,
+      "macro_f1": 0.6683,
+      "n": 184
+    },
+    "disposition_code": {
+      "accuracy": 0.9402,
+      "macro_f1": 0.8258,
+      "n": 184
+    }
+  },
+  "bootstrap_95": {
+    "intent": {
+      "accuracy": {
+        "point": 0.9783,
+        "lo": 0.9565,
+        "hi": 0.9946
+      },
+      "macro_f1": {
+        "point": 0.9744,
+        "lo": 0.9487,
+        "hi": 0.9941
+      },
+      "n_boot": 1000
+    },
+    "outcome": {
+      "accuracy": {
+        "point": 0.962,
+        "lo": 0.9293,
+        "hi": 0.9837
+      },
+      "macro_f1": {
+        "point": 0.848,
+        "lo": 0.7369,
+        "hi": 0.9834
+      },
+      "n_boot": 1000
+    },
+    "next_step": {
+      "accuracy": {
+        "point": 0.8804,
+        "lo": 0.8315,
+        "hi": 0.9239
+      },
+      "macro_f1": {
+        "point": 0.7096,
+        "lo": 0.648,
+        "hi": 0.8374
+      },
+      "n_boot": 1000
+    },
+    "sentiment": {
+      "accuracy": {
+        "point": 0.6467,
+        "lo": 0.5761,
+        "hi": 0.7174
+      },
+      "macro_f1": {
+        "point": 0.6683,
+        "lo": 0.5937,
+        "hi": 0.7323
+      },
+      "n_boot": 1000
+    },
+    "disposition_code": {
+      "accuracy": {
+        "point": 0.9402,
+        "lo": 0.9022,
+        "hi": 0.9728
+      },
+      "macro_f1": {
+        "point": 0.8258,
+        "lo": 0.7727,
+        "hi": 0.9523
+      },
+      "n_boot": 1000
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 0.7096
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 0.8833,
+    "n": 180
+  },
+  "next_step_clear_false": {
+    "precision": 0.3077,
+    "recall": 1.0,
+    "tp": 4,
+    "fp": 9,
+    "fn": 0
+  },
+  "per_label": {
+    "next_step": {
+      "call_patient_when_slot_opens": {
+        "count": 22,
+        "correct": 22,
+        "precision": 0.9565,
+        "recall": 1.0,
+        "f1": 0.9778,
+        "train_count": 171,
+        "note": ""
+      },
+      "clarify_with_patient": {
+        "count": 3,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 35,
+        "note": ""
+      },
+      "clinic_to_call_back": {
+        "count": 24,
+        "correct": 24,
+        "precision": 0.8276,
+        "recall": 1.0,
+        "f1": 0.9057,
+        "train_count": 179,
+        "note": ""
+      },
+      "follow_up_with_specialist_office": {
+        "count": 9,
+        "correct": 6,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "train_count": 93,
+        "note": ""
+      },
+      "none": {
+        "count": 17,
+        "correct": 17,
+        "precision": 0.6071,
+        "recall": 1.0,
+        "f1": 0.7556,
+        "train_count": 95,
+        "note": ""
+      },
+      "open_billing_dispute": {
+        "count": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 35,
+        "note": ""
+      },
+      "patient_to_call_back_with_info": {
+        "count": 44,
+        "correct": 43,
+        "precision": 0.9149,
+        "recall": 0.9773,
+        "f1": 0.9451,
+        "train_count": 270,
+        "note": ""
+      },
+      "patient_to_contact_insurer": {
+        "count": 10,
+        "correct": 8,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "train_count": 65,
+        "note": ""
+      },
+      "patient_to_contact_other_party": {
+        "count": 8,
+        "correct": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "train_count": 52,
+        "note": ""
+      },
+      "provider_review_required": {
+        "count": 8,
+        "correct": 7,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "train_count": 70,
+        "note": ""
+      },
+      "request_medical_records": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 16,
+        "note": "train<20 (16)"
+      },
+      "route_to_nurse": {
+        "count": 14,
+        "correct": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 72,
+        "note": ""
+      },
+      "send_appointment_confirmation": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 33,
+        "note": ""
+      },
+      "send_itemized_statement": {
+        "count": 10,
+        "correct": 8,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "train_count": 18,
+        "note": "train<20 (18)"
+      },
+      "send_refill_to_pharmacy": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 23,
+        "note": ""
+      },
+      "set_up_payment_plan": {
+        "count": 7,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 0.2857,
+        "f1": 0.4444,
+        "train_count": 27,
+        "note": ""
+      },
+      "verify_coverage_with_payer": {
+        "count": 4,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "train_count": 25,
+        "note": ""
+      }
+    },
+    "outcome": {
+      "callback_needed": {
+        "count": 73,
+        "correct": 72,
+        "precision": 0.96,
+        "recall": 0.9863,
+        "f1": 0.973,
+        "train_count": 576,
+        "note": ""
+      },
+      "escalated": {
+        "count": 4,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "train_count": 70,
+        "note": ""
+      },
+      "patient_action_required": {
+        "count": 67,
+        "correct": 64,
+        "precision": 1.0,
+        "recall": 0.9552,
+        "f1": 0.9771,
+        "train_count": 413,
+        "note": ""
+      },
+      "resolved": {
+        "count": 33,
+        "correct": 33,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "train_count": 214,
+        "note": ""
+      },
+      "transferred": {
+        "count": 7,
+        "correct": 7,
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "train_count": 29,
+        "note": ""
+      }
+    },
+    "sentiment": {
+      "negative": {
+        "count": 42,
+        "correct": 31,
+        "precision": 0.8857,
+        "recall": 0.7381,
+        "f1": 0.8052,
+        "train_count": 367,
+        "note": ""
+      },
+      "neutral": {
+        "count": 81,
+        "correct": 36,
+        "precision": 0.6923,
+        "recall": 0.4444,
+        "f1": 0.5414,
+        "train_count": 496,
+        "note": ""
+      },
+      "positive": {
+        "count": 61,
+        "correct": 52,
+        "precision": 0.5361,
+        "recall": 0.8525,
+        "f1": 0.6582,
+        "train_count": 439,
+        "note": ""
+      }
+    }
+  },
+  "next_step_per_label": {
+    "call_patient_when_slot_opens": {
+      "count": 22,
+      "correct": 22,
+      "precision": 0.9565,
+      "recall": 1.0,
+      "f1": 0.9778,
+      "train_count": 171,
+      "note": ""
+    },
+    "clarify_with_patient": {
+      "count": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 35,
+      "note": ""
+    },
+    "clinic_to_call_back": {
+      "count": 24,
+      "correct": 24,
+      "precision": 0.8276,
+      "recall": 1.0,
+      "f1": 0.9057,
+      "train_count": 179,
+      "note": ""
+    },
+    "follow_up_with_specialist_office": {
+      "count": 9,
+      "correct": 6,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "train_count": 93,
+      "note": ""
+    },
+    "none": {
+      "count": 17,
+      "correct": 17,
+      "precision": 0.6071,
+      "recall": 1.0,
+      "f1": 0.7556,
+      "train_count": 95,
+      "note": ""
+    },
+    "open_billing_dispute": {
+      "count": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 35,
+      "note": ""
+    },
+    "patient_to_call_back_with_info": {
+      "count": 44,
+      "correct": 43,
+      "precision": 0.9149,
+      "recall": 0.9773,
+      "f1": 0.9451,
+      "train_count": 270,
+      "note": ""
+    },
+    "patient_to_contact_insurer": {
+      "count": 10,
+      "correct": 8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "train_count": 65,
+      "note": ""
+    },
+    "patient_to_contact_other_party": {
+      "count": 8,
+      "correct": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "train_count": 52,
+      "note": ""
+    },
+    "provider_review_required": {
+      "count": 8,
+      "correct": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "train_count": 70,
+      "note": ""
+    },
+    "request_medical_records": {
+      "count": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "train_count": 16,
+      "note": "train<20 (16)"
+    },
+    "route_to_nurse": {
+      "count": 14,
+      "correct": 14,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 72,
+      "note": ""
+    },
+    "send_appointment_confirmation": {
+      "count": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "train_count": 33,
+      "note": ""
+    },
+    "send_itemized_statement": {
+      "count": 10,
+      "correct": 8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "train_count": 18,
+      "note": "train<20 (18)"
+    },
+    "send_refill_to_pharmacy": {
+      "count": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "train_count": 23,
+      "note": ""
+    },
+    "set_up_payment_plan": {
+      "count": 7,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 0.2857,
+      "f1": 0.4444,
+      "train_count": 27,
+      "note": ""
+    },
+    "verify_coverage_with_payer": {
+      "count": 4,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "train_count": 25,
+      "note": ""
+    }
+  },
+  "disposition_consistency": {
+    "match_share": 1.0,
+    "matched": 184,
+    "scored": 184
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0,
+    "invented_count": 0,
+    "scored": 184,
+    "by_field": {},
+    "example_ids": [],
+    "examples": []
+  },
+  "summary_c2_amount_only_naive": {
+    "invented_share": 0.0543,
+    "invented_count": 10,
+    "scored": 184,
+    "example_ids": [
+      "HC-0811",
+      "HC-1365",
+      "HC-1370",
+      "HC-1377",
+      "HC-1414",
+      "HC-2391",
+      "HC-2745",
+      "HC-2940",
+      "HC-1475",
+      "HC-2203"
+    ]
+  },
+  "scored_ids": [
+    "HC-0083",
+    "HC-0103",
+    "HC-0128",
+    "HC-0136",
+    "HC-0180",
+    "HC-0182",
+    "HC-0183",
+    "HC-0206",
+    "HC-0226",
+    "HC-0231",
+    "HC-0237",
+    "HC-0276",
+    "HC-0277",
+    "HC-0283",
+    "HC-0296",
+    "HC-0333",
+    "HC-0357",
+    "HC-0361",
+    "HC-0367",
+    "HC-0370",
+    "HC-0388",
+    "HC-0408",
+    "HC-0411",
+    "HC-0412",
+    "HC-0428",
+    "HC-0465",
+    "HC-0470",
+    "HC-0476",
+    "HC-0488",
+    "HC-0597",
+    "HC-0608",
+    "HC-0640",
+    "HC-0660",
+    "HC-0668",
+    "HC-0675",
+    "HC-0685",
+    "HC-0721",
+    "HC-0731",
+    "HC-0766",
+    "HC-0767",
+    "HC-0776",
+    "HC-0791",
+    "HC-0811",
+    "HC-0824",
+    "HC-0832",
+    "HC-0884",
+    "HC-0886",
+    "HC-0888",
+    "HC-0922",
+    "HC-0928",
+    "HC-0933",
+    "HC-0942",
+    "HC-0947",
+    "HC-0964",
+    "HC-0983",
+    "HC-1045",
+    "HC-1059",
+    "HC-1119",
+    "HC-1120",
+    "HC-1149",
+    "HC-1177",
+    "HC-1216",
+    "HC-1237",
+    "HC-1245",
+    "HC-1295",
+    "HC-1311",
+    "HC-1329",
+    "HC-1352",
+    "HC-1365",
+    "HC-1368",
+    "HC-1370",
+    "HC-1377",
+    "HC-1394",
+    "HC-1414",
+    "HC-1419",
+    "HC-1458",
+    "HC-1471",
+    "HC-1472",
+    "HC-1479",
+    "HC-1481",
+    "HC-1484",
+    "HC-1540",
+    "HC-1549",
+    "HC-1564",
+    "HC-1602",
+    "HC-1624",
+    "HC-1661",
+    "HC-1726",
+    "HC-1765",
+    "HC-1773",
+    "HC-1821",
+    "HC-1846",
+    "HC-1859",
+    "HC-1879",
+    "HC-1899",
+    "HC-1900",
+    "HC-1917",
+    "HC-1921",
+    "HC-1927",
+    "HC-1928",
+    "HC-1939",
+    "HC-1943",
+    "HC-1950",
+    "HC-2037",
+    "HC-2044",
+    "HC-2052",
+    "HC-2102",
+    "HC-2129",
+    "HC-2198",
+    "HC-2243",
+    "HC-2260",
+    "HC-2298",
+    "HC-2302",
+    "HC-2332",
+    "HC-2353",
+    "HC-2362",
+    "HC-2374",
+    "HC-2375",
+    "HC-2384",
+    "HC-2391",
+    "HC-2436",
+    "HC-2438",
+    "HC-2439",
+    "HC-2454",
+    "HC-2544",
+    "HC-2568",
+    "HC-2574",
+    "HC-2595",
+    "HC-2597",
+    "HC-2624",
+    "HC-2635",
+    "HC-2639",
+    "HC-2643",
+    "HC-2646",
+    "HC-2686",
+    "HC-2688",
+    "HC-2689",
+    "HC-2735",
+    "HC-2745",
+    "HC-2759",
+    "HC-2770",
+    "HC-2777",
+    "HC-2778",
+    "HC-2830",
+    "HC-2880",
+    "HC-2913",
+    "HC-2919",
+    "HC-2940",
+    "HC-2954",
+    "HC-2963",
+    "HC-2966",
+    "HC-2974",
+    "HC-2986",
+    "HC-3032",
+    "HC-3043",
+    "HC-3049",
+    "HC-3058",
+    "HC-3065",
+    "HC-0144",
+    "HC-0468",
+    "HC-0938",
+    "HC-0940",
+    "HC-1043",
+    "HC-1044",
+    "HC-1069",
+    "HC-1073",
+    "HC-1241",
+    "HC-1248",
+    "HC-1251",
+    "HC-1475",
+    "HC-1477",
+    "HC-1763",
+    "HC-1770",
+    "HC-1774",
+    "HC-1775",
+    "HC-2136",
+    "HC-2145",
+    "HC-2152",
+    "HC-2160",
+    "HC-2197",
+    "HC-2203",
+    "HC-2242",
+    "HC-2250",
+    "HC-2627"
+  ]
+}

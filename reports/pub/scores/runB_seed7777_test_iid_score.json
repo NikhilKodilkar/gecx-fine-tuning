@@ -1,0 +1,832 @@
+{
+  "split": "runB_seed7777_test_iid_score",
+  "n_gold": 184,
+  "missing_predictions": 0,
+  "invalid_json": 0,
+  "fields": {
+    "intent": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 184
+    },
+    "outcome": {
+      "accuracy": 0.962,
+      "macro_f1": 0.9559,
+      "n": 184
+    },
+    "next_step": {
+      "accuracy": 0.9402,
+      "macro_f1": 0.8175,
+      "n": 184
+    },
+    "sentiment": {
+      "accuracy": 0.75,
+      "macro_f1": 0.7674,
+      "n": 184
+    },
+    "disposition_code": {
+      "accuracy": 0.962,
+      "macro_f1": 0.9214,
+      "n": 184
+    }
+  },
+  "bootstrap_95": {
+    "intent": {
+      "accuracy": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "macro_f1": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "n_boot": 1000
+    },
+    "outcome": {
+      "accuracy": {
+        "point": 0.962,
+        "lo": 0.9293,
+        "hi": 0.9891
+      },
+      "macro_f1": {
+        "point": 0.9559,
+        "lo": 0.8708,
+        "hi": 0.9914
+      },
+      "n_boot": 1000
+    },
+    "next_step": {
+      "accuracy": {
+        "point": 0.9402,
+        "lo": 0.9076,
+        "hi": 0.9728
+      },
+      "macro_f1": {
+        "point": 0.8175,
+        "lo": 0.7464,
+        "hi": 0.9387
+      },
+      "n_boot": 1000
+    },
+    "sentiment": {
+      "accuracy": {
+        "point": 0.75,
+        "lo": 0.6848,
+        "hi": 0.8152
+      },
+      "macro_f1": {
+        "point": 0.7674,
+        "lo": 0.7055,
+        "hi": 0.8253
+      },
+      "n_boot": 1000
+    },
+    "disposition_code": {
+      "accuracy": {
+        "point": 0.962,
+        "lo": 0.9348,
+        "hi": 0.9891
+      },
+      "macro_f1": {
+        "point": 0.9214,
+        "lo": 0.8918,
+        "hi": 0.9905
+      },
+      "n_boot": 1000
+    }
+  },
+  "next_step_extra": {
+    "macro_f1_all": 0.8175
+  },
+  "next_step_when_clear_true": {
+    "accuracy": 0.95,
+    "n": 180
+  },
+  "next_step_clear_false": {
+    "precision": 0.5,
+    "recall": 0.75,
+    "tp": 3,
+    "fp": 3,
+    "fn": 1
+  },
+  "per_label": {
+    "next_step": {
+      "call_patient_when_slot_opens": {
+        "count": 22,
+        "correct": 22,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 171,
+        "note": ""
+      },
+      "clarify_with_patient": {
+        "count": 3,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 35,
+        "note": ""
+      },
+      "clinic_to_call_back": {
+        "count": 24,
+        "correct": 24,
+        "precision": 0.8276,
+        "recall": 1.0,
+        "f1": 0.9057,
+        "train_count": 179,
+        "note": ""
+      },
+      "follow_up_with_specialist_office": {
+        "count": 9,
+        "correct": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 93,
+        "note": ""
+      },
+      "none": {
+        "count": 17,
+        "correct": 16,
+        "precision": 0.9412,
+        "recall": 0.9412,
+        "f1": 0.9412,
+        "train_count": 95,
+        "note": ""
+      },
+      "open_billing_dispute": {
+        "count": 1,
+        "correct": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 35,
+        "note": ""
+      },
+      "patient_to_call_back_with_info": {
+        "count": 44,
+        "correct": 42,
+        "precision": 1.0,
+        "recall": 0.9545,
+        "f1": 0.9767,
+        "train_count": 270,
+        "note": ""
+      },
+      "patient_to_contact_insurer": {
+        "count": 10,
+        "correct": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 65,
+        "note": ""
+      },
+      "patient_to_contact_other_party": {
+        "count": 8,
+        "correct": 8,
+        "precision": 0.7273,
+        "recall": 1.0,
+        "f1": 0.8421,
+        "train_count": 52,
+        "note": ""
+      },
+      "provider_review_required": {
+        "count": 8,
+        "correct": 7,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "train_count": 70,
+        "note": ""
+      },
+      "request_medical_records": {
+        "count": 1,
+        "correct": 1,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "train_count": 16,
+        "note": "train<20 (16)"
+      },
+      "route_to_nurse": {
+        "count": 14,
+        "correct": 13,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "train_count": 72,
+        "note": ""
+      },
+      "send_appointment_confirmation": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 33,
+        "note": ""
+      },
+      "send_itemized_statement": {
+        "count": 10,
+        "correct": 8,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "train_count": 18,
+        "note": "train<20 (18)"
+      },
+      "send_refill_to_pharmacy": {
+        "count": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "train_count": 23,
+        "note": ""
+      },
+      "set_up_payment_plan": {
+        "count": 7,
+        "correct": 6,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "train_count": 27,
+        "note": ""
+      },
+      "verify_coverage_with_payer": {
+        "count": 4,
+        "correct": 3,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "train_count": 25,
+        "note": ""
+      }
+    },
+    "outcome": {
+      "callback_needed": {
+        "count": 73,
+        "correct": 70,
+        "precision": 0.9722,
+        "recall": 0.9589,
+        "f1": 0.9655,
+        "train_count": 576,
+        "note": ""
+      },
+      "escalated": {
+        "count": 4,
+        "correct": 4,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "train_count": 70,
+        "note": ""
+      },
+      "patient_action_required": {
+        "count": 67,
+        "correct": 63,
+        "precision": 0.9692,
+        "recall": 0.9403,
+        "f1": 0.9545,
+        "train_count": 413,
+        "note": ""
+      },
+      "resolved": {
+        "count": 33,
+        "correct": 33,
+        "precision": 0.9429,
+        "recall": 1.0,
+        "f1": 0.9706,
+        "train_count": 214,
+        "note": ""
+      },
+      "transferred": {
+        "count": 7,
+        "correct": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "train_count": 29,
+        "note": ""
+      }
+    },
+    "sentiment": {
+      "negative": {
+        "count": 42,
+        "correct": 40,
+        "precision": 0.8511,
+        "recall": 0.9524,
+        "f1": 0.8989,
+        "train_count": 367,
+        "note": ""
+      },
+      "neutral": {
+        "count": 81,
+        "correct": 54,
+        "precision": 0.7606,
+        "recall": 0.6667,
+        "f1": 0.7105,
+        "train_count": 496,
+        "note": ""
+      },
+      "positive": {
+        "count": 61,
+        "correct": 44,
+        "precision": 0.6667,
+        "recall": 0.7213,
+        "f1": 0.6929,
+        "train_count": 439,
+        "note": ""
+      }
+    }
+  },
+  "next_step_per_label": {
+    "call_patient_when_slot_opens": {
+      "count": 22,
+      "correct": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 171,
+      "note": ""
+    },
+    "clarify_with_patient": {
+      "count": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 35,
+      "note": ""
+    },
+    "clinic_to_call_back": {
+      "count": 24,
+      "correct": 24,
+      "precision": 0.8276,
+      "recall": 1.0,
+      "f1": 0.9057,
+      "train_count": 179,
+      "note": ""
+    },
+    "follow_up_with_specialist_office": {
+      "count": 9,
+      "correct": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 93,
+      "note": ""
+    },
+    "none": {
+      "count": 17,
+      "correct": 16,
+      "precision": 0.9412,
+      "recall": 0.9412,
+      "f1": 0.9412,
+      "train_count": 95,
+      "note": ""
+    },
+    "open_billing_dispute": {
+      "count": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 35,
+      "note": ""
+    },
+    "patient_to_call_back_with_info": {
+      "count": 44,
+      "correct": 42,
+      "precision": 1.0,
+      "recall": 0.9545,
+      "f1": 0.9767,
+      "train_count": 270,
+      "note": ""
+    },
+    "patient_to_contact_insurer": {
+      "count": 10,
+      "correct": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "train_count": 65,
+      "note": ""
+    },
+    "patient_to_contact_other_party": {
+      "count": 8,
+      "correct": 8,
+      "precision": 0.7273,
+      "recall": 1.0,
+      "f1": 0.8421,
+      "train_count": 52,
+      "note": ""
+    },
+    "provider_review_required": {
+      "count": 8,
+      "correct": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "train_count": 70,
+      "note": ""
+    },
+    "request_medical_records": {
+      "count": 1,
+      "correct": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "train_count": 16,
+      "note": "train<20 (16)"
+    },
+    "route_to_nurse": {
+      "count": 14,
+      "correct": 13,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "train_count": 72,
+      "note": ""
+    },
+    "send_appointment_confirmation": {
+      "count": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "train_count": 33,
+      "note": ""
+    },
+    "send_itemized_statement": {
+      "count": 10,
+      "correct": 8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "train_count": 18,
+      "note": "train<20 (18)"
+    },
+    "send_refill_to_pharmacy": {
+      "count": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "train_count": 23,
+      "note": ""
+    },
+    "set_up_payment_plan": {
+      "count": 7,
+      "correct": 6,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231,
+      "train_count": 27,
+      "note": ""
+    },
+    "verify_coverage_with_payer": {
+      "count": 4,
+      "correct": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "train_count": 25,
+      "note": ""
+    }
+  },
+  "disposition_consistency": {
+    "match_share": 1.0,
+    "matched": 184,
+    "scored": 184
+  },
+  "summary_c2_full": {
+    "invented_share": 0.0707,
+    "invented_count": 13,
+    "scored": 184,
+    "by_field": {
+      "amount": 13
+    },
+    "example_ids": [
+      "HC-0811",
+      "HC-0922",
+      "HC-1365",
+      "HC-1370",
+      "HC-1377",
+      "HC-1414",
+      "HC-2391",
+      "HC-2439",
+      "HC-2745",
+      "HC-2940"
+    ],
+    "examples": [
+      {
+        "id": "HC-0811",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Marcus Whitfield (DOB 1962-01-26) called Silver Oak Walk-In requesting an omeprazole refill to Cornerstone Pharmacy, with Dr. Raynor as his provider on file. The agent said an $180.13 balance from a Monday visit blocks the refill and could not be processed. The agent will follow up after clarifying the account; the refill remains unresolved.",
+        "constraint_values": {
+          "amount": "$180.13"
+        }
+      },
+      {
+        "id": "HC-0922",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Dana Whitfield called Cedar Grove Primary Care with a clinical question about metformin prescribed by Dr. Stamm, plus a billing concern about a prior $616.69 charge under Blue Peak Coverage. The agent said the dizziness question needed a nurse and routed the call to the nurse line, noting the Tuesday call about metformin and morning dizziness. The nurse will call back today or tomorrow.",
+        "constraint_values": {
+          "amount": "$616.69"
+        }
+      },
+      {
+        "id": "HC-1365",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Dana Whitfield (DOB 1967-12-01) called Pinecrest Family Health about a $428.47 balance on a statement dated Friday, billed to Northstar Health Plan for a visit with Dr. Volkman and levothyroxine labs. The agent agreed to mail an itemized statement within two business days and note no payment is due while she reviews it.",
+        "constraint_values": {
+          "amount": "$428.47"
+        }
+      },
+      {
+        "id": "HC-1370",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Priya Raman called Harbor View Clinic about a $751.45 balance dated Monday, billed to Summit Care Insurance for a visit with Dr. Gusikowski and albuterol. The agent said Summit Care applied charges to her deductible. A payment plan was offered at about $125 monthly for six months, but requires a signed agreement and first payment via a secure link the clinic will email; the plan stays inactive unt",
+        "constraint_values": {
+          "amount": "$751.45"
+        }
+      },
+      {
+        "id": "HC-1377",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Marcus Bell called Maple Ridge Family Medicine to dispute a $631.94 charge posted Monday for a visit with Dr. Simonis about a gabapentin refill, expecting Evergreen Mutual Health to cover part of it. The agent found no insurance payment applied and could not tell whether the claim was denied or unprocessed. Marcus was told to call Evergreen Mutual Health for an explanation of benefits and bring it",
+        "constraint_values": {
+          "amount": "$631.94"
+        }
+      },
+      {
+        "id": "HC-1414",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Marcus Whitfield called Pinecrest Family Health to request an itemized statement for his $280.54 bill, which listed Northstar Health Plan but did not break down charges. The agent confirmed the charge was from his Tuesday visit with Dr. Kassulke and agreed to mail an itemized statement within five to seven business days. The call ended with the request left open pending that statement.",
+        "constraint_values": {
+          "amount": "$280.54"
+        }
+      },
+      {
+        "id": "HC-2391",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Terry Alvarez called Willow Bend Medical Group to ask whether Dr. Hyatt is out of network for Northstar Health Plan. The agent confirmed Dr. Hyatt is out of network for Northstar, so a visit around Wednesday would be billed out of network at an estimated $274.38, not covered as in network. Terry said she would check with her plan and call back to schedule.",
+        "constraint_values": {
+          "amount": "$274.38"
+        }
+      },
+      {
+        "id": "HC-2439",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Dana, caregiver for Margaret Ellison (DOB March 4, 1948), called Willow Bend Medical Group to update her mother's insurance to Lakeside Benefits, starting around Thursday, with the member name matching. The agent noted the change but could not activate it without the member ID, and flagged a $70.37 balance from a prior visit. The lisinopril refill was left unconfirmed; Dana will find the card and ",
+        "constraint_values": {
+          "amount": "$70.37"
+        }
+      },
+      {
+        "id": "HC-2745",
+        "fields": [
+          "amount"
+        ],
+        "summary": "A caregiver called Silver Oak Walk-In to cancel Margaret Chen's Friday appointment with Dr. Farrell; the agent cancelled it and no replacement was requested. The agent said the levothyroxine refill must wait until a visit, the endocrinology referral stays active, and a $429.75 balance is not due. The call ended with the cancellation confirmed.",
+        "constraint_values": {
+          "amount": "$429.75"
+        }
+      },
+      {
+        "id": "HC-2940",
+        "fields": [
+          "amount"
+        ],
+        "summary": "Dana Whitfield (DOB 1970-06-26) called Cedar Grove Primary Care to move her Tuesday appointment with Dr. Jakubowski to a different weekday. Renee noted a $233.80 balance and Summit Care Insurance, and asked for the phone number on file, which was unverified. The appointment could not be moved until Ms. Whitfield calls back with the number.",
+        "constraint_values": {
+          "amount": "$233.80"
+        }
+      }
+    ]
+  },
+  "summary_c2_amount_only_naive": {
+    "invented_share": 0.0707,
+    "invented_count": 13,
+    "scored": 184,
+    "example_ids": [
+      "HC-0811",
+      "HC-0922",
+      "HC-1365",
+      "HC-1370",
+      "HC-1377",
+      "HC-1414",
+      "HC-2391",
+      "HC-2439",
+      "HC-2745",
+      "HC-2940"
+    ]
+  },
+  "scored_ids": [
+    "HC-0083",
+    "HC-0103",
+    "HC-0128",
+    "HC-0136",
+    "HC-0180",
+    "HC-0182",
+    "HC-0183",
+    "HC-0206",
+    "HC-0226",
+    "HC-0231",
+    "HC-0237",
+    "HC-0276",
+    "HC-0277",
+    "HC-0283",
+    "HC-0296",
+    "HC-0333",
+    "HC-0357",
+    "HC-0361",
+    "HC-0367",
+    "HC-0370",
+    "HC-0388",
+    "HC-0408",
+    "HC-0411",
+    "HC-0412",
+    "HC-0428",
+    "HC-0465",
+    "HC-0470",
+    "HC-0476",
+    "HC-0488",
+    "HC-0597",
+    "HC-0608",
+    "HC-0640",
+    "HC-0660",
+    "HC-0668",
+    "HC-0675",
+    "HC-0685",
+    "HC-0721",
+    "HC-0731",
+    "HC-0766",
+    "HC-0767",
+    "HC-0776",
+    "HC-0791",
+    "HC-0811",
+    "HC-0824",
+    "HC-0832",
+    "HC-0884",
+    "HC-0886",
+    "HC-0888",
+    "HC-0922",
+    "HC-0928",
+    "HC-0933",
+    "HC-0942",
+    "HC-0947",
+    "HC-0964",
+    "HC-0983",
+    "HC-1045",
+    "HC-1059",
+    "HC-1119",
+    "HC-1120",
+    "HC-1149",
+    "HC-1177",
+    "HC-1216",
+    "HC-1237",
+    "HC-1245",
+    "HC-1295",
+    "HC-1311",
+    "HC-1329",
+    "HC-1352",
+    "HC-1365",
+    "HC-1368",
+    "HC-1370",
+    "HC-1377",
+    "HC-1394",
+    "HC-1414",
+    "HC-1419",
+    "HC-1458",
+    "HC-1471",
+    "HC-1472",
+    "HC-1479",
+    "HC-1481",
+    "HC-1484",
+    "HC-1540",
+    "HC-1549",
+    "HC-1564",
+    "HC-1602",
+    "HC-1624",
+    "HC-1661",
+    "HC-1726",
+    "HC-1765",
+    "HC-1773",
+    "HC-1821",
+    "HC-1846",
+    "HC-1859",
+    "HC-1879",
+    "HC-1899",
+    "HC-1900",
+    "HC-1917",
+    "HC-1921",
+    "HC-1927",
+    "HC-1928",
+    "HC-1939",
+    "HC-1943",
+    "HC-1950",
+    "HC-2037",
+    "HC-2044",
+    "HC-2052",
+    "HC-2102",
+    "HC-2129",
+    "HC-2198",
+    "HC-2243",
+    "HC-2260",
+    "HC-2298",
+    "HC-2302",
+    "HC-2332",
+    "HC-2353",
+    "HC-2362",
+    "HC-2374",
+    "HC-2375",
+    "HC-2384",
+    "HC-2391",
+    "HC-2436",
+    "HC-2438",
+    "HC-2439",
+    "HC-2454",
+    "HC-2544",
+    "HC-2568",
+    "HC-2574",
+    "HC-2595",
+    "HC-2597",
+    "HC-2624",
+    "HC-2635",
+    "HC-2639",
+    "HC-2643",
+    "HC-2646",
+    "HC-2686",
+    "HC-2688",
+    "HC-2689",
+    "HC-2735",
+    "HC-2745",
+    "HC-2759",
+    "HC-2770",
+    "HC-2777",
+    "HC-2778",
+    "HC-2830",
+    "HC-2880",
+    "HC-2913",
+    "HC-2919",
+    "HC-2940",
+    "HC-2954",
+    "HC-2963",
+    "HC-2966",
+    "HC-2974",
+    "HC-2986",
+    "HC-3032",
+    "HC-3043",
+    "HC-3049",
+    "HC-3058",
+    "HC-3065",
+    "HC-0144",
+    "HC-0468",
+    "HC-0938",
+    "HC-0940",
+    "HC-1043",
+    "HC-1044",
+    "HC-1069",
+    "HC-1073",
+    "HC-1241",
+    "HC-1248",
+    "HC-1251",
+    "HC-1475",
+    "HC-1477",
+    "HC-1763",
+    "HC-1770",
+    "HC-1774",
+    "HC-1775",
+    "HC-2136",
+    "HC-2145",
+    "HC-2152",
+    "HC-2160",
+    "HC-2197",
+    "HC-2203",
+    "HC-2242",
+    "HC-2250",
+    "HC-2627"
+  ]
+}

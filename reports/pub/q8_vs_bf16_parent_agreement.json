@@ -1,0 +1,80 @@
+{
+  "parent_seed": 4242,
+  "parent_adapter": "final_lr2e-4_seed4242",
+  "selection": "val-64 combo (outcome+next_step macro-F1) per seeds_ci.md / master plan",
+  "export": "reports/runC_exports.json adapter path + Unsloth q8_0",
+  "agreement": {
+    "test_iid": {
+      "winner_preds": "D:\\projects\\gecx-optimizer\\reports\\runB_winner_test_iid_preds.jsonl",
+      "q8_preds": "D:\\projects\\gecx-optimizer\\reports\\runC_q8_0_test_iid_preds.jsonl",
+      "fields": {
+        "intent": {
+          "n": 184,
+          "agree": 184,
+          "rate": 1.0
+        },
+        "outcome": {
+          "n": 184,
+          "agree": 184,
+          "rate": 1.0
+        },
+        "next_step": {
+          "n": 184,
+          "agree": 183,
+          "rate": 0.9945652173913043
+        },
+        "sentiment": {
+          "n": 184,
+          "agree": 180,
+          "rate": 0.9782608695652174
+        },
+        "disposition_code": {
+          "n": 184,
+          "agree": 184,
+          "rate": 1.0
+        },
+        "next_step_clear": {
+          "n": 184,
+          "agree": 183,
+          "rate": 0.9945652173913043
+        }
+      }
+    },
+    "test_novel": {
+      "winner_preds": "D:\\projects\\gecx-optimizer\\reports\\runB_winner_test_novel_preds.jsonl",
+      "q8_preds": "D:\\projects\\gecx-optimizer\\reports\\runC_q8_0_test_novel_preds.jsonl",
+      "fields": {
+        "intent": {
+          "n": 205,
+          "agree": 204,
+          "rate": 0.9951219512195122
+        },
+        "outcome": {
+          "n": 205,
+          "agree": 205,
+          "rate": 1.0
+        },
+        "next_step": {
+          "n": 205,
+          "agree": 205,
+          "rate": 1.0
+        },
+        "sentiment": {
+          "n": 205,
+          "agree": 205,
+          "rate": 1.0
+        },
+        "disposition_code": {
+          "n": 205,
+          "agree": 204,
+          "rate": 0.9951219512195122
+        },
+        "next_step_clear": {
+          "n": 205,
+          "agree": 205,
+          "rate": 1.0
+        }
+      }
+    }
+  }
+}

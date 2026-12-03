@@ -1,0 +1,714 @@
+{
+  "n": 86,
+  "model": "gemini-3.7-flash",
+  "setting_after": "few_shot_d8fix",
+  "corrected_d8": "- D8: If the caller's primary ask is a medication refill and prior auth is only a blocker discovered during that refill workflow \u2192 intent prescription_refill (sub_intent prior_auth_needed). If the caller's primary ask is to check or pursue prior-authorization status \u2192 intent insurance (sub_intent preauth_status).",
+  "before": {
+    "source": "D:\\projects\\gecx-optimizer\\reports\\pub\\preds\\gemini_gemini-3.7-flash_few_shot_test_novel_preds.jsonl",
+    "intent_correct": 48,
+    "intent_accuracy": 0.5581,
+    "errors": {
+      "prescription_refill->insurance": 37,
+      "insurance->prescription_refill": 1
+    }
+  },
+  "after": {
+    "source": "D:\\projects\\gecx-optimizer\\reports\\pub\\preds\\gemini_gemini-3.7-flash_few_shot_d8fix_test_novel_prior_auth86_preds.jsonl",
+    "intent_correct": 82,
+    "intent_accuracy": 0.9535,
+    "errors": {
+      "insurance->prescription_refill": 4
+    },
+    "api_errors": 0
+  },
+  "details": [
+    {
+      "id": "HC-0496",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0498",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0499",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0500",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0501",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0502",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0503",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0504",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0505",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0506",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0507",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0508",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0509",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0510",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0511",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0512",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0513",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0514",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0515",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0517",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0518",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0522",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0523",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0524",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0525",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0527",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0528",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0529",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0530",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0531",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0532",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0533",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0534",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0535",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0536",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0537",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0538",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0539",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0540",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0541",
+      "gold": "prescription_refill",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0542",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0543",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0544",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0545",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0546",
+      "gold": "prescription_refill",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2003",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2010",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2021",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2026",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2027",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2028",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2031",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-0520",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "id": "HC-1984",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1983",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1985",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1988",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1987",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1989",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1993",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1996",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1997",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1995",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-1999",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2004",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2008",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2005",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2012",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2015",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2016",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2013",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2017",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2014",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2018",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2019",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2020",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2023",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2022",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2024",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2025",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2029",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-3071",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "id": "HC-3085",
+      "gold": "insurance",
+      "before_few_shot": "prescription_refill",
+      "after_d8fix": "prescription_refill",
+      "before_correct": false,
+      "after_correct": false
+    },
+    {
+      "id": "HC-3090",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "prescription_refill",
+      "before_correct": true,
+      "after_correct": false
+    },
+    {
+      "id": "HC-2006",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    },
+    {
+      "id": "HC-2030",
+      "gold": "insurance",
+      "before_few_shot": "insurance",
+      "after_d8fix": "insurance",
+      "before_correct": true,
+      "after_correct": true
+    }
+  ]
+}

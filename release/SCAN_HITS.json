@@ -1,0 +1,1010 @@
+{
+  "scanned_at": "2026-11-29",
+  "hit_count": 162,
+  "by_needle": {
+    "api_key": 34,
+    "gemini_api_key": 7,
+    "hartford": 1,
+    "client": 116,
+    "apikey": 4
+  },
+  "by_class": {
+    "env_placeholder": 5,
+    "code_identifier": 36,
+    "tokenizer_vocab_fp": 121
+  },
+  "live_secret_suspects": [
+    {
+      "path": ".env.example",
+      "needle": "api_key",
+      "snippet": " is true. LOCAL_LLM_BASE_URL= LOCAL_LLM_API_KEY=  # Google Gemini (Phase 1 frontier bas",
+      "class": "env_placeholder"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "mpt_path      return run_split(         api_key=api_key,         model=args.model,     ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "      return run_split(         api_key=api_key,         model=args.model,         spli",
+      "class": "code_identifier"
+    }
+  ],
+  "hits": [
+    {
+      "path": ".env.example",
+      "needle": "api_key",
+      "snippet": " never hardcode it in source. FIREWORKS_API_KEY= FIREWORKS_BASE_URL=  # Optional local ",
+      "class": "env_placeholder"
+    },
+    {
+      "path": ".env.example",
+      "needle": "api_key",
+      "snippet": " is true. LOCAL_LLM_BASE_URL= LOCAL_LLM_API_KEY=  # Google Gemini (Phase 1 frontier bas",
+      "class": "env_placeholder"
+    },
+    {
+      "path": ".env.example",
+      "needle": "api_key",
+      "snippet": " never use outputs for training) GEMINI_API_KEY= GOOGLE_API_KEY= ",
+      "class": "env_placeholder"
+    },
+    {
+      "path": ".env.example",
+      "needle": "api_key",
+      "snippet": "ts for training) GEMINI_API_KEY= GOOGLE_API_KEY= ",
+      "class": "env_placeholder"
+    },
+    {
+      "path": ".env.example",
+      "needle": "gemini_api_key",
+      "snippet": "n only; never use outputs for training) GEMINI_API_KEY= GOOGLE_API_KEY= ",
+      "class": "env_placeholder"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": " value     key = os.environ.get(\"GEMINI_API_KEY\") or os.environ.get(\"GOOGLE_API_KEY\") o",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "INI_API_KEY\") or os.environ.get(\"GOOGLE_API_KEY\") or \"\"     if not key.strip():        ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": " SystemExit(             \"[FAIL] GEMINI_API_KEY / GOOGLE_API_KEY missing. Set them in p",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "        \"[FAIL] GEMINI_API_KEY / GOOGLE_API_KEY missing. Set them in project-root .env\"",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "text, tokens   def gemini_generate(     api_key: str,     model: str,     system_prompt",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "cation/json\",         \"x-goog-api-key\": api_key,     }     gen_cfg: dict = {         \"t",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "_retries,     }   def list_models_smoke(api_key: str) -> list[str]:     url = f\"{API_BA",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "sts.get(url, headers={\"x-goog-api-key\": api_key}, timeout=60)     if r.status_code >= 4",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "(name)     return names   def run_smoke(api_key: str) -> int:     print(f\"[smoke] key={",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": " int:     print(f\"[smoke] key={mask_key(api_key)}\")     names = list_models_smoke(api_k",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "i_key)}\")     names = list_models_smoke(api_key)     for mid in DEFAULT_MODELS:        ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "TOKENS})\")     result = gemini_generate(api_key, model, system_prompt, user, thinking=\"",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "%m-%d\"),         \"key_masked\": mask_key(api_key),         \"models_chosen\": {           ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "us\") == 200 else 1   def run_split(     api_key: str,     model: str,     split: str,  ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "sult = gemini_generate(                 api_key,                 model,                ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "  )     args = parser.parse_args()      api_key = load_env()     print(f\"[env] GEMINI k",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "int(f\"[env] GEMINI key loaded {mask_key(api_key)}\")      if args.smoke:         return ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "if args.smoke:         return run_smoke(api_key)      sys_prompt_path = Path(args.syste",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "mpt_path      return run_split(         api_key=api_key,         model=args.model,     ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "api_key",
+      "snippet": "      return run_split(         api_key=api_key,         model=args.model,         spli",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "gemini_api_key",
+      "snippet": "name] = value     key = os.environ.get(\"GEMINI_API_KEY\") or os.environ.get(\"GOOGLE_API_KEY\") o",
+      "class": "code_identifier"
+    },
+    {
+      "path": "eval/frontier_gemini.py",
+      "needle": "gemini_api_key",
+      "snippet": "  raise SystemExit(             \"[FAIL] GEMINI_API_KEY / GOOGLE_API_KEY missing. Set them in p",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "under reports/pub/cache/.  Reads GEMINI_API_KEY or GOOGLE_API_KEY from environment / .e",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "cache/.  Reads GEMINI_API_KEY or GOOGLE_API_KEY from environment / .env (never prints k",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "on:             os.environ[k] = v   def api_key() -> str:     load_dotenv(ROOT / \".env\"",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "ROOT / \".env\")     for name in (\"GEMINI_API_KEY\", \"GOOGLE_API_KEY\"):         v = os.env",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": " for name in (\"GEMINI_API_KEY\", \"GOOGLE_API_KEY\"):         v = os.environ.get(name, \"\")",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": " v     raise SystemExit(\"Missing GEMINI_API_KEY / GOOGLE_API_KEY in env or .env\")   def",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "emExit(\"Missing GEMINI_API_KEY / GOOGLE_API_KEY in env or .env\")   def messages_to_tran",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "api_key",
+      "snippet": "inking_budget}\", flush=True)      key = api_key()     prompt_path = (         Path(args",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "gemini_api_key",
+      "snippet": " Cache under reports/pub/cache/.  Reads GEMINI_API_KEY or GOOGLE_API_KEY from environment / .e",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "gemini_api_key",
+      "snippet": "dotenv(ROOT / \".env\")     for name in (\"GEMINI_API_KEY\", \"GOOGLE_API_KEY\"):         v = os.env",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/phase1_gemini_eval.py",
+      "needle": "gemini_api_key",
+      "snippet": " return v     raise SystemExit(\"Missing GEMINI_API_KEY / GOOGLE_API_KEY in env or .env\")   def",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/run_gemini_frontier.ps1",
+      "needle": "api_key",
+      "snippet": "er (evaluation only). # Requires GEMINI_API_KEY or GOOGLE_API_KEY in project-root .env ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/run_gemini_frontier.ps1",
+      "needle": "api_key",
+      "snippet": "y). # Requires GEMINI_API_KEY or GOOGLE_API_KEY in project-root .env # Does NOT start a",
+      "class": "code_identifier"
+    },
+    {
+      "path": "scripts/run_gemini_frontier.ps1",
+      "needle": "gemini_api_key",
+      "snippet": "er runner (evaluation only). # Requires GEMINI_API_KEY or GOOGLE_API_KEY in project-root .env ",
+      "class": "code_identifier"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "hartford",
+      "snippet": "\"\u0120mating\": 69668,       \"\u0120Hartford\": 69669,       \"\u0120zou\": 69670,       \"\u0120dudes\": 69671, ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"UG\": 2847,       \"ILE\": 2848,       \"\u0120client\": 2849,       \"raft\": 2850,       \"ffer\"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "avig\": 2863,       \"req\": 2864,       \"Client\": 2865,       \".Com\": 2866,       \"erc\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "2875,       \"\u0120condition\": 2876,       \"client\": 2877,       \"ators\": 2878,       \":\\\"\"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "es\": 6371,       \"/lic\": 6372,       \".client\": 6373,       \"El\": 6374,       \"Long\": ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "en\": 7920,       \"\u00d0\u00b5\u00d1\u0124\": 7921,       \"_client\": 7922,       \"\u0120eat\": 7923,       \".disp",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "p\": 7980,       \"ceive\": 7981,       \"\u0120clients\": 7982,       \".Tr\": 7983,       \"\u0120prov",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ": 8161,       \"\u0120Server\": 8162,       \"\u0120Client\": 8163,       \"\u0120chem\": 8164,       \"Scro",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ": 11377,       \"\u0120arms\": 11378,       \".Client\": 11379,       \".background\": 11380,    ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "35,       \"\u0120division\": 12436,       \"(client\": 12437,       \"(java\": 12438,       \"opt",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "9,       \"\u00d0\u00b5\u00d0\u00bd\u00d1\u0124\": 18110,       \"\u0120HttpClient\": 18111,       \"safe\": 18112,       \"_ASS",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "21820,       \"iatric\": 21821,       \"_CLIENT\": 21822,       \"\u0120Kids\": 21823,       \"/pk",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\": 24288,       \"abi\": 24289,       \"/client\": 24290,       \".media\": 24291,       \"AT",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ": 24486,       \".pow\": 24487,       \"\u0109client\": 24488,       \"\u0120conspiracy\": 24489,     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\": 25009,       \"iera\": 25010,       \"Cliente\": 25011,       \"\u0120encouraging\": 25012,   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "473,       \"_TASK\": 25474,       \"HttpClient\": 25475,       \"Social\": 25476,       \"\u0120f",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "25775,       \"\u0120Spect\": 25776,       \"\u0120cliente\": 25777,       \"\u0120Reddit\": 25778,       \"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\": 29027,       \">N\": 29028,       \"-client\": 29029,       \"esModule\": 29030,       \"-",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ": 30299,       \"_CC\": 30300,       \".ClientSize\": 30301,       \"\\\\View\": 30302,       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " 30821,       \"thood\": 30822,       \"clients\": 30823,       \"))*\": 30824,       \"\u0120char",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "0,       \"(version\": 36521,       \"cliente\": 36522,       \"olan\": 36523,       \"LESS\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "962,       \"erro\": 38963,       \"\u0120CLIENT\": 38964,       \"\u0120stretched\": 38965,       \".H",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "81,       \"esium\": 39482,       \"\u0120Cliente\": 39483,       \"ulance\": 39484,       \"nty\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"\u0120bdsm\": 40319,       \".SqlClient\": 40320,       \"imizer\": 40321,       \"\u0120CARD\"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "63,       \"feat\": 43164,       \"\u0120clientes\": 43165,       \"-tools\": 43166,       \"\u0120porc",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "78,       \"(hex\": 43179,       \"_cliente\": 43180,       \"+,\": 43181,       \"_DI\": 4318",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "60,       \"\u0120mime\": 43761,       \"CLIENT\": 43762,       \"\u0120GU\": 43763,       \"\u0120HANDLE\": ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"\u0120repos\": 44250,       \"\u0120httpClient\": 44251,       \"\u0120psychiat\": 44252,       \"\u0120now",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"\u0120garner\": 44562,       \"_Client\": 44563,       \"parallel\": 44564,       \"RIEND",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"\u0120beginners\": 45285,       \"(Client\": 45286,       \"\u0120statistically\": 45287,       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "597,       \"\u0120STM\": 45598,       \"Clients\": 45599,       \"\u0120Turbo\": 45600,       \"SYNC\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ",       \"\u0120WATCH\": 45828,       \"\u0120Clients\": 45829,       \"\u0120.*\": 45830,       \"\u0120Earl\": 4",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"\u0120caster\": 46381,       \"\u0120clientId\": 46382,       \"\u0120pdb\": 46383,       \"\u00eb\u0131\u0126\": 4",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ",       \"\u0120mart\": 46587,       \"\\\\Client\": 46588,       \"\u0120legitim\": 46589,       \".flat",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"getActiveSheet\": 48059,       \".clients\": 48060,       \"\u00e3\u0123\u012f\": 48061,       \"_hide\": 4",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "28,       \".But\": 50829,       \"ClientRect\": 50830,       \"icals\": 50831,       \"\u0120Djan",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"\u0120cairo\": 51847,       \"\u0120HttpClientModule\": 51848,       \"\u0120NDP\": 51849,       \"\u0120Hits",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "      \"\u0120Bey\": 52086,       \"getClient\": 52087,       \"eken\": 52088,       \"Wiki\": 5208",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "     \"\u0120lure\": 54688,       \"ApiClient\": 54689,       \"grpc\": 54690,       \"\u0120Orc\": 5469",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "     \"ongyang\": 54995,       \"_clients\": 54996,       \"\u0120rods\": 54997,       \"\u0120xc\": 549",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "Matrix\": 58394,       \"\u0120MongoClient\": 58395,       \"buffers\": 58396,       \"\u0120badges\": ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "rfil\": 60981,       \"BoundingClientRect\": 60982,       \".fa\": 60983,       \"paged\": 60",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"\u0120sketches\": 65400,       \"clientId\": 65401,       \"\u0120Src\": 65402,       \"opening\": 6",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "   \"rente\": 69286,       \"\u0109Client\": 69287,       \"ycopg\": 69288,       \"\u0120Zurich\": 6928",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "Conexion\": 70009,       \".clientX\": 70010,       \"\u0109project\": 70011,       \"heartbeat\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"/as\": 70023,       \".CLIENT\": 70024,       \"\u0120gourmet\": 70025,       \"\u0120autoComplet",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ndle\": 70411,       \".httpClient\": 70412,       \"\u0120apo\": 70413,       \"AINS\": 70414,   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "cards\": 71352,       \".getClient\": 71353,       \".NORMAL\": 71354,       \"\u0109Test\": 71355",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "71776,       \".getBoundingClientRect\": 71777,       \"jh\": 71778,       \"\u0120skeletons\": 7",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"iselect\": 71782,       \".clientHeight\": 71783,       \"(fr\": 71784,       \"HasForeignK",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"\u0120\u00ec\u013b\": 72333,       \"getClientOriginal\": 72334,       \"\u0120punishing\": 72335,       \"\u0120o",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "tbreaks\": 74146,       \".clientWidth\": 74147,       \"iflower\": 74148,       \"_GRA\": 74",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"rone\": 74579,       \".clientY\": 74580,       \"\u0120\\\"-\\\",\": 74581,       \"\u0120Fountain\": 7",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\": 76220,       \"\u0120OkHttpClient\": 76221,       \"(Texture\": 76222,       \".SOCK\": 76223,",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "sterile\": 78828,       \"clientes\": 78829,       \"\u0120goodwill\": 78830,       \"\u0120Ellison\": ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"eguard\": 79047,       \"Clientes\": 79048,       \"dsl\": 79049,       \"Rights\": 79050,  ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ken\": 80539,       \"httpClient\": 80540,       \".onPause\": 80541,       \"sti\": 80542,  ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "meplay\": 82932,       \"<Client\": 82933,       \".Usage\": 82934,       \"\u0120ISSUE\": 82935, ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ser\": 83307,       \"\u0120getClient\": 83308,       \"\u0120responsibly\": 83309,       \"\u0109UObject\":",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ": 90138,       \"\u0120WebClient\": 90139,       \"\u0120ITV\": 90140,       \"\u00c3\u00bcrnberg\": 90141,     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ket\": 90868,       \"ClientId\": 90869,       \".exam\": 90870,       \"\u0120attenuation\": 9087",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ke\": 90985,       \"$client\": 90986,       \"\u0120converse\": 90987,       \"\u0120GRAT\": 90988,   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"f\": 92845,       \"\u0120clientele\": 92846,       \".addButton\": 92847,       \"\u0109SP\": 92848, ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "93199,       \"\u0120RestClient\": 93200,       \"\u0120GPI\": 93201,       \"\u0120Asheville\": 93202,    ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "n\": 95479,       \"IClient\": 95480,       \"ISODE\": 95481,       \"Issuer\": 95482,       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "74403,       \"\u0120kepala\": 174404,       \"\u0120dasar\": 174405,       \"\u0120settimana\": 174406,   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "04974,       \"\u0120\u00d0\u00bf\u00d1\u0122\u00d0\u00be\u00d1\u0124\u00d0\u00b8\u00d0\u00b2\u00d0\u00be\u00d0\u00bf\u00d0\u00be\u00d0\u00bb\u00d0\u00be\": 204975,       \"vou\": 204976,       \"\u00e0\u00a4\u0143\u00e0\u00a4\u00be\u00e0\u00a4\u00b5\"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\": 238403,       \"\u00d0\u00b2\u00d0\u00b5\u00d1\u0122\u00d1\u012a\u00d0\u00b5\u00d0\u00bd\u00d1\u0123\u00d1\u0124\u00d0\u00b2\u00d0\u00be\": 238404,       \"\u0120\u00d1\u0125\u00d0\u00ba\u00d0\u00b0\u00d0\u00b7\u00d0\u00b0\u00d0\u00bd\u00d0\u00bd\u00d1\u012d\u00d0\u00b5\": 238405, ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    [         \"_D\",         \"IR\"       ],       [         \"count\",         \"er\"       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "[         \"\u0120r\",         \"hs\"       ],       [         \"er\",         \"es\"       ],     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " [         \".\",         \"account\"       ],       [         \"d\",         \"ney\"       ],",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "],       [         \"C\",         \"ircle\"       ],       [         \"\u00e0\u00b8\",         \"\u0123\"    ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"atch\"       ],       [         \"ne\",         \"h\"       ],       [         \"\u0120As",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    ],       [         \"\u0120E\",         \"le\"       ],       [         \"ed\",         \"ish\"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"\u0120ch\",         \"rome\"       ],       [         \"\u0120sec\",         \"ured\"       ],       [",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "      [         \"\u0120componentDid\",         \"Mount\"       ],       [         \"\u0120W\",       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  [         \"(\",         \"Image\"       ],       [         \"<\",         \"size\"       ],",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"ers\"       ],       [         \"\u0120current\",         \"User\"       ],       [     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"Y\"       ],       [         \"uggest\",         \"ions\"       ],       [         \"\u0120com",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  \"Christ\",         \"ian\"       ],       [         \"\u0120L\",         \"ect\"       ],       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"ex\"       ],       [         \"j\",         \"k\"       ],       [         \"\u0120M\",  ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"OfSize\"       ],       [         \"\u0120Specific\",         \"ally\"       ],       [    ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "ortray\",         \"ed\"       ],       [         \"\u0120Met\",         \"ropolitan\"       ],   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "   \"sheet\"       ],       [         \".Try\",         \"GetValue\"       ],       [       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       [         \"\u0120T\",         \"OTAL\"       ],       [         \"\u0120Ch\",         \"ancello",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "     \"\u0120celebr\",         \"ates\"       ],       [         \"\u0120que\",         \"ues\"       ],",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       ],       [         \"=\",         \"text\"       ],       [         \"\u0120Man\",        ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"       ],       [         \"\u0120Determin\",         \"es\"       ],       [         \"af\",   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " [         \"\u0109\",         \"location\"       ],       [         \"\u0120revis\",         \"ions\"  ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "     [         \"ks\",         \"es\"       ],       [         \"m\",         \"pl\"       ], ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "et\",         \"line\"       ],       [         \"\\\"\",         \"a\"       ],       [       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\",         \"\u00d0\u00bb\u00d0\u00b8\"       ],       [         \"_S\",         \"ITE\"       ],       [       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"\u0120est\",         \"aba\"       ],       [         \"&\",         \"t\"       ],       ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ",       [         \"Wr\",         \"apped\"       ],       [         \"+\",         \"s\"     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "      ],       [         \"\u0120********************************\",         \"***************",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"ation\"       ],       [         \"\u0120C\",         \"ategoria\"       ],       [        ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "        \"\u0120Active\",         \"Support\"       ],       [         \"(c\",         \"ss\"      ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\",         \"\u00a7\"       ],       [         \"st\",         \"acles\"       ],       [        ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "      [         \"_SL\",         \"AVE\"       ],       [         \"\u0120fur\",         \"ry\"    ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "     ],       [         \"\u0120contest\",         \"ants\"       ],       [         \"\u0120W\",     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\"       ],       [         \"\u0120Gl\",         \"oria\"       ],       [         \"E\",        ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " [         \"\u0120Tree\",         \"Map\"       ],       [         \"\u0120Argument\",         \"Error",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "\u00be\u00e3\u0123\u013b\"       ],       [         \"O\",         \"mega\"       ],       [         \"\u0120bah\",   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": ",       [         \"\u0120project\",         \"iles\"       ],       [         \"s\",         \"wo",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    ],       [         \"\u0109M\",         \"PI\"       ],       [         \"Z\",         \"W\"   ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " ],       [         \"\u0120ad\",         \"mon\"       ],       [         \"\u0120Est\",         \"ima",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    \"\u0120em\",         \"inent\"       ],       [         \":\",         \"X\"       ],       [ ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "        \"ore\"       ],       [         \"\u00c3\u00a1\",         \"genes\"       ],       [         ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "       \"\u0120IMD\",         \"b\"       ],       [         \"em\",         \"ales\"       ],     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "   \"um\"       ],       [         \">\",         \"j\"       ],       [         \"\u0120un\",     ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "  ],       [         \"f\",         \"db\"       ],       [         \"\u0120Get\",         \"Messa",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "   ],       [         \"\u0120feud\",         \"al\"       ],       [         \"\u0120Son\",         \"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "    [         \"\u0120typ\",         \"ography\"       ],       [         \"\u0120e\",         \"erie\" ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "   \"iness\"       ],       [         \"\u0120b\",         \"razil\"       ],       [         \"\u00d0\u00be",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "         \"\u00d0\u00bd\u00d1\u0138\",         \"\u00d0\u00b9\"       ],       [         \"\u0120differ\",         \"en\"       ]",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": "es\"       ],       [         \"\u0120m\u00c3\u00bas\",         \"icas\"       ],       [         \"\u0120Com\", ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "client",
+      "snippet": " \"\u0120l\",         \"\u00e1\u00ba\u00a9u\"       ],       [         \"\u0120v\u00c3\u00a1\",         \"\u00c5\u00be\"       ],       [  ",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "apikey",
+      "snippet": "       \"Chinese\": 43429,       \"\u0120apiKey\": 43430,       \"\u0120unsuccessful\": 43431,       \"",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "apikey",
+      "snippet": "8,       \"\u0120f\u00c3\u00b8\": 55449,       \"apiKey\": 55450,       \"allocated\": 55451,       \"\u0120confe",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "apikey",
+      "snippet": "apologies\": 69721,       \"apikey\": 69722,       \"\u0120Screw\": 69723,       \"\u0120Warsaw\": 6972",
+      "class": "tokenizer_vocab_fp"
+    },
+    {
+      "path": "models/seed4242_adapter/tokenizer.json",
+      "needle": "apikey",
+      "snippet": "ive\": 92613,       \"ApiKey\": 92614,       \"\u0120stepper\": 92615,       \"=plt\": 92616,     ",
+      "class": "tokenizer_vocab_fp"
+    }
+  ]
+}

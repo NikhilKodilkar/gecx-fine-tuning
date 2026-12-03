@@ -112,20 +112,22 @@ Novel fine-tune holds up well vs iid. Untuned is weak on next_step/disposition o
 
 ## Run C: GGUF export + ship pick (`test_iid`)
 
-Exported winner merged bf16 → **Q8_0** (Unsloth, 4.3G) and **Q4_K_M** (HF→F16→llama-quantize, 2.6G). Re-scored full `test_iid` via llama-cpp-python.
+Exported Run B winner merged bf16 → **Q8_0** (Unsloth, **4.29 GB** / 4,610,577,344 bytes) and **Q4_K_M** (HF→F16→llama-quantize, **2.55 GB** / 2,741,242,144 bytes). Re-scored full `test_iid` (n=184) via llama-cpp-python. Both GGUFs: valid JSON 100%, think leaks 0.
 
-| Field | bf16 F1 | Q8_0 F1 | Q4_K_M F1 |
+| Field | bf16 F1 | Q8_0 F1 (Δ) | Q4_K_M F1 (Δ) |
 |---|---|---|---|
-| intent | 0.994 | **0.994** | 1.000 |
-| outcome | 0.978 | **0.978** | 0.948 |
-| next_step | 0.786 | **0.791** | 0.776 |
+| intent | 0.994 | **0.994 (0.000)** | 1.000 (−0.006) |
+| outcome | 0.978 | **0.978 (0.000)** | 0.948 (+0.030 loss) |
+| next_step | 0.786 | **0.791 (−0.005)** | 0.776 (+0.010 loss) |
 
-Rule: ship smallest export with macro-F1 loss ≤ 0.01 on intent/outcome/next_step vs bf16.
+Rule: ship smallest export with macro-F1 loss ≤ 0.01 on intent / outcome / next_step vs bf16.
 
-- **Q8_0:** within 1pt on all three (matches bf16; next_step slightly better).  
-- **Q4_K_M:** fails (outcome −3.0pt F1; next_step −1.0pt). Accuracy looks fine, but outcome macro-F1 drops.
+- **Q8_0:** within 1pt on all three (matches bf16 on intent/outcome; next_step slightly better).  
+- **Q4_K_M:** fails the rule (outcome −3.0pt F1; next_step −1.03pt). Accuracy looks fine, but outcome macro-F1 drops.
 
 **Ship candidate: `Q8_0`** (`reports/runC_selection.json`).
+
+Untuned novel baseline confirmed in this bundle: `reports/run0_baseline_test_novel_score.json` (n=205) — next_step F1 **0.336**, disposition F1 **0.286** (same weak pattern as iid).
 
 ---
 

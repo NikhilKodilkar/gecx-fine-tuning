@@ -1,0 +1,114 @@
+{
+  "test_iid": {
+    "4242": {
+      "intent": {
+        "accuracy": 0.9946,
+        "macro_f1": 0.9937,
+        "n": 184
+      },
+      "outcome": {
+        "accuracy": 0.9674,
+        "macro_f1": 0.978,
+        "n": 184
+      },
+      "next_step": {
+        "accuracy": 0.9022,
+        "macro_f1": 0.7859,
+        "n": 184
+      },
+      "sentiment": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7618,
+        "n": 184
+      },
+      "disposition_code": {
+        "accuracy": 0.962,
+        "macro_f1": 0.9704,
+        "n": 184
+      }
+    },
+    "3407": {
+      "intent": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "n": 184
+      },
+      "outcome": {
+        "accuracy": 0.9728,
+        "macro_f1": 0.9824,
+        "n": 184
+      },
+      "next_step": {
+        "accuracy": 0.9185,
+        "macro_f1": 0.7732,
+        "n": 184
+      },
+      "sentiment": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7681,
+        "n": 184
+      },
+      "disposition_code": {
+        "accuracy": 0.9728,
+        "macro_f1": 0.9815,
+        "n": 184
+      }
+    }
+  },
+  "test_novel": {
+    "4242": {
+      "intent": {
+        "accuracy": 0.961,
+        "macro_f1": 0.9627,
+        "n": 205
+      },
+      "outcome": {
+        "accuracy": 0.9805,
+        "macro_f1": 0.9851,
+        "n": 205
+      },
+      "next_step": {
+        "accuracy": 0.922,
+        "macro_f1": 0.7545,
+        "n": 205
+      },
+      "sentiment": {
+        "accuracy": 0.8,
+        "macro_f1": 0.7992,
+        "n": 205
+      },
+      "disposition_code": {
+        "accuracy": 0.9463,
+        "macro_f1": 0.9414,
+        "n": 205
+      }
+    },
+    "3407": {
+      "intent": {
+        "accuracy": 0.9317,
+        "macro_f1": 0.9343,
+        "n": 205
+      },
+      "outcome": {
+        "accuracy": 0.9756,
+        "macro_f1": 0.9797,
+        "n": 205
+      },
+      "next_step": {
+        "accuracy": 0.8732,
+        "macro_f1": 0.6814,
+        "n": 205
+      },
+      "sentiment": {
+        "accuracy": 0.7756,
+        "macro_f1": 0.7698,
+        "n": 205
+      },
+      "disposition_code": {
+        "accuracy": 0.9122,
+        "macro_f1": 0.9192,
+        "n": 205
+      }
+    }
+  }
+}

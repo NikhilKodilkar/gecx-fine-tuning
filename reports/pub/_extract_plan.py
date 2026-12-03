@@ -1,10 +1,10 @@
 import json
+import sys
 from pathlib import Path
 
-p = Path(
-    r"C:\Users\nikhi\.cursor\projects\d-projects-gecx-optimizer\agent-transcripts"
-    r"\5982c517-9d78-4ec1-9148-c1a20ce158d4\5982c517-9d78-4ec1-9148-c1a20ce158d4.jsonl"
-)
+if len(sys.argv) < 2:
+    raise SystemExit("usage: _extract_plan.py <transcript.jsonl>")
+p = Path(sys.argv[1])
 out_dir = Path(r"D:\projects\gecx-optimizer\reports\pub")
 out_dir.mkdir(parents=True, exist_ok=True)
 

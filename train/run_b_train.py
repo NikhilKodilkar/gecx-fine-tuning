@@ -27,7 +27,7 @@ from unsloth.chat_templates import train_on_responses_only
 from trl import SFTConfig, SFTTrainer
 
 ROOT = Path(__file__).resolve().parents[1]
-CKPT_ROOT = Path.home() / "gecx-training-checkpoints" / "runB"
+CKPT_ROOT = Path.home() / "gecx-training-checkpoints" / "runB"  # overridden by --ckpt-root
 
 LORA_TARGETS = [
     "q_proj",
@@ -168,11 +168,17 @@ def main() -> int:
     parser.add_argument("--eval-steps", type=int, default=50)
     parser.add_argument("--save-steps", type=int, default=50)
     parser.add_argument("--warmup-ratio", type=float, default=0.03)
+    parser.add_argument(
+        "--ckpt-root",
+        default=None,
+        help="Checkpoint root directory (default: ~/gecx-training-checkpoints/runB)",
+    )
     args = parser.parse_args()
 
     warnings.showwarning = abort_on_slow_path_warning
 
-    out = CKPT_ROOT / args.run_name
+    ckpt_root = Path(args.ckpt_root) if args.ckpt_root else CKPT_ROOT
+    out = ckpt_root / args.run_name
     out.mkdir(parents=True, exist_ok=True)
 
     if not torch.cuda.is_available():

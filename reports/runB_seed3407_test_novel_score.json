@@ -1,5 +1,5 @@
 {
-  "split": "runB_seed3407_test_novel_score",
+  "split": "runB_seed3407_test_novel",
   "n_gold": 205,
   "missing_predictions": 0,
   "invalid_json": 0,
@@ -34,26 +34,26 @@
     "intent": {
       "accuracy": {
         "point": 0.9317,
-        "lo": 0.8976,
-        "hi": 0.9659
+        "lo": 0.8927,
+        "hi": 0.961
       },
       "macro_f1": {
         "point": 0.9343,
-        "lo": 0.9011,
-        "hi": 0.9632
+        "lo": 0.8999,
+        "hi": 0.9642
       },
       "n_boot": 1000
     },
     "outcome": {
       "accuracy": {
         "point": 0.9756,
-        "lo": 0.9512,
+        "lo": 0.9561,
         "hi": 0.9951
       },
       "macro_f1": {
         "point": 0.9797,
-        "lo": 0.9587,
-        "hi": 0.9955
+        "lo": 0.9597,
+        "hi": 0.9946
       },
       "n_boot": 1000
     },
@@ -61,38 +61,38 @@
       "accuracy": {
         "point": 0.8732,
         "lo": 0.8293,
-        "hi": 0.9171
+        "hi": 0.9122
       },
       "macro_f1": {
         "point": 0.6814,
-        "lo": 0.6006,
-        "hi": 0.8208
+        "lo": 0.606,
+        "hi": 0.832
       },
       "n_boot": 1000
     },
     "sentiment": {
       "accuracy": {
         "point": 0.7756,
-        "lo": 0.7171,
-        "hi": 0.8341
+        "lo": 0.722,
+        "hi": 0.8293
       },
       "macro_f1": {
         "point": 0.7698,
-        "lo": 0.7145,
-        "hi": 0.8265
+        "lo": 0.7134,
+        "hi": 0.8222
       },
       "n_boot": 1000
     },
     "disposition_code": {
       "accuracy": {
         "point": 0.9122,
-        "lo": 0.8732,
-        "hi": 0.9512
+        "lo": 0.8683,
+        "hi": 0.9463
       },
       "macro_f1": {
         "point": 0.9192,
-        "lo": 0.8583,
-        "hi": 0.9519
+        "lo": 0.8541,
+        "hi": 0.9511
       },
       "n_boot": 1000
     }
@@ -464,126 +464,12 @@
     "scored": 205
   },
   "summary_c2_full": {
-    "invented_share": 0.0732,
-    "invented_count": 15,
+    "invented_share": 0.0,
+    "invented_count": 0,
     "scored": 205,
-    "by_field": {
-      "amount": 15
-    },
-    "example_ids": [
-      "HC-0009",
-      "HC-0029",
-      "HC-0502",
-      "HC-0506",
-      "HC-0508",
-      "HC-0522",
-      "HC-0532",
-      "HC-0535",
-      "HC-0536",
-      "HC-0537"
-    ],
-    "examples": [
-      {
-        "id": "HC-0009",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Walter Brennan (DOB 1947-06-09) called Harbor View Clinic asking for help with his Thursday telehealth visit with Dr. Homenick, unsure how the video link and login work. The clinic noted his Northstar Health Plan coverage and a $226.02 balance, and said he would not hear from telehealth support tomorrow unless he provides a phone or email. The call ended with a callback request for tomorrow.",
-        "constraint_values": {
-          "amount": "$226.02"
-        }
-      },
-      {
-        "id": "HC-0029",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Ruth Calloway (DOB 1957-07-21) called Silver Oak Walk-In asking for help joining her Friday telehealth visit with Dr. Gibson, noting she takes omeprazole. The telehealth link generator was down, so no link or login steps could be issued. The agent escalated the visit setup to Dr. Gibson's review queue, with the clinical team to contact her; her Lakeside Benefits balance of $124.61 was confirmed bu",
-        "constraint_values": {
-          "amount": "$124.61"
-        }
-      },
-      {
-        "id": "HC-0502",
-        "fields": [
-          "amount"
-        ],
-        "summary": "A caregiver called Pinecrest Family Health for her mother, Rosa Delgado (DOB March 2, 1951), requesting an amlodipine refill to the Lakeside Pharmacy on Main. The agent said the refill needed prior authorization from Lakeside Benefits, with a cost of $546.26, and escalated it to the clinical team with Dr. Labadie. The clinic will call by Friday; the pharmacy was told the prior auth is in progress.",
-        "constraint_values": {
-          "amount": "$546.26"
-        }
-      },
-      {
-        "id": "HC-0506",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Harold Simmons (DOB 1949-09-11) called Brightpath Community Clinic to refill his lisinopril, which he gets from the pharmacy on Elm. The agent said the refill needs prior authorization from Blue Peak Coverage, so the request was sent to Dr. Gibson's team. A callback will follow within a few business days; a copay of about $25.97 may apply.",
-        "constraint_values": {
-          "amount": "$25.97"
-        }
-      },
-      {
-        "id": "HC-0508",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Dana, caregiver for her mother (DOB February 8, 1965), called Silver Oak Walk-In because the pharmacy rejected her mother's sertraline refill. The office said Anchor Health Assurance requires prior authorization, which Dr. Johnston's office will submit; the cash price is about $696.60. The office will call Dana back once Anchor Health Assurance responds, which may take a few business days.",
-        "constraint_values": {
-          "amount": "$696.23"
-        }
-      },
-      {
-        "id": "HC-0522",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Karen, caregiver for Eleanor Voss (DOB 4/12/1957), called Willow Bend Medical Group because her mother's gabapentin refill from Dr. Harber was blocked by prior authorization and would cost $323.26 out of pocket. The Evergreen Mutual Health portal was down and Dr. Harber is not in until Friday, so the prior auth could not be submitted. The agent flagged it for Dr. Harber and will call Karen back; n",
-        "constraint_values": {
-          "amount": "$323.17"
-        }
-      },
-      {
-        "id": "HC-0532",
-        "fields": [
-          "amount"
-        ],
-        "summary": "A patient called Pinecrest Family Health requesting a sertraline refill, with a date of birth of 1959-06-29. The request from Dr. Hintz was flagged for prior authorization with Anchor Health Assurance, and the pharmacy quoted $745.15 without it. The agent submitted the prior authorization and said the team would follow up with a callback.",
-        "constraint_values": {
-          "amount": "$745.15"
-        }
-      },
-      {
-        "id": "HC-0535",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Marcus Ellery (DOB 1982-07-14) called Harbor View Clinic to refill his albuterol inhaler from Dr. Hauck. The pharmacy said Lakeside Benefits requires prior authorization, and without it the cost would be about $521.03. The agent said Dr. Hauck's office will submit the PA and call him back, likely by Wednesday; no appointment was booked.",
-        "constraint_values": {
-          "amount": "$521.03"
-        }
-      },
-      {
-        "id": "HC-0536",
-        "fields": [
-          "amount"
-        ],
-        "summary": "A family member called Silver Oak Walk-In for a refill of Harold Beckman's omeprazole, last filled in January. The agent said Evergreen Mutual Health requires prior authorization, which could leave about $315.50 out of pocket, and that Dr. Stanton must submit it. The agent will start the request and call back, likely by Monday, with the Maple Street pharmacy confirmed.",
-        "constraint_values": {
-          "amount": "$315.04"
-        }
-      },
-      {
-        "id": "HC-0537",
-        "fields": [
-          "amount"
-        ],
-        "summary": "Marcus Feld called Riverstone Family Practice about his amlodipine refill, which Lakeside Benefits is holding for prior authorization, citing a $761.64 price. The agent said the refill cannot proceed until the prior auth is submitted and approved, so the prior auth team will submit it to Lakeside Benefits and call him on his cell; if unresolved by Monday, he should call back.",
-        "constraint_values": {
-          "amount": "$761.64"
-        }
-      }
-    ]
+    "by_field": {},
+    "example_ids": [],
+    "examples": []
   },
   "summary_c2_amount_only_naive": {
     "invented_share": 0.0537,

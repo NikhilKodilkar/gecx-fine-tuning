@@ -1,6 +1,6 @@
 # BUILD.md - Synthetic Healthcare Call Dataset Generator (GECX Post-Call Project)
 
-Owner: Nikhil | Executor: Cursor | Version: 1.0 | Date: 2026-11-13
+Owner: Nikhil | Version: 1.0 | Date: 2026-11-13
 
 ## Goal
 
@@ -16,7 +16,7 @@ Core rule: truth first, transcript second.
 - No audio. Text only.
 - No real patient data, clinic names, or people.
 - No fine-tuning in this build.
-- No Claude or Gemini outputs in the generated training data.
+- No Gemini outputs in the generated training data.
 
 ## Implementation
 

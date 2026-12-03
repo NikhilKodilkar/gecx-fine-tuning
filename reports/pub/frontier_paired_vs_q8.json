@@ -1,0 +1,274 @@
+{
+  "gemini-3.5-flash-lite/zero_shot/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 180,
+        "metric": "accuracy",
+        "diff_point": -0.0167,
+        "lo": -0.0722,
+        "hi": 0.0389,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 180,
+        "metric": "accuracy",
+        "diff_point": 0.0,
+        "lo": -0.0222,
+        "hi": 0.0222,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 180,
+        "metric": "accuracy",
+        "diff_point": -0.0167,
+        "lo": -0.0389,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.5-flash-lite/zero_shot/test_novel": null,
+  "gemini-3.5-flash-lite/few_shot/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0109,
+        "lo": -0.0652,
+        "hi": 0.0435,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": 0.0054,
+        "lo": -0.0109,
+        "hi": 0.0217,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0163,
+        "lo": -0.0326,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.5-flash-lite/few_shot/test_novel": null,
+  "gemini-3.5-flash-lite/structured/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0217,
+        "lo": -0.0761,
+        "hi": 0.038,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0054,
+        "lo": -0.0272,
+        "hi": 0.0109,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0163,
+        "lo": -0.0326,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.5-flash-lite/structured/test_novel": null,
+  "gemini-3.5-flash-lite/zero_shot_thinking_default/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0163,
+        "lo": -0.0761,
+        "hi": 0.0435,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": 0.0,
+        "lo": -0.0163,
+        "hi": 0.0163,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0163,
+        "lo": -0.0326,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.5-flash-lite/zero_shot_thinking_default/test_novel": null,
+  "gemini-3.7-flash/zero_shot/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0272,
+        "lo": -0.0761,
+        "hi": 0.0217,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0054,
+        "lo": -0.0326,
+        "hi": 0.0217,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0163,
+        "lo": -0.0326,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.7-flash/zero_shot/test_novel": null,
+  "gemini-3.7-flash/few_shot/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0543,
+        "lo": -0.1087,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": 0.0054,
+        "lo": -0.0163,
+        "hi": 0.0272,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0054,
+        "lo": -0.0163,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.7-flash/few_shot/test_novel": null,
+  "gemini-3.7-flash/structured/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0217,
+        "lo": -0.0707,
+        "hi": 0.0272,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": 0.0109,
+        "lo": -0.0163,
+        "hi": 0.038,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 184,
+        "metric": "accuracy",
+        "diff_point": -0.0054,
+        "lo": -0.0163,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.7-flash/structured/test_novel": null,
+  "gemini-3.7-flash/zero_shot_thinking_default/test_iid": {
+    "available": true,
+    "q8_pred_path": "D:/projects/gecx-optimizer/reports/runC_q8_0_test_iid_preds.jsonl",
+    "fields": {
+      "next_step": {
+        "n": 148,
+        "metric": "accuracy",
+        "diff_point": -0.0203,
+        "lo": -0.0743,
+        "hi": 0.0338,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "outcome": {
+        "n": 148,
+        "metric": "accuracy",
+        "diff_point": 0.0068,
+        "lo": -0.0135,
+        "hi": 0.027,
+        "significant": false,
+        "n_boot": 1000
+      },
+      "intent": {
+        "n": 148,
+        "metric": "accuracy",
+        "diff_point": -0.0068,
+        "lo": -0.0203,
+        "hi": 0.0,
+        "significant": false,
+        "n_boot": 1000
+      }
+    }
+  },
+  "gemini-3.7-flash/zero_shot_thinking_default/test_novel": null
+}

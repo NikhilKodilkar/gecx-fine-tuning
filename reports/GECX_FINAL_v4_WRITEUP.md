@@ -1,7 +1,7 @@
 # GECX post-call dataset — final set (v4)
 
 **Date:** 2026-11-25  
-**Owner:** Nikhil / Cursor pipeline  
+**Owner:** Nikhil  
 **Training-ready file:** `gecx_stable_v4_1.jsonl` (**1,941** records — train + eval, not train-only)  
 **SFT export:** `data/sft/{train,val,test_iid,test_novel}.jsonl` (+ `system_prompt.txt`, `label_schema.json`)  
 **Quarantine / drops:** `gecx_quarantine_v4_1.jsonl` (D10 drops; never train)

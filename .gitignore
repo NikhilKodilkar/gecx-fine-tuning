@@ -3,6 +3,7 @@ dist/
 .env
 .env.local
 *.log
+reports/pub/cache/
 .DS_Store
 .vite/
 review-ui/node_modules/
