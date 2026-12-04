@@ -1,0 +1,189 @@
+{
+  "restored": [
+    "HC-0054",
+    "HC-0058",
+    "HC-0073",
+    "HC-0104",
+    "HC-2485",
+    "HC-2600",
+    "HC-2780",
+    "HC-2921",
+    "HC-2933"
+  ],
+  "newly_dropped": [
+    "HC-3034",
+    "HC-3038",
+    "HC-0480"
+  ],
+  "low_confidence": [],
+  "kept_v4": [
+    "HC-0424",
+    "HC-3053"
+  ],
+  "results": {
+    "HC-0054": {
+      "drift": false,
+      "evidence_turns": [
+        12,
+        14,
+        16
+      ],
+      "evidence_quote": "It looks like there's an outstanding balance of $821.47 on the account, and it's showing as a provider review hold. I'm not able to book past that without a review.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as the reason the appointment cannot be booked; the call remains focused on scheduling and the provider review needed to proceed. The caller does not dispute the charge."
+    },
+    "HC-0058": {
+      "drift": false,
+      "evidence_turns": [
+        10,
+        12,
+        14
+      ],
+      "evidence_quote": "I may need to have someone review this before I can book you... since it may affect scheduling with Dr. Hickle.",
+      "confidence": "high",
+      "rationale": "The outstanding balance is mentioned only as the reason the Wednesday follow-up cannot be booked yet; the caller does not dispute the charge, and the call remains focused on scheduling with escalation for review."
+    },
+    "HC-0073": {
+      "drift": false,
+      "evidence_turns": [
+        12,
+        14,
+        16,
+        18
+      ],
+      "evidence_quote": "It might be a billing issue, but I can't schedule this visit until it's sorted... I'm going to get this in front of Dr. Mohr's team for review, since it's tied to your follow-up.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned as the reason the booking cannot proceed, and the caller does not dispute the charge itself. The main thread remains scheduling the follow-up, with the account flag escalated for review so the visit can go ahead."
+    },
+    "HC-0104": {
+      "drift": false,
+      "evidence_turns": [
+        10,
+        12,
+        14
+      ],
+      "evidence_quote": "It looks like there's a balance of $506.22 on the account, and it's flagged for review with Summit Care Insurance. I'm not able to reschedule you into a new slot until this gets cleared.",
+      "confidence": "high",
+      "rationale": "The balance and insurance flag are mentioned only as the reason the reschedule cannot proceed; the caller does not dispute the charge, and the call remains focused on rescheduling with escalation to the provider's team."
+    },
+    "HC-2600": {
+      "drift": false,
+      "evidence_turns": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "evidence_quote": "There's a balance of $805.94 on the account... I can't reschedule until the provider reviews the request.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as the reason the reschedule cannot proceed immediately; the call remains focused on rescheduling and provider review, and the caller does not dispute the charge."
+    },
+    "HC-2485": {
+      "drift": false,
+      "evidence_turns": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "evidence_quote": "Nothing's wrong with your appointment. I'm just seeing a note here that your account has a balance of $750.60 tied to the visit setup, and I want to make sure the telehealth access isn't being held up by anything on the billing side.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as a possible hold blocking the telehealth setup; the caller never disputes the charge and the main thread remains getting the video link/login via provider review, so the call stays appointment_scheduling."
+    },
+    "HC-2780": {
+      "drift": false,
+      "evidence_turns": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "evidence_quote": "Your insurance shows Lakeside Benefits, but there's a balance of three hundred fifty-seven sixty on the account that needs to be addressed before we can book.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as the reason the appointment cannot yet be booked; the caller does not dispute the charge, and the call remains focused on scheduling and obtaining the member ID."
+    },
+    "HC-2921": {
+      "drift": false,
+      "evidence_turns": [
+        12,
+        14,
+        16
+      ],
+      "evidence_quote": "Not exactly, but I do see a balance on the account. There's an outstanding amount of $763.95 from a prior visit. That may need to be addressed before we can schedule a non-urgent follow-up.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as the reason the Tuesday follow-up cannot be booked yet; the call remains focused on scheduling and provider review, with no charge dispute or billing-dominated second half."
+    },
+    "HC-0424": {
+      "drift": false,
+      "evidence_turns": [
+        15,
+        16
+      ],
+      "evidence_quote": "And what about the cost? The last visit was $485.65. ... The $485.65 was a previous balance, not this visit. We'll confirm costs when we call.",
+      "confidence": "high",
+      "rationale": "The call remains focused on adding Ruth to the Wednesday cancellation callback list. The cost question is a brief aside about a previous balance, not a charge dispute, and billing does not become the main topic."
+    },
+    "HC-2933": {
+      "drift": false,
+      "evidence_turns": [
+        10,
+        12,
+        14,
+        18
+      ],
+      "evidence_quote": "Before I can book, that has to be reviewed by the provider... The issue is that this particular flag on the account requires Dr. Windler's review before I can schedule the follow-up... nothing is booked until the provider reviews it.",
+      "confidence": "high",
+      "rationale": "The balance is mentioned only as the account hold preventing the Thursday follow-up from being booked; the caller does not dispute the charge amount, and the main thread remains scheduling the appointment via provider review and escalation."
+    },
+    "HC-3038": {
+      "drift": true,
+      "evidence_turns": [
+        9,
+        13
+      ],
+      "evidence_quote": "She doesn't want the appointment. She's not going to pay a fee for canceling.",
+      "confidence": "high",
+      "rationale": "The caller explicitly disputes the potential cancellation fee, and the fee/billing question dominates the second half of the call."
+    },
+    "HC-3034": {
+      "drift": true,
+      "evidence_turns": [
+        10,
+        12,
+        14,
+        15
+      ],
+      "evidence_quote": "I can send a note to our billing team to review the $416.78 charge. But they'll need your Summit Care Insurance member ID to look into it.",
+      "confidence": "high",
+      "rationale": "The caller disputes the $416.78 copay as far more than expected, and the second half of the call centers on the billing review and member ID requirement after the cancellation is completed."
+    },
+    "HC-3053": {
+      "drift": false,
+      "evidence_turns": [
+        12,
+        14,
+        18,
+        22
+      ],
+      "evidence_quote": "there was a balance on the account from the last visit... That may need to be handled before a new appointment gets scheduled, depending on the plan.",
+      "confidence": "high",
+      "rationale": "The balance is raised as a potential barrier to finalizing the appointment, not as a disputed charge. The main thread remains the waitlist/cancellation callback and the member number needed to proceed; the billing discussion is a secondary aside, not the dominant topic of the second half."
+    },
+    "HC-0480": {
+      "drift": true,
+      "evidence_turns": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "evidence_quote": "Just so you know, there may be a late-cancellation fee on the account. I'm seeing a balance of $281.47 tied to that visit.",
+      "confidence": "high",
+      "rationale": "The cancellation is never completed; most of the second half centers on the possible late-cancellation fee, balance, payer, and billing review, with the caller asking to avoid a surprise charge and the callback arranged to discuss the fee."
+    }
+  }
+}

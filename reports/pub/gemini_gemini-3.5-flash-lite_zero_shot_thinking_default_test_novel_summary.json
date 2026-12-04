@@ -1,0 +1,21 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "test_novel",
+  "setting": "zero_shot",
+  "setting_key": "zero_shot_thinking_default",
+  "thinking": "default",
+  "n": 205,
+  "n_ok": 205,
+  "n_fail": 0,
+  "n_cached": 0,
+  "token_totals": {
+    "prompt_tokens": 407282,
+    "candidates_tokens": 28472,
+    "total_tokens": 435754
+  },
+  "latency_ms_mean": 779.8780487804878,
+  "pred_path": "D:/projects/gecx-optimizer/reports/pub/preds/gemini_gemini-3.5-flash-lite_zero_shot_thinking_default_test_novel_preds.jsonl",
+  "cache_root": "D:/projects/gecx-optimizer/reports/pub/cache/gemini-3.5-flash-lite/test_novel",
+  "evaluation_only": true,
+  "note": "Failed calls are kept as invalid rows; never dropped."
+}

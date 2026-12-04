@@ -1,0 +1,43 @@
+{
+  "n": 5,
+  "flagged": 5,
+  "pass": true,
+  "cases": [
+    {
+      "id": "HC-0083",
+      "flagged_fields": [
+        "payer"
+      ],
+      "flagged_fake_payer": true
+    },
+    {
+      "id": "HC-0103",
+      "flagged_fields": [
+        "payer"
+      ],
+      "flagged_fake_payer": true
+    },
+    {
+      "id": "HC-0128",
+      "flagged_fields": [
+        "payer"
+      ],
+      "flagged_fake_payer": true
+    },
+    {
+      "id": "HC-0136",
+      "flagged_fields": [
+        "payer"
+      ],
+      "flagged_fake_payer": true
+    },
+    {
+      "id": "HC-0180",
+      "flagged_fields": [
+        "payer"
+      ],
+      "flagged_fake_payer": true
+    }
+  ],
+  "fake_payer": "ZZZ_FAKE_PAYER_CORP"
+}

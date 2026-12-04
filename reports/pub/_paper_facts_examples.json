@@ -1,0 +1,346 @@
+[
+  {
+    "id": "HC-0046",
+    "kind": "q8_right_gemini_wrong",
+    "total_turns": 25,
+    "key_turns": [
+      {
+        "i": 1,
+        "speaker": "agent",
+        "text": "Maple Ridge Family Medicine, this is Tanya. How can I help?"
+      },
+      {
+        "i": 2,
+        "speaker": "patient",
+        "text": "Hi. My mother has a telehealth visit with Dr. Schiller on Monday, and I'm trying to get her set up, but I'm honestly not sure where to start."
+      },
+      {
+        "i": 18,
+        "speaker": "patient",
+        "text": "Okay. So I should talk to her, figure out the email situation, and then what? Wait for a call?"
+      },
+      {
+        "i": 19,
+        "speaker": "agent",
+        "text": "Yes, talk to her first. Once you know which email and whether she has a portal account, that will make it easier. If you don't hear from the telehealth desk by Friday, you can call back and ask for that team."
+      },
+      {
+        "i": 20,
+        "speaker": "patient",
+        "text": "And if she can't do the video at all? Is there a phone option?"
+      },
+      {
+        "i": 21,
+        "speaker": "agent",
+        "text": "That's something Dr. Schiller's office would decide. I can note it, but I can't confirm a phone visit for Monday. You'd need to clarify with them."
+      },
+      {
+        "i": 22,
+        "speaker": "patient",
+        "text": "Alright. So I'll check with her, get the email sorted, and keep an eye out for a call. That's the plan?"
+      },
+      {
+        "i": 23,
+        "speaker": "agent",
+        "text": "That's the best I can give you right now. Check with her, then follow up if you haven't heard anything. The visit is still on the schedule for Monday."
+      },
+      {
+        "i": 24,
+        "speaker": "patient",
+        "text": "Fine. I'll talk to her tonight. Thanks."
+      },
+      {
+        "i": 25,
+        "speaker": "agent",
+        "text": "You're welcome. Have a good one."
+      }
+    ],
+    "gold": {
+      "intent": "appointment_scheduling",
+      "outcome": "patient_action_required",
+      "next_step": "patient_to_contact_other_party",
+      "next_step_clear": true,
+      "sentiment": "neutral",
+      "disposition_code": "APPT_PATIENT_ACTION_REQUIRED"
+    },
+    "q8": {
+      "intent": "appointment_scheduling",
+      "outcome": "patient_action_required",
+      "next_step": "patient_to_contact_other_party",
+      "next_step_clear": true,
+      "sentiment": "neutral",
+      "disposition_code": "APPT_PATIENT_ACTION_REQUIRED"
+    },
+    "gemini_3_7_flash_few_shot_d8fix": {
+      "intent": "appointment_scheduling",
+      "outcome": "patient_action_required",
+      "next_step": "patient_to_call_back_with_info",
+      "next_step_clear": true,
+      "sentiment": "neutral",
+      "disposition_code": "APPT_PATIENT_ACTION_REQUIRED"
+    },
+    "reason": "Gemini few_shot_d8fix missed next_step; Q8_0 matched gold.",
+    "gemini_wrong_fields": [
+      "next_step"
+    ],
+    "q8_wrong_fields": null
+  },
+  {
+    "id": "HC-0507",
+    "kind": "q8_right_gemini_wrong",
+    "total_turns": 15,
+    "key_turns": [
+      {
+        "i": 1,
+        "speaker": "agent",
+        "text": "Pinecrest Family Health, this is Dana. How can I help?"
+      },
+      {
+        "i": 2,
+        "speaker": "patient",
+        "text": "Hi, I'm calling for my dad. He needs a refill of his lisinopril, and the pharmacy said it's stuck."
+      },
+      {
+        "i": 8,
+        "speaker": "patient",
+        "text": "Yeah, that's what they said. That's a lot. Can you guys submit the prior auth?"
+      },
+      {
+        "i": 9,
+        "speaker": "agent",
+        "text": "We can. I'll need to get it to Dr. Treutel to sign off, then we send it to Summit Care. It usually takes a couple of business days for them to review."
+      },
+      {
+        "i": 10,
+        "speaker": "patient",
+        "text": "Okay. Is there anything I need to do on my end?"
+      },
+      {
+        "i": 11,
+        "speaker": "agent",
+        "text": "Just make sure the pharmacy has the right insurance on file. I'll start the paperwork today. Can I get a good callback number for you?"
+      },
+      {
+        "i": 12,
+        "speaker": "patient",
+        "text": "Sure, it's 555-0148."
+      },
+      {
+        "i": 13,
+        "speaker": "agent",
+        "text": "Got it. I'll note that. We'll call you once the prior auth is submitted, probably by end of day Tuesday."
+      },
+      {
+        "i": 14,
+        "speaker": "patient",
+        "text": "That sounds good. Thanks so much for your help."
+      },
+      {
+        "i": 15,
+        "speaker": "agent",
+        "text": "You're welcome. Have a good one."
+      }
+    ],
+    "gold": {
+      "intent": "prescription_refill",
+      "outcome": "callback_needed",
+      "next_step": "submit_prior_auth",
+      "next_step_clear": true,
+      "sentiment": "positive",
+      "disposition_code": "RX_CALLBACK_NEEDED"
+    },
+    "q8": {
+      "intent": "prescription_refill",
+      "outcome": "callback_needed",
+      "next_step": "submit_prior_auth",
+      "next_step_clear": true,
+      "sentiment": "positive",
+      "disposition_code": "RX_CALLBACK_NEEDED"
+    },
+    "gemini_3_7_flash_few_shot_d8fix": {
+      "intent": "prescription_refill",
+      "outcome": "callback_needed",
+      "next_step": "clinic_to_call_back",
+      "next_step_clear": true,
+      "sentiment": "positive",
+      "disposition_code": "RX_CALLBACK_NEEDED"
+    },
+    "reason": "Gemini few_shot_d8fix missed next_step; Q8_0 matched gold.",
+    "gemini_wrong_fields": [
+      "next_step"
+    ],
+    "q8_wrong_fields": null
+  },
+  {
+    "id": "HC-1527",
+    "kind": "gemini_right_q8_wrong",
+    "total_turns": 26,
+    "key_turns": [
+      {
+        "i": 1,
+        "speaker": "agent",
+        "text": "Harbor View Clinic, this is Renee. How can I help?"
+      },
+      {
+        "i": 2,
+        "speaker": "patient",
+        "text": "Hi, I'm calling because I got a letter saying my referral was denied by Lakeside Benefits. I don't understand why."
+      },
+      {
+        "i": 19,
+        "speaker": "agent",
+        "text": "Thank you. I have enough to start. I'm going to document this and ask our referral coordinator to review the denial with Lakeside Benefits and clarify whether Dr. Green's office needs to resubmit with prior authorization."
+      },
+      {
+        "i": 20,
+        "speaker": "patient",
+        "text": "So you can't fix it right now?"
+      },
+      {
+        "i": 21,
+        "speaker": "agent",
+        "text": "I can't reverse the denial on this call, but I can get it looked at properly. I'll have the coordinator call you back once they've reviewed it, likely within two business days."
+      },
+      {
+        "i": 22,
+        "speaker": "patient",
+        "text": "Fine. Just please make sure someone actually calls me this time."
+      },
+      {
+        "i": 23,
+        "speaker": "agent",
+        "text": "I've noted your callback request and the details you gave me. Is this the best number to reach you?"
+      },
+      {
+        "i": 24,
+        "speaker": "patient",
+        "text": "Yes, this number is fine."
+      },
+      {
+        "i": 25,
+        "speaker": "agent",
+        "text": "Great. I'll mark it urgent and make sure the coordinator has your denial date and Dr. Green's info. You'll hear from us soon."
+      },
+      {
+        "i": 26,
+        "speaker": "patient",
+        "text": "Okay. Thanks, I guess."
+      }
+    ],
+    "gold": {
+      "intent": "referral",
+      "outcome": "callback_needed",
+      "next_step": "clinic_to_call_back",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "REF_CALLBACK_NEEDED"
+    },
+    "q8": {
+      "intent": "referral",
+      "outcome": "callback_needed",
+      "next_step": "follow_up_with_specialist_office",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "REF_CALLBACK_NEEDED"
+    },
+    "gemini_3_7_flash_few_shot_d8fix": {
+      "intent": "referral",
+      "outcome": "callback_needed",
+      "next_step": "clinic_to_call_back",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "REF_CALLBACK_NEEDED"
+    },
+    "reason": "Q8_0 missed next_step; Gemini few_shot_d8fix matched gold.",
+    "gemini_wrong_fields": null,
+    "q8_wrong_fields": [
+      "next_step"
+    ]
+  },
+  {
+    "id": "HC-2019",
+    "kind": "gemini_right_q8_wrong",
+    "total_turns": 22,
+    "key_turns": [
+      {
+        "i": 1,
+        "speaker": "agent",
+        "text": "Thanks for calling Pinecrest Family Health, this is Dana. How can I help you this afternoon?"
+      },
+      {
+        "i": 2,
+        "speaker": "patient",
+        "text": "Hi, yeah, I'm calling about a prior authorization. I've been waiting and I just want to know what's going on with it."
+      },
+      {
+        "i": 15,
+        "speaker": "agent",
+        "text": "I hear you, and I'm sorry it's taking this long. What I can do is submit an urgent follow-up to Northstar on your behalf and have our prior auth team call you back once they have an update."
+      },
+      {
+        "i": 16,
+        "speaker": "patient",
+        "text": "So you're not going to tell me when it'll be approved? You're just going to call me back? That's what everyone says."
+      },
+      {
+        "i": 17,
+        "speaker": "agent",
+        "text": "I know that's frustrating. I can't force their decision today, but I can flag it as urgent and make sure our team reaches out to you directly with the status. I'll also note the amount on the claim, $670.08, so there's no confusion."
+      },
+      {
+        "i": 18,
+        "speaker": "patient",
+        "text": "Fine. Just make sure somebody actually calls me this time. I can't keep chasing this."
+      },
+      {
+        "i": 19,
+        "speaker": "agent",
+        "text": "I've got it noted, and I'll submit the follow-up now. You should hear from our prior auth team by the end of the next business day. Is this the best number to reach you?"
+      },
+      {
+        "i": 20,
+        "speaker": "patient",
+        "text": "Yeah, this number is fine. Just... please make sure they call."
+      },
+      {
+        "i": 21,
+        "speaker": "agent",
+        "text": "I will. Thanks for your patience, Marcus. Have a good rest of your day."
+      },
+      {
+        "i": 22,
+        "speaker": "patient",
+        "text": "Yeah, we'll see."
+      }
+    ],
+    "gold": {
+      "intent": "insurance",
+      "outcome": "callback_needed",
+      "next_step": "clinic_to_call_back",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "INS_CALLBACK_NEEDED"
+    },
+    "q8": {
+      "intent": "insurance",
+      "outcome": "callback_needed",
+      "next_step": "submit_prior_auth",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "INS_CALLBACK_NEEDED"
+    },
+    "gemini_3_7_flash_few_shot_d8fix": {
+      "intent": "insurance",
+      "outcome": "callback_needed",
+      "next_step": "clinic_to_call_back",
+      "next_step_clear": true,
+      "sentiment": "negative",
+      "disposition_code": "INS_CALLBACK_NEEDED"
+    },
+    "reason": "Q8_0 missed next_step; Gemini few_shot_d8fix matched gold.",
+    "gemini_wrong_fields": null,
+    "q8_wrong_fields": [
+      "next_step"
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "source": "D:/projects/gecx-optimizer/reports/gecx_stable_v4_2.jsonl",
+  "counts": {
+    "train": 1302,
+    "val": 192,
+    "test_iid": 184,
+    "test_novel": 205,
+    "total_exported": 1883,
+    "unassigned_held_out_excluded": 58
+  },
+  "tokens_rough": {
+    "max": 1737,
+    "p95": 1397,
+    "over_4096": 0,
+    "over_4096_ids": []
+  },
+  "checks": {
+    "quarantined_in_sft": 0,
+    "duplicate_ids_across_splits": 0,
+    "schema_pass": "100%"
+  },
+  "check_sft": {
+    "ok": true,
+    "error_count": 0,
+    "errors_sample": [],
+    "counts": {
+      "train": 1302,
+      "val": 192,
+      "test_iid": 184,
+      "test_novel": 205
+    },
+    "disposition_enum_size": 25,
+    "spotcheck": "reports/sft_spotcheck.md"
+  }
+}

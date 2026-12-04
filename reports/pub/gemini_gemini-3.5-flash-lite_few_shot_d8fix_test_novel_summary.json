@@ -1,0 +1,23 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "test_novel",
+  "setting": "few_shot",
+  "setting_key": "few_shot_d8fix",
+  "thinking": "minimal",
+  "system_prompt_path": "D:/projects/gecx-optimizer/data/sft/system_prompt_d8fix.txt",
+  "prompt_suffix": "_d8fix",
+  "n": 205,
+  "n_ok": 205,
+  "n_fail": 0,
+  "n_cached": 0,
+  "token_totals": {
+    "prompt_tokens": 1055902,
+    "candidates_tokens": 33759,
+    "total_tokens": 1089661
+  },
+  "latency_ms_mean": 842.6878048780488,
+  "pred_path": "D:/projects/gecx-optimizer/reports/pub/preds/gemini_gemini-3.5-flash-lite_few_shot_d8fix_test_novel_preds.jsonl",
+  "cache_root": "D:/projects/gecx-optimizer/reports/pub/cache/gemini-3.5-flash-lite/test_novel",
+  "evaluation_only": true,
+  "note": "Failed calls are kept as invalid rows; never dropped."
+}

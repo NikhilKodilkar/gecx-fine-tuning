@@ -1,0 +1,412 @@
+{
+  "difficulty_examples": [
+    {
+      "id": "HC-0057",
+      "split": "train",
+      "difficulty": "straightforward",
+      "excerpt_turns": [
+        "Agent: Thanks for calling Pinecrest Family Health, this is Dana. How can I help?",
+        "Caller: Hi, I'm calling for my mom. She's a patient there and she needs to book a follow-up appointment with Dr. Willms.",
+        "Agent: Sure, I can help with that. Let me pull up her chart. Can I get her full name and date of birth?",
+        "Caller: Yes, it's Margaret Ellison, date of birth March 14, 1958.",
+        "Agent: Got it, Margaret Ellison. And you mentioned a follow-up with Dr. Willms \u2014 do you know what the visit is for, or what she was seen for last time?",
+        "Caller: It's just follow-up care. She saw Dr. Willms a while back and was told to come back in a few months to check in.",
+        "Agent: Okay, follow-up care. Was there a preferred day she was hoping for?",
+        "Caller: She'd prefer Friday, if there's anything open.",
+        "Agent: Let me look at Dr. Willms's schedule. I see Friday openings, but before I go further \u2014 is she still on Summit Care Insurance?",
+        "Caller: Yes, that's still her plan."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "A family member called Pinecrest Family Health to book a Friday follow-up for Margaret Ellison (DOB March 14, 1958) with Dr. Willms. The agent noted her Summit Care Insurance plan shows about $499.70 outstanding and that sertraline is on her list. No appointment was booked; her mother must call back to confirm the exact Friday, insurance, and medication changes."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    },
+    {
+      "id": "HC-0188",
+      "split": "train",
+      "difficulty": "multi_issue",
+      "excerpt_turns": [
+        "Agent: Cedar Grove Primary Care, this is Dana. How can I help you?",
+        "Caller: Hi, yeah, I need to get in to see Dr. Rolfson. I've been trying to schedule for a while and honestly the last two times I called I got bounced around, so I'm a little frustrated.",
+        "Agent: I'm sorry about that \u2014 let's get you taken care of right now. What's the reason for the visit, and do you have a day in mind?",
+        "Caller: Just a routine checkup. And I'd prefer Friday if there's anything open.",
+        "Agent: Let me look at Dr. Rolfson's Friday schedule. Can I get your name and date of birth?",
+        "Caller: Sure, it's Marcus Bell, date of birth March 4th, 1981.",
+        "Agent: Thanks, Marcus. I see a Friday slot with Dr. Rolfson at 9:40 in the morning. Does that work for you?",
+        "Caller: Yeah, 9:40 Friday works. That's great. Oh \u2014 while I have you, I also wanted to check on something with my insurance. I got a bill that says I owe $107.37 and I don't understand what it's for.",
+        "Agent: Let me pull that up. I see the balance \u2014 it's from your last visit, and it looks like it was applied to your deductible under Summit Care Insurance. Would you like me to have billing go over the details with you?",
+        "Caller: Yeah, I'd appreciate that. I just want to know what I'm paying for."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "resolved",
+        "next_step": "send_appointment_confirmation",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_RESOLVED",
+        "summary": "Marcus Bell called Cedar Grove Primary Care to book a routine checkup with Dr. Rolfson, preferring Friday. The agent scheduled him for Friday at 9:40 a.m. and confirmed his gabapentin is unchanged. The agent also noted his $107.37 balance under Summit Care Insurance for the billing team to review, and said a confirmation would be sent."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    },
+    {
+      "id": "HC-0246",
+      "split": "train",
+      "difficulty": "incomplete_resolution",
+      "excerpt_turns": [
+        "Agent: Silver Oak Walk-In, this is Dana. How can I help?",
+        "Caller: Hi, I need to schedule a new appointment with Dr. Kohler-Bogan. Preferably Thursday if possible.",
+        "Agent: Mm-hm, let me check the schedule. Can I get your name and date of birth?",
+        "Caller: Sure, it's Alex Rivera. Date of birth is March 31, 2003.",
+        "Agent: Got it. And what's the reason for the visit?",
+        "Caller: It's follow-up care for my blood pressure. I'm on amlodipine.",
+        "Agent: Okay, one moment while I look for Thursday openings.",
+        "Caller: Thanks.",
+        "Agent: Hmm, I'm not seeing anything for Dr. Kohler-Bogan this Thursday. The system's also running a bit slow on my end. Are you using Evergreen Mutual Health as your payer?",
+        "Caller: Yes, Evergreen Mutual Health."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "callback_needed",
+        "next_step": "call_patient_when_slot_opens",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "Alex Rivera (DOB 2003-03-31) called Silver Oak Walk-In to book a Thursday follow-up appointment with Dr. Kohler-Bogan for blood pressure care on amlodipine, using Evergreen Mutual Health. The scheduling system timed out, so no Thursday slot could be confirmed. The agent noted the request and said someone will call when a slot opens; the patient agreed to wait on this number."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    },
+    {
+      "id": "HC-0311",
+      "split": "train",
+      "difficulty": "frustrated_caller",
+      "excerpt_turns": [
+        "Agent: Pinecrest Family Health, this is Dana. How can I help?",
+        "Caller: Hi, I need to book an appointment with Dr. Turcotte. It's for a follow-up.",
+        "Agent: Mm-hm, let me pull up the schedule. Have you seen Dr. Turcotte before?",
+        "Caller: Yes, a few times. I'm a patient there.",
+        "Agent: Okay, and your name and date of birth?",
+        "Caller: It's Alex Morgan, date of birth 2001-09-25.",
+        "Agent: One moment. I see you in the system. And you're wanting a follow-up with Dr. Turcotte. Any day preference?",
+        "Caller: Monday. I asked for Monday. That's the whole point.",
+        "Agent: Got it, Monday. Let me check his Monday openings... I'm sorry, I don't see any open slots this Monday.",
+        "Caller: Of course not. This is the third time I've called about this."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "callback_needed",
+        "next_step": "call_patient_when_slot_opens",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "Alex Morgan (DOB 2001-09-25) called Pinecrest Family Health to book a Monday follow-up with Dr. Turcotte. No Monday slots were open, so the clinic added the patient to its callback list and marked the request urgent, with no appointment scheduled. The call ended with the patient waiting for a callback."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    },
+    {
+      "id": "HC-0371",
+      "split": "train",
+      "difficulty": "asr_errors",
+      "excerpt_turns": [
+        "Agent: Maple Ridge Family Medicine, this is Dana. How can I help?",
+        "Caller: um Yeah, hi. I need to get in to see Dr. Morissette. It's been a hassle trying to reach anyone.",
+        "Agent: I'm sorry about that. Let me pull up the schedule. You're looking for a new appointment with Dr. Morissette?",
+        "Caller: Yes It's a follow-up not anything new I was hoping for Wednesday if she has anything",
+        "Agent: uh Okay, Wednesday. Let me check her book. Can I get your name and date of birth first?",
+        "Caller: It's Marcus Bell. B-E-L-L. Date of birth is March 2nd, 1979.",
+        "Agent: like Thanks, Marcus. And just so I have it right, this is a follow-up visit \u2014 anything specific, like a medication check?",
+        "Caller: Yeah mostly my lisinopril Dr Morissette wanted to see how it's working",
+        "Agent: ah Got it. And is Summit Care still your insurance?",
+        "Caller: Yes, Summmit Care. Same plan."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "callback_needed",
+        "next_step": "route_to_nurse",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "Marcus Bell called Maple Ridge Family Medicine to request a follow-up appointment with Dr. Morissette, preferably on Wednesday, mainly to check his lisinopril. He confirmed Summit Care Insurance is still his plan. The agent could not book yet, needing to confirm the visit type with Dr. Morissette's nurse, and will call him back today with a confirmed Wednesday time or alternatives."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    },
+    {
+      "id": "HC-0433",
+      "split": "train",
+      "difficulty": "ambiguous_next_step",
+      "excerpt_turns": [
+        "Agent: Thanks for calling Maple Ridge Family Medicine, this is Dana. How can I help?",
+        "Caller: Hi, I'm calling for my mom. She needs to see Dr. Parker. It's for follow-up care.",
+        "Agent: Sure, I can help with that. Is she already a patient with Dr. Parker?",
+        "Caller: Yes, she's been going there a while. We were hoping for a Wednesday appointment.",
+        "Agent: Let me check Dr. Parker's schedule. Do you know which Wednesday she's aiming for?",
+        "Caller: Ideally this coming Wednesday, but she's flexible if that doesn't work.",
+        "Agent: Okay. I see a couple of gaps Wednesday afternoon. Before I go further, can you confirm her name and date of birth?",
+        "Caller: It's Eleanor Voss, born March 2, 1949.",
+        "Agent: Thank you. I have her here. Just so you know, this visit would go through Northstar Health Plan. There may be a balance after the plan pays, usually around one thirty-four fifty-seven for a follow-up.",
+        "Caller: That should be fine. She's on omeprazole too, if that matters for the visit."
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "A caregiver called Maple Ridge Family Medicine to request a Wednesday follow-up appointment with Dr. Parker for Eleanor Voss, born March 2, 1949. The agent noted the request but said Dr. Parker's nurse must review it and someone must clarify details before it is confirmed, and advised calling back by Tuesday if nothing is heard. The caller said they would decide who calls."
+      },
+      "source_transcript": "data/sft/train.jsonl",
+      "source_difficulty": "reports/gecx_stable_v4_2.jsonl scenario.difficulty"
+    }
+  ],
+  "comparisons": {
+    "ours_right_gemini_wrong": [
+      {
+        "id": "HC-0370",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "patient_to_contact_other_party",
+        "ours_q8": "patient_to_contact_other_party",
+        "gemini": "patient_to_call_back_with_info",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Willow Bend Medical Group, this is Danna. How can I help?",
+          "Caller: Yeah hi I need to get in to see Dr Marquardt It's for a follow-up I was hoping for Friday if there's anything open",
+          "Agent: Okay, let me take a look. Can I get your name and date of birth first?",
+          "Caller: It's... hold on, sorry, I've got a bad connection. It's Marcus Feld. Date of birth, uh, third of, no \u2014 third month, twelfth day, sixty-eight.",
+          "Agent: um March 12th, 1968. And you're already a patient with Dr. Marquardt?",
+          "Caller: Yes. I've seen him a couple times. This is just a follow-up for my blood pressure stuff. The hydrochlorothiazide.",
+          "Agent: Got it. And your insurance \u2014 is it still Northstar Health Plan?",
+          "Caller: That's right, Northstar.",
+          "Agent: Thanks. Let me check Friday with Dr. Marquardt... Okay, I'm seeing one opening Friday at 10:40 in the morning. Would that work?",
+          "Caller: ah Wait, what time? Ten what?"
+        ],
+        "reason": "On next_step, gold is patient_to_contact_other_party; Q8_0 predicted patient_to_contact_other_party; gemini-3.7-flash/zero_shot predicted patient_to_call_back_with_info.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-0412",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "patient_to_contact_other_party",
+        "ours_q8": "patient_to_contact_other_party",
+        "gemini": "patient_to_call_back_with_info",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Thanks for calling Silver Oak Walk-In, this is Dana. What can I do for you?",
+          "Caller: Yeah, hi. I need to cancel an appointment. It's for Monday, with Dr. Considine.",
+          "Agent: Okay, I can help with that. Let me pull it up. Can you give me the patient's full name and date of birth?",
+          "Caller: ah It's, uh, Marcus Bell. Date of birth is March 3rd, 1987.",
+          "Agent: Thanks Marcus I see the Monday slot with Dr Considine here at Silver Oak Before I do anything can I just confirm \u2014 you're calling to cancel not to move it to another day right",
+          "Caller: Correct, just cancel it. I'm not looking to reschedule right now.",
+          "Agent: Got it. One more thing so I'm sure I'm looking at the right chart \u2014 do you have the phone number we have on file, or your Anchor Health Assurance member ID handy?",
+          "Caller: Uh, I don't have the card in front of me. I do remember there was a balance from a visit, like hundred ninety-something. Does that help?",
+          "Agent: It does, I see that $195.96 balance tied to the account. So that lines up. Now, just to be clear on the cancellation \u2014 there's no replacement appointment you want me to set up?",
+          "Caller: No none I just want it off the schedule"
+        ],
+        "reason": "On next_step, gold is patient_to_contact_other_party; Q8_0 predicted patient_to_contact_other_party; gemini-3.7-flash/zero_shot predicted patient_to_call_back_with_info.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-0488",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "patient_to_call_back_with_info",
+        "ours_q8": "patient_to_call_back_with_info",
+        "gemini": "call_patient_when_slot_opens",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Riverstone Family Practice, this is Dana. How can I help you this afternoon?",
+          "Caller: Yeah, hi. I've been trying to get in to see Dr. Runte for like two weeks now and I keep getting the runaround. I need a Friday appointment.",
+          "Agent: Okay, I'm sorry to hear that. Let me pull up your chart. Can I get your name and date of birth?",
+          "Caller: It's Marcus Whitfield. Date of birth, uh, March ninth, nineteen ninety-five.",
+          "Agent: March 9, 1995. Yep, I've got you here, Mr. Whitfield. So you're looking for a Friday with Dr. Runte specifically?",
+          "Caller: That's right. Any Friday, I just \u2014 my work schedule only gives me Fridays off, so it has to be Friday.",
+          "Agent: Let me look... okay, unfortunately Dr. Runte's Fridays are completely booked out. I'm not seeing anything open on any Friday in the near term.",
+          "Caller: Of course they are. Great. So what, I just don't get seen?",
+          "Agent: No, no \u2014 let me check one thing. There is a cancellation callback list for Dr. Runte's Friday slots. When something opens up, the front desk calls down the list. I can add you to it, if you want.",
+          "Caller: A callback list. So nobody actually books me anything, I just... wait and hope?"
+        ],
+        "reason": "On next_step, gold is patient_to_call_back_with_info; Q8_0 predicted patient_to_call_back_with_info; gemini-3.7-flash/zero_shot predicted call_patient_when_slot_opens.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-1119",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "set_up_payment_plan",
+        "ours_q8": "set_up_payment_plan",
+        "gemini": "none",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Silver Oak Walk-In, this is Renee. How can I help you today?",
+          "Caller: Hi, I'm calling about a balance on my account. I'd like to set up a payment plan.",
+          "Agent: I can help with that. Let me pull up your account. Can I get your name and date of birth?",
+          "Caller: Sure, it's Dana Whitfield, date of birth March 14, 1985.",
+          "Agent: Thanks, Dana. One moment while I check your account. ... Okay, I see a balance of $734.08 from your visit on Tuesday with Dr. Pollich.",
+          "Caller: That's right. I want to set up a payment plan for that amount.",
+          "Agent: Mm-hm. We can do that. How much were you thinking of paying each month?",
+          "Caller: Maybe $100 a month? Would that work?",
+          "Caller: And I have Anchor Health Assurance, if that matters.",
+          "Agent: Let me check the plan options. One moment. ... Yes, $100 a month for eight months would cover it. I'll need to confirm your contact info and set up auto-pay."
+        ],
+        "reason": "On next_step, gold is set_up_payment_plan; Q8_0 predicted set_up_payment_plan; gemini-3.7-flash/zero_shot predicted none.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      }
+    ],
+    "gemini_right_ours_wrong": [
+      {
+        "id": "HC-0933",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "route_to_nurse",
+        "ours_q8": "patient_to_contact_other_party",
+        "gemini": "route_to_nurse",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Harbor View Clinic, this is Dana. How can I help?",
+          "Caller: Yeah, hi. I need my gabapentin refilled. I've been trying to get this done for like a week now and it's still not ready.",
+          "Agent: Okay, I'm sorry to hear that. Let me pull up your chart. Can I get your full name and date of birth?",
+          "Caller: It's Marcus Ellery. Date of birth is March 4th, 1982.",
+          "Agent: Thanks, Marcus. Give me one second here... okay, I see you. you're provider on file is Dr. Haley, is that right?",
+          "Caller: Yeah, Dr. Haley. And I usually get it sent to Summit Street Pharmacy.",
+          "Agent: Got it, Summit Street Pharmacy. So the gabapentin \u2014 when did you last take it? Are you completely out?",
+          "Caller: I've got maybe two days left. That's why I'm calling. I can't just stop it cold.",
+          "Agent: Right, okay. Um, let me look at the last fill date... I'm seeing it was filled a while back. Has anything changed with your dose since then?",
+          "Caller: No, same dose. Nothing's changed. I just need it refilled."
+        ],
+        "reason": "On next_step, gold is route_to_nurse; Q8_0 predicted patient_to_contact_other_party; gemini-3.7-flash/zero_shot predicted route_to_nurse.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-0942",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "clinic_to_call_back",
+        "ours_q8": "route_to_nurse",
+        "gemini": "clinic_to_call_back",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Thanks for calling Harbor View Clinic, this is Dana. How can I help you?",
+          "Caller: Hi Dana! I'm calling because I need a refill on my amlodipine. I'm almost out.",
+          "Agent: I can help with that. Let me pull up your chart. Can you give me your full name and date of birth?",
+          "Caller: Sure, it's Casey Whitfield, date of birth 03/14/1979.",
+          "Agent: Thanks, Casey. I see you here. And you're wanting a refill of your amlodipine, is that right?",
+          "Caller: Yes, please. I take it every morning and I've got maybe three days left.",
+          "Agent: Okay. I see Dr. Jaskolski is your provider on file. Let me check the last visit notes... it looks like it's been a bit since your last appointment. Do you remember when you were last seen?",
+          "Caller: Um, I think it was sometime last fall? Maybe October or November. I'm not totally sure.",
+          "Agent: Okay, that helps. Now, before I send anything over, I want to confirm your pharmacy \u2014 are you still using Lakeview Rx?",
+          "Caller: Yes, Lakeview Rx, that's the one."
+        ],
+        "reason": "On next_step, gold is clinic_to_call_back; Q8_0 predicted route_to_nurse; gemini-3.7-flash/zero_shot predicted clinic_to_call_back.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-1661",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "patient_to_call_back_with_info",
+        "ours_q8": "patient_to_contact_other_party",
+        "gemini": "patient_to_call_back_with_info",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Maple Ridge Family Medicine, this is Tanya. How can I help?",
+          "Caller: Hi, I need to get my medical records sent somewhere. Can you help with that?",
+          "Agent: Mm-hm, I can help. Which clinic or specialist needs them?",
+          "Caller: It's for a specialist that Dr. Schaefer referred me to. I don't have the exact name in front of me, but the visit is coming up around Wednesday.",
+          "Agent: One moment, let me check. So the referral is connected to Dr. Schaefer?",
+          "Caller: Yes, that's right. I'm a patient at Maple Ridge, and Dr. Schaefer sent the referral.",
+          "Agent: Okay. And when is the appointment with the specialist?",
+          "Caller: Wednesday. That's why I'm calling now, so the records get there in time.",
+          "Agent: I see. We can send a records transfer, but I need the receiving clinic's full name and a fax number or secure email.",
+          "Caller: Oh, I don't have that handy. Can you look it up? Dr. Schaefer's office should know where he referred me."
+        ],
+        "reason": "On next_step, gold is patient_to_call_back_with_info; Q8_0 predicted patient_to_contact_other_party; gemini-3.7-flash/zero_shot predicted patient_to_call_back_with_info.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-1859",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "clinic_to_call_back",
+        "ours_q8": "follow_up_with_specialist_office",
+        "gemini": "clinic_to_call_back",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Silver Oak Walk-In, this is Jamie. How can I help?",
+          "Caller: Yeah I'm calling to check on a referral It's been days and nobody's told me anything",
+          "Agent: I'm sorry about that. Let me pull it up. What's the date of birth on file?",
+          "Caller: November 3rd, 1958.",
+          "Agent: Got it. And who sent the referral?",
+          "Caller: Dr. Hansen. It was for endocrinology. They said they submitted it around Monday.",
+          "Agent: One moment while I check. Mm-hm. I see Dr. Hansen's name. And the re feral was for endocrinology, right?",
+          "Caller: Yes. Endocrinology. I've been waiting and I keep getting the runaround.",
+          "Agent: I understand. Let me look at the referral status. Sometimes these take a few business days to process.",
+          "Caller: It's been more than a few. I need to know if it went through or if I have to start over."
+        ],
+        "reason": "On next_step, gold is clinic_to_call_back; Q8_0 predicted follow_up_with_specialist_office; gemini-3.7-flash/zero_shot predicted clinic_to_call_back.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      }
+    ],
+    "both_wrong": [
+      {
+        "id": "HC-0721",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "send_itemized_statement",
+        "ours_q8": "send_refill_to_pharmacy",
+        "gemini": "send_refill_to_pharmacy",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Thanks for calling Maple Ridge Family Medicine, this is Tessa. What can I do for you?",
+          "Caller: Hi, yes, I'm calling for my mother. She needs a refill on her lisinopril, but she switched pharmacies, so I need to get it sent somewhere new.",
+          "Agent: Okay, I can help with that. Are you listed as a caregiver on her chart?",
+          "Caller: I am, yes. I'm her daughter. My date of birth on file should be January 19, 1992.",
+          "Agent: Let me pull that up... okay, I see you. And her provider is Dr. Beahan, correct?",
+          "Caller: That's right.",
+          "Agent: And the medication is lisinopril. Do you know the dose?",
+          "Caller: Uh, I think it's 10 milligrams, once a day. She's been on it a while.",
+          "Agent: Got it. And you said she switched pharmacies. What's the new one?",
+          "Caller: like Greenleaf Drugstore. It's the one closer to her apartment."
+        ],
+        "reason": "On next_step, gold is send_itemized_statement; Q8_0 predicted send_refill_to_pharmacy; gemini-3.7-flash/zero_shot predicted send_refill_to_pharmacy.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      },
+      {
+        "id": "HC-0776",
+        "split": "test_iid",
+        "field": "next_step",
+        "gold": "send_refill_to_pharmacy",
+        "ours_q8": "clinic_to_call_back",
+        "gemini": "clinic_to_call_back",
+        "gemini_model": "gemini-3.7-flash/zero_shot",
+        "excerpt": [
+          "Agent: Willow Bend Medical Group, this is Dana. How can I help?",
+          "Caller: Hi, I need to get my omeprazole refill sent to a different pharmacy.",
+          "Agent: Okay, let me pull up your chart. What's your name and date of birth?",
+          "Caller: Sure, it's Marcus Webb, 4/12/1985.",
+          "Agent: Mm-hm, got it. And you want the omeprazole sent somewhere new?",
+          "Caller: Yes, my new pharmacy is Greenleaf Drugstore.",
+          "Agent: Let me check the prescription. Looks like Dr. Beier has it on file. Do you have the Greenleaf address or phone handy?",
+          "Caller: I don't have it right in front of me, sorry.",
+          "Agent: That's alright. I can look it up, but it may take a moment. One moment while I check the system.",
+          "Caller: Okay."
+        ],
+        "reason": "On next_step, gold is send_refill_to_pharmacy; Q8_0 predicted clinic_to_call_back; gemini-3.7-flash/zero_shot predicted clinic_to_call_back.",
+        "selection": "first disagreements in test_iid then test_novel file order"
+      }
+    ]
+  },
+  "comparison_model": "gemini-3.7-flash/zero_shot",
+  "comparison_note": "gemini-3.7-flash/zero_shot is complete on both splits. Pro test_novel is not."
+}

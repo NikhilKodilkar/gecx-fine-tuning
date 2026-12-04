@@ -1,0 +1,142 @@
+===== SAMPLE 1 id=HC-0057 tokens=1280 =====
+<|im_start|>system
+You extract post-call labels from a clinic phone transcript.
+Return one compact JSON object with keys in this exact order:
+intent, secondary_intents, outcome, next_step, next_step_clear, sentiment, disposition_code, summary.
+disposition_code = intent prefix (APPT, RX, BILL, REF, INS) + "_" + outcome in upper case, e.g. APPT_CALLBACK_NEEDED.
+intent enum: appointment_scheduling, prescription_refill, billing, referral, insurance
+outcome enum: resolved, callback_needed, escalated, transferred, patient_action_required
+next_step enum: none, call_patient_when_slot_opens, send_appointment_confirmation, send_refill_to_pharmacy, submit_prior_auth, route_to_nurse, provider_review_required, send_itemized_statement, set_up_payment_plan, open_billing_dispute, resubmit_claim_to_insurance, follow_up_with_specialist_office, request_medical_records, verify_coverage_with_payer, update_insurance_on_file, patient_to_contact_insurer, patient_to_contact_other_party, patient_to_call_back_with_info, clinic_to_call_back, clarify_with_patient
+sentiment enum: positive, neutral, negative
+next_step_clear: boolean. false ONLY when the agent explicitly leaves next-step ownership uncertain AND makes no concrete commitment; otherwise true. Always still fill next_step with the best guess.
+secondary_intents: array of secondary intent strings (may be empty).
+summary: short factual summary of what was said and how the call ended. Do not invent amounts, payers, meds, or providers not said on the call.
+Rules:
+- D8: Prior authorization for a medication → intent insurance (sub_intent preauth_status).
+- D9: When both sides have a next move, outcome follows who must act first (patient supplies info first → patient_action_required; clinic acts first → callback_needed).
+- R1: An agent asking for one specific missing detail (question or 'I need X') is a valid ending → clarify_with_patient.
+- Sentiment from the caller's last turns only.<|im_end|>
+<|im_start|>user
+Transcript:
+Agent: Thanks for calling Pinecrest Family Health, this is Dana. How can I help?
+Caller: Hi, I'm calling for my mom. She's a patient there and she needs to book a follow-up appointment with Dr. Willms.
+Agent: Sure, I can help with that. Let me pull up her chart. Can I get her full name and date of birth?
+Caller: Yes, it's Margaret Ellison, date of birth March 14, 1958.
+Agent: Got it, Margaret Ellison. And you mentioned a follow-up with Dr. Willms — do you know what the visit is for, or what she was seen for last time?
+Caller: It's just follow-up care. She saw Dr. Willms a while back and was told to come back in a few months to check in.
+Agent: Okay, follow-up care. Was there a preferred day she was hoping for?
+Caller: She'd prefer Friday, if there's anything open.
+Agent: Let me look at Dr. Willms's schedule. I see Friday openings, but before I go further — is she still on Summit Care Insurance?
+Caller: Yes, that's still her plan.
+Agent: Thanks. One thing I want to flag: her Summit Care plan may have a remaining balance from a previous visit. It's showing about $499.70 outstanding. That doesn't block scheduling, but the front desk will likely mention it.
+Caller: Oh, I didn't know about that. I can let her know.
+Agent: Perfect. Now, for the Friday slot with Dr. Willms, I'd need to confirm a couple of details with your mom directly before I lock anything in. Has she mentioned a specific Friday, or is she flexible?
+Caller: She didn't say a specific one. She just said Friday works best for her.
+Agent: Okay. Since this is a follow-up, I also want to make sure Dr. Willms is the right provider for it — sometimes follow-ups get routed to whoever covered the last visit. Do you know if it was definitely Dr. Willms she saw?
+Caller: She said Dr. Willms, yes.
+Agent: Great. Here's what I can do: I'll note the request for a Friday follow-up with Dr. Willms, but I need your mom to confirm the exact Friday and a few other details before I book it. Can you have her call us back, or can I reach her directly?
+Caller: I can have her call. What does she need to confirm?
+Agent: She'll need to confirm which Friday she wants, her current insurance details, and whether she's had any medication changes — I see sertraline on her list, and Dr. Willms usually likes to review that at follow-ups.
+Caller: Okay, that makes sense. I'll tell her to call and mention all that.
+Agent: Perfect. I'll leave a note on the account so whoever answers knows she's calling about a Friday follow-up with Dr. Willms at Pinecrest Family Health. Once she confirms, we can get her scheduled.
+Caller: Thanks, that's really helpful. I'll have her call today.
+Agent: Sounds good. Thanks for calling, and have a great rest of your day.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"intent":"appointment_scheduling","secondary_intents":[],"outcome":"patient_action_required","next_step":"patient_to_call_back_with_info","next_step_clear":true,"sentiment":"positive","disposition_code":"APPT_PATIENT_ACTION_REQUIRED","summary":"A family member called Pinecrest Family Health to book a Friday follow-up for Margaret Ellison (DOB March 14, 1958) with Dr. Willms. The agent noted her Summit Care Insurance plan shows about $499.70 outstanding and that sertraline is on her list. No appointment was booked; her mother must call back to confirm the exact Friday, insurance, and medication changes."}<|im_end|>
+
+
+===== SAMPLE 2 id=HC-0061 tokens=1032 =====
+<|im_start|>system
+You extract post-call labels from a clinic phone transcript.
+Return one compact JSON object with keys in this exact order:
+intent, secondary_intents, outcome, next_step, next_step_clear, sentiment, disposition_code, summary.
+disposition_code = intent prefix (APPT, RX, BILL, REF, INS) + "_" + outcome in upper case, e.g. APPT_CALLBACK_NEEDED.
+intent enum: appointment_scheduling, prescription_refill, billing, referral, insurance
+outcome enum: resolved, callback_needed, escalated, transferred, patient_action_required
+next_step enum: none, call_patient_when_slot_opens, send_appointment_confirmation, send_refill_to_pharmacy, submit_prior_auth, route_to_nurse, provider_review_required, send_itemized_statement, set_up_payment_plan, open_billing_dispute, resubmit_claim_to_insurance, follow_up_with_specialist_office, request_medical_records, verify_coverage_with_payer, update_insurance_on_file, patient_to_contact_insurer, patient_to_contact_other_party, patient_to_call_back_with_info, clinic_to_call_back, clarify_with_patient
+sentiment enum: positive, neutral, negative
+next_step_clear: boolean. false ONLY when the agent explicitly leaves next-step ownership uncertain AND makes no concrete commitment; otherwise true. Always still fill next_step with the best guess.
+secondary_intents: array of secondary intent strings (may be empty).
+summary: short factual summary of what was said and how the call ended. Do not invent amounts, payers, meds, or providers not said on the call.
+Rules:
+- D8: Prior authorization for a medication → intent insurance (sub_intent preauth_status).
+- D9: When both sides have a next move, outcome follows who must act first (patient supplies info first → patient_action_required; clinic acts first → callback_needed).
+- R1: An agent asking for one specific missing detail (question or 'I need X') is a valid ending → clarify_with_patient.
+- Sentiment from the caller's last turns only.<|im_end|>
+<|im_start|>user
+Transcript:
+Agent: Thanks for calling Silver Oak Walk-In, this is Renee. How can I help you?
+Caller: Hi, yeah, I need to get in for a follow-up visit. Hoping to see Dr. Halvorson.
+Agent: Okay, I can help with that. Can I get your full name and date of birth to pull up your chart?
+Caller: Sure, it's Dana Whitfield, and my birthday is, um, March 4th, 1987.
+Agent: Got it, Dana. One moment while I look you up... okay, I see you here. And you said this is for follow-up care?
+Caller: Yeah, just a follow-up. Nothing urgent, I just need to be seen.
+Agent: Perfect. Do you have a day in mind that works for you?
+Caller: Friday would be ideal, if there's anything open.
+Agent: Let me check Dr. Halvorson's Friday schedule... uh, looks like she has a 10:15 and a 2:45 open. Would either of those work?
+Caller: like The 10:15 works great.
+Agent: Great. And just to confirm, you're still on Summit Care Insurance?
+Caller: Yes, Summit Care. Still the same plan.
+Agent: Okay, and I do want to mention there may be a remaining balance of $343.31 on your account — we can sort that out at check-in, no problem.
+Caller: Oh, alright, that's fine. I'll take care of it when I come in.
+Agent: Sounds good. So I have you down for Friday at 10:15 with Dr. Halvorson for a follow-up. Does that all sound right?
+Caller: Yep, that's perfect.
+Agent: Awesome. I'll send a confirmation to the number and email we have on file, so keep an eye out for that.
+Caller: Okay, I'll watch for it. Thanks so much for your help.
+Agent: You're welcome, Dana. Have a good one, and we'll see you Friday.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"intent":"appointment_scheduling","secondary_intents":[],"outcome":"resolved","next_step":"send_appointment_confirmation","next_step_clear":true,"sentiment":"positive","disposition_code":"APPT_RESOLVED","summary":"Dana Whitfield (DOB March 4, 1987) called Silver Oak Walk-In requesting a Friday follow-up appointment with Dr. Halvorson. The clinic booked her for Friday at 10:15 and confirmed her Summit Care Insurance plan. A remaining balance of $343.31 was noted to be handled at check-in, and a confirmation will be sent."}<|im_end|>
+
+
+===== SAMPLE 3 id=HC-0062 tokens=1062 =====
+<|im_start|>system
+You extract post-call labels from a clinic phone transcript.
+Return one compact JSON object with keys in this exact order:
+intent, secondary_intents, outcome, next_step, next_step_clear, sentiment, disposition_code, summary.
+disposition_code = intent prefix (APPT, RX, BILL, REF, INS) + "_" + outcome in upper case, e.g. APPT_CALLBACK_NEEDED.
+intent enum: appointment_scheduling, prescription_refill, billing, referral, insurance
+outcome enum: resolved, callback_needed, escalated, transferred, patient_action_required
+next_step enum: none, call_patient_when_slot_opens, send_appointment_confirmation, send_refill_to_pharmacy, submit_prior_auth, route_to_nurse, provider_review_required, send_itemized_statement, set_up_payment_plan, open_billing_dispute, resubmit_claim_to_insurance, follow_up_with_specialist_office, request_medical_records, verify_coverage_with_payer, update_insurance_on_file, patient_to_contact_insurer, patient_to_contact_other_party, patient_to_call_back_with_info, clinic_to_call_back, clarify_with_patient
+sentiment enum: positive, neutral, negative
+next_step_clear: boolean. false ONLY when the agent explicitly leaves next-step ownership uncertain AND makes no concrete commitment; otherwise true. Always still fill next_step with the best guess.
+secondary_intents: array of secondary intent strings (may be empty).
+summary: short factual summary of what was said and how the call ended. Do not invent amounts, payers, meds, or providers not said on the call.
+Rules:
+- D8: Prior authorization for a medication → intent insurance (sub_intent preauth_status).
+- D9: When both sides have a next move, outcome follows who must act first (patient supplies info first → patient_action_required; clinic acts first → callback_needed).
+- R1: An agent asking for one specific missing detail (question or 'I need X') is a valid ending → clarify_with_patient.
+- Sentiment from the caller's last turns only.<|im_end|>
+<|im_start|>user
+Transcript:
+Agent: Thanks for calling Maple Ridge Family Medicine, this is Dana. How can I help you today?
+Caller: Hi, uh, I'd like to set up an appointment with Dr. Kiehn. It's for a follow-up.
+Agent: Sure, I can help with that. Let me pull up your chart. Can you give me your name and date of birth?
+Caller: Yeah, it's Harold Beckett, and my date of birth is June 13th, 1952.
+Agent: Got it, Mr. Beckett. June 13, 1952 — that matches what I have on file. And you're looking to see Dr. Kiehn for a follow-up, is that right?
+Caller: Yes, that's correct. I was hoping for a Wednesday if possible — that's the day that works best for me.
+Agent: Okay, let me check Dr. Kiehn's schedule for Wednesdays. Give me just a moment here.
+Caller: Sure, take your time.
+Agent: Hmm, so looking at the next few Wednesdays, Dr. Kiehn's slots are all filled up right now. I don't have anything open on a Wednesday at the moment.
+Caller: Oh, alright. Is there any way to get on a list or something for when a Wednesday opens up?
+Agent: Yes, absolutely. What I can do is put you on the callback list for Dr. Kiehn's Wednesday openings. When a slot opens up, we'll give you a call and get you scheduled.
+Caller: That sounds good. Do you need anything else from me?
+Agent: No, I have everything I need — your name, date of birth, and the reason for the visit. I'll note it's a follow-up with Dr. Kiehn and that you prefer Wednesdays.
+Caller: Perfect, thank you. So you'll call me when something comes up?
+Agent: That's right. We'll reach out as soon as a Wednesday slot opens with Dr. Kiehn. Is the number on your file the best one to reach you at?
+Caller: Yes, that's fine. Thanks for your help.
+Agent: You're welcome, Mr. Beckett. Have a good rest of your day.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"intent":"appointment_scheduling","secondary_intents":[],"outcome":"callback_needed","next_step":"call_patient_when_slot_opens","next_step_clear":true,"sentiment":"neutral","disposition_code":"APPT_CALLBACK_NEEDED","summary":"Harold Beckett (DOB 1952-06-13) called Maple Ridge Family Medicine to schedule a follow-up with Dr. Kiehn, preferring a Wednesday. No Wednesday slots were open, so the clinic added him to a callback list for Dr. Kiehn's Wednesday openings and will call the number on file when one becomes available."}<|im_end|>
+

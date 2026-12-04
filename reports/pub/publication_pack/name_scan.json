@@ -1,0 +1,1565 @@
+{
+  "hits": [
+    {
+      "file": ".env",
+      "line": 2,
+      "needle": "credential-shaped",
+      "text": "FIREWORKS_API_KEY=[REDACTED]"
+    },
+    {
+      "file": ".env",
+      "line": 9,
+      "needle": "credential-shaped",
+      "text": "GEMINI_API_KEY=[REDACTED]"
+    },
+    {
+      "file": ".env",
+      "line": 10,
+      "needle": "credential-shaped",
+      "text": "GOOGLE_API_KEY=[REDACTED]"
+    },
+    {
+      "file": "GECX Post-Call Fine-Tuning Plan.md",
+      "line": 5,
+      "needle": "Miratech",
+      "text": "Fine-tune a small open model (Qwen3.5 4B, with Gemma 4 E4B as an optional second model) to do contact-center post-call work for healthcare calls. Show it matches a frontier model (Gemini) on accuracy at a fraction of the cost per call. This"
+    },
+    {
+      "file": "GECX Post-Call Fine-Tuning Plan.md",
+      "line": 70,
+      "needle": "Miratech",
+      "text": "GECX bills post-call analysis (CX Insights) separately from the agent session. A cheap, accurate post-call model is a cost-reduction offer for Miratech clients. Confirm current rates with Google contacts."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 1324,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_1782.jsonl",
+      "line": 1332,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 1317,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_v2.jsonl",
+      "line": 1325,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 1317,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_v3.jsonl",
+      "line": 1325,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 38,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 1269,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4.jsonl",
+      "line": 1277,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 38,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 1268,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_1.jsonl",
+      "line": 1276,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 38,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 1268,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "reports/gecx_stable_v4_2.jsonl",
+      "line": 1276,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/run0_baseline_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/runB_seed3407_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_winner_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/runB_winner_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/runB_winner_test_novel_preds.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/runB_winner_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/runB_winner_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_winner_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runB_winner_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/runB_winner_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_preds.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/runC_q8_0_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/_gold_pred_novel.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/_gold_pred_novel.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/_gold_pred_novel.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/_inj_pred_novel.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/_inj_pred_novel.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/_inj_pred_novel.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothGRPOTrainer.py",
+      "line": 887,
+      "needle": "client",
+      "text": "# Server mode: ask the server once per rank (only rank 0 holds a client, so use the args URL)."
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 1737,
+      "needle": "client",
+      "text": "self.vllm_client = VLLMClient("
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 1745,
+      "needle": "client",
+      "text": "self.vllm_client.init_communicator(device=current_device)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 1747,
+      "needle": "client",
+      "text": "self.vllm_client = None"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 1965,
+      "needle": "client",
+      "text": "completion_ids = self.vllm_client.chat(messages=all_messages, **sampling_kwargs)[\"completion_ids\"]"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 1967,
+      "needle": "client",
+      "text": "completion_ids = self.vllm_client.generate(prompts=all_prompts, **sampling_kwargs)[\"completion_ids\"]"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2056,
+      "needle": "client",
+      "text": "self.vllm_client.update_named_param(name, param)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2070,
+      "needle": "client",
+      "text": "if self.vllm_mode == 'server' and self.accelerator.is_main_process and hasattr(self.vllm_client, 'weight_update'):"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2071,
+      "needle": "client",
+      "text": "with self.vllm_client.weight_update():"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2076,
+      "needle": "client",
+      "text": "# once per tensor pushed below. Only the main process holds a client; the other ranks only take part in"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2078,
+      "needle": "client",
+      "text": "with self.vllm_client.weight_update():"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2085,
+      "needle": "client",
+      "text": "self.vllm_client.reset_prefix_cache()"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2133,
+      "needle": "client",
+      "text": "self.vllm_client.update_named_param(name, param.data)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2154,
+      "needle": "client",
+      "text": "self.vllm_client.update_named_param(name, param.data)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothOnlineDPOTrainer.py",
+      "line": 2181,
+      "needle": "client",
+      "text": "self.vllm_client.update_named_param(full_name, param.data)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1301,
+      "needle": "client",
+      "text": "# Per-rank read-only client to the same generation server for teacher scoring [weights are synced there by"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1303,
+      "needle": "client",
+      "text": "# `teacher_client`."
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1304,
+      "needle": "client",
+      "text": "self.teacher_client = None"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1306,
+      "needle": "client",
+      "text": "from trl.generation.vllm_client import VLLMClient"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1309,
+      "needle": "client",
+      "text": "self.teacher_client = VLLMClient(base_url=base_url, connection_timeout=args.vllm_server_timeout)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothSDFTTrainer.py",
+      "line": 1886,
+      "needle": "client",
+      "text": "result = self.teacher_client.get_sequence_logprobs("
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothServerDistillationTrainer.py",
+      "line": 946,
+      "needle": "client",
+      "text": "# No local teacher: the base sets `self.teacher_model = None`, then we attach the server client below."
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothServerDistillationTrainer.py",
+      "line": 964,
+      "needle": "client",
+      "text": "from trl.generation.vllm_client import VLLMClient"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothServerDistillationTrainer.py",
+      "line": 966,
+      "needle": "client",
+      "text": "self.teacher_client = VLLMClient(base_url=args.teacher_model_server_url, connection_timeout=60.0)"
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothServerDistillationTrainer.py",
+      "line": 1164,
+      "needle": "client",
+      "text": "result = self.teacher_client.get_sequence_logprobs("
+    },
+    {
+      "file": "unsloth_compiled_cache/UnslothServerDistillationTrainer.py",
+      "line": 1337,
+      "needle": "client",
+      "text": "[`~generation.vllm_client.VLLMClient`]. The server only returns the teacher's top-k logprobs, so the divergence is"
+    },
+    {
+      "file": "reports/pub/README.md",
+      "line": 8,
+      "needle": "Miratech",
+      "text": "- **Paid personal API accounts** only (not Miratech or client projects). Record model IDs, versions, and run dates."
+    },
+    {
+      "file": "reports/pub/README.md",
+      "line": 8,
+      "needle": "client",
+      "text": "- **Paid personal API accounts** only (not Miratech or client projects). Record model IDs, versions, and run dates."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed3407_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_preds.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed4242_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/ablation_v1_seed7777_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.5-flash-lite_few_shot_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.5-flash-lite_few_shot_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.5-flash-lite_few_shot_test_novel_preds.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.5-flash-lite_few_shot_test_novel_preds.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.5-flash-lite_zero_shot_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot+rules_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot+rules_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot+rules_test_novel_preds.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot+rules_test_novel_preds.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot_test_novel_preds.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot_test_novel_preds.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/runB_seed4242_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed4242_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed4242_test_novel_preds.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_preds.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_preds.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_score_gold.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_score_gold.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_score_gold.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_score_gold.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/preds/runB_seed7777_test_novel_score_gold.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0006__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0006__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0014__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0014__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0045__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0045__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0049__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/test_novel/HC-0049__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0006.json",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0006.json",
+      "line": 32,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0014.json",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0014.json",
+      "line": 32,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0015.json",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0015.json",
+      "line": 32,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0045.json",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.7-flash/few_shot+rules/test_novel/HC-0045.json",
+      "line": 32,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0006__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0006__few_shot.json",
+      "line": 28,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0014__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0014__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0014__zero_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0014__zero_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0045__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0045__few_shot.json",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0049__few_shot.json",
+      "line": 17,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "reports/pub/cache/gemini-3.5-flash-lite/test_novel/HC-0049__few_shot.json",
+      "line": 28,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com"
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 5,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 9,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 10,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 31,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 1582,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "data/export/gecx_dataset_2071.jsonl",
+      "line": 1674,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "data/final/test_novel.jsonl",
+      "line": 5,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "data/final/test_novel.jsonl",
+      "line": 9,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "data/final/test_novel.jsonl",
+      "line": 10,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/final/test_novel.jsonl",
+      "line": 26,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "data/final/test_novel.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 7,
+      "needle": "email-shaped",
+      "text": "marcus.bell@examplemail.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 9,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.morgan@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 15,
+      "needle": "email-shaped",
+      "text": "m.ellison47@..."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 19,
+      "needle": "email-shaped",
+      "text": "margaret.ellison@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 22,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 24,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 25,
+      "needle": "email-shaped",
+      "text": "jamie.alvarez@examplemail.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 38,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 50,
+      "needle": "email-shaped",
+      "text": "alex.morgan@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 51,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 55,
+      "needle": "email-shaped",
+      "text": "marcus.delgado@examplemail.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 70,
+      "needle": "email-shaped",
+      "text": "alex.morgan@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 81,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 88,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 1289,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 1851,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 2109,
+      "needle": "email-shaped",
+      "text": "marcus.bell@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 2126,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 2134,
+      "needle": "email-shaped",
+      "text": "marcus.webb@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 2249,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 2996,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3010,
+      "needle": "email-shaped",
+      "text": "w.vance1951@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3016,
+      "needle": "email-shaped",
+      "text": "eleanor.ramos@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3022,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3025,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3030,
+      "needle": "email-shaped",
+      "text": "jordan.ellis@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3427,
+      "needle": "email-shaped",
+      "text": "rcalder77@mail.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 3528,
+      "needle": "email-shaped",
+      "text": "alex.morgan@email.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 4713,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@mailbox.com"
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 4719,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": "data/raw/attempts.jsonl",
+      "line": 4911,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": "data/sft/test_novel.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": "data/sft/test_novel.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": "data/sft/test_novel.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": "data/sft/test_novel.jsonl",
+      "line": 30,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": "data/sft/test_novel.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 1324,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": ".tools/gecx-stable-transcripts-temp-1795527275137/gecx_stable_1782.jsonl",
+      "line": 1332,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 1317,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v2-review-temp-1795615151551/gecx_stable_v2.jsonl",
+      "line": 1325,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 13,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 35,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 39,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 1317,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v3-review-temp-1795620624658/gecx_stable_v3.jsonl",
+      "line": 1325,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 6,
+      "needle": "email-shaped",
+      "text": "elena.alvarez@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 11,
+      "needle": "email-shaped",
+      "text": "jamie.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 12,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 34,
+      "needle": "email-shaped",
+      "text": "morgan.ellis@example.com"
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 38,
+      "needle": "email-shaped",
+      "text": "alex.rivera@example.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 1269,
+      "needle": "email-shaped",
+      "text": "dana.whitfield@examplemail.com."
+    },
+    {
+      "file": ".tools/gecx-stable-v4-final-temp-1795633826981/gecx_stable_v4.jsonl",
+      "line": 1277,
+      "needle": "email-shaped",
+      "text": "jamie.torres@example.com."
+    }
+  ],
+  "git": []
+}

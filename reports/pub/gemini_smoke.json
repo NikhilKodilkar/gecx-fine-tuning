@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "key_masked": "****MDHw",
+  "models_chosen": {
+    "flagship": "gemini-3.7-flash",
+    "fast_cheap": "gemini-3.5-flash-lite"
+  },
+  "models_listed_flagship": true,
+  "models_listed_fast_cheap": true,
+  "smoke_model": "gemini-3.5-flash-lite",
+  "ok": true,
+  "latency_ms": 604,
+  "tokens": {
+    "prompt_tokens": 1435,
+    "candidates_tokens": 79,
+    "total_tokens": 1514,
+    "thoughts_tokens": null
+  },
+  "parse_error": null,
+  "http_status": 200,
+  "prediction": {
+    "intent": "appointment_scheduling",
+    "secondary_intents": [],
+    "outcome": "resolved",
+    "next_step": "none",
+    "next_step_clear": true,
+    "sentiment": "neutral",
+    "disposition_code": "APPT_RESOLVED",
+    "summary": "Caller requested to cancel their appointment scheduled for tomorrow, and the agent successfully cancelled it."
+  },
+  "error": null,
+  "note": "evaluation only; outputs must never be used for training"
+}

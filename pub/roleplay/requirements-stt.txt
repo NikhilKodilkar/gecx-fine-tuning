@@ -1,0 +1,2 @@
+# Phase 7 STT (install when ready; CPU smoke does not need GPU wheels beyond existing torch)
+openai-whisper>=20231117

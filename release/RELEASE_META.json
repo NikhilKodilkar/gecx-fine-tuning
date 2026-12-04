@@ -1,0 +1,18 @@
+{
+  "built": "2026-11-29",
+  "adapter_copied": true,
+  "adapter_note": "Copied from `\\\\wsl$\\Ubuntu\\home\\nikhil\\gecx-training-checkpoints\\runB\\final_lr2e-4_seed4242\\adapter` into `models/seed4242_adapter/`.",
+  "gguf_copied": false,
+  "gguf_note": "GGUF ~4.3G **not copied** into release/ (size). Exact source: `/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf/Qwen3.5-4B.Q8_0.gguf`  SHA256=`5e2ac30975ba16c10cb28a9b2854493ce1414cf2ce84acc544c715deffc7c8f2`.",
+  "gguf_sha256": "5e2ac30975ba16c10cb28a9b2854493ce1414cf2ce84acc544c715deffc7c8f2",
+  "gguf_source": "/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf/Qwen3.5-4B.Q8_0.gguf",
+  "scan_hit_count": 162,
+  "scan_by_class": {
+    "env_placeholder": 5,
+    "code_identifier": 36,
+    "tokenizer_vocab_fp": 121
+  },
+  "pro_ok": 11,
+  "pro_remaining": 194,
+  "updated": "2026-11-29"
+}

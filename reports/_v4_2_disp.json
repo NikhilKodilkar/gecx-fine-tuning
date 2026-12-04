@@ -1,0 +1,25 @@
+{
+  "stable": {
+    "total": 1941,
+    "changed": 68,
+    "bySplit": {
+      "val": 5,
+      "train": 42,
+      "test_iid": 13,
+      "test_novel": 8
+    }
+  },
+  "quarantine": {
+    "total": 384,
+    "changed": 65,
+    "bySplit": {
+      "val": 4,
+      "train": 37,
+      "test_novel": 8,
+      "test_iid": 11,
+      "pending": 5
+    }
+  },
+  "stable_mismatch": 0,
+  "quarantine_mismatch": 0
+}

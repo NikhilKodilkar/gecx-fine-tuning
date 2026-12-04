@@ -1,0 +1,19 @@
+{
+  "source_stable": "/mnt/d/projects/gecx-optimizer/reports/gecx_stable_1782.jsonl",
+  "splits": {
+    "train": {
+      "v4_count": 1302,
+      "intersection_count": 1151,
+      "missing_from_stable": 151,
+      "written": 1151,
+      "out": "/mnt/d/projects/gecx-optimizer/data/sft_v1/train.jsonl"
+    },
+    "val": {
+      "v4_count": 192,
+      "intersection_count": 167,
+      "missing_from_stable": 25,
+      "written": 167,
+      "out": "/mnt/d/projects/gecx-optimizer/data/sft_v1/val.jsonl"
+    }
+  }
+}

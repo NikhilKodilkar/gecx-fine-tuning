@@ -1,0 +1,11 @@
+{
+  "fewshot_ids": {
+    "appointment_scheduling": "HC-0057",
+    "prescription_refill": "HC-0551",
+    "billing": "HC-1047",
+    "referral": "HC-1538",
+    "insurance": "HC-2032"
+  },
+  "source": "data/sft/train.jsonl",
+  "rule": "first train example per intent"
+}

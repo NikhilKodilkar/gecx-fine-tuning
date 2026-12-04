@@ -1,0 +1,82 @@
+{
+  "points": [
+    {
+      "label": "gemini-3.5-flash-lite/zero_shot",
+      "cost_per_1k": 0.9158105555555556,
+      "next_step_macro_f1": 0.7191,
+      "outcome_macro_f1": 0.9507,
+      "latency_median_ms": 776.0
+    },
+    {
+      "label": "gemini-3.5-flash-lite/few_shot",
+      "cost_per_1k": 1.9142347826086954,
+      "next_step_macro_f1": 0.6979,
+      "outcome_macro_f1": 0.9554,
+      "latency_median_ms": 834.5
+    },
+    {
+      "label": "gemini-3.5-flash-lite/structured",
+      "cost_per_1k": 0.9380375000000001,
+      "next_step_macro_f1": 0.7074,
+      "outcome_macro_f1": 0.9468,
+      "latency_median_ms": 872.5
+    },
+    {
+      "label": "gemini-3.5-flash-lite/zero_shot_thinking_default",
+      "cost_per_1k": 0.9178880434782609,
+      "next_step_macro_f1": 0.7199,
+      "outcome_macro_f1": 0.9498,
+      "latency_median_ms": 762.5
+    },
+    {
+      "label": "gemini-3.7-flash/zero_shot",
+      "cost_per_1k": 1.8855896739130436,
+      "next_step_macro_f1": 0.7096,
+      "outcome_macro_f1": 0.848,
+      "latency_median_ms": 2535.0
+    },
+    {
+      "label": "gemini-3.7-flash/few_shot",
+      "cost_per_1k": 4.311395380434782,
+      "next_step_macro_f1": 0.6512,
+      "outcome_macro_f1": 0.9528,
+      "latency_median_ms": 2689.0
+    },
+    {
+      "label": "gemini-3.7-flash/structured",
+      "cost_per_1k": 1.8827364130434785,
+      "next_step_macro_f1": 0.7229,
+      "outcome_macro_f1": 0.9584,
+      "latency_median_ms": 2704.5
+    },
+    {
+      "label": "gemini-3.7-flash/zero_shot_thinking_default",
+      "cost_per_1k": 3.3955743243243246,
+      "next_step_macro_f1": 0.743,
+      "outcome_macro_f1": 0.9266,
+      "latency_median_ms": 6639.5
+    },
+    {
+      "label": "gemini-3.1-pro-preview/zero_shot",
+      "cost_per_1k": 15.486793478260871,
+      "next_step_macro_f1": 0.7857,
+      "outcome_macro_f1": 0.9441,
+      "latency_median_ms": 7946.245312690735
+    },
+    {
+      "label": "Q8_0 owned",
+      "cost_per_1k": 0.06116071520486936,
+      "next_step_macro_f1": 0.7907,
+      "outcome_macro_f1": 0.978,
+      "latency_median_ms": 980.3082679999306
+    },
+    {
+      "label": "Q8_0 rented",
+      "cost_per_1k": 0.09319852342077282,
+      "next_step_macro_f1": 0.7907,
+      "outcome_macro_f1": 0.978,
+      "latency_median_ms": 980.3082679999306
+    }
+  ],
+  "checked": "2026-11-28"
+}

@@ -1,0 +1,124 @@
+{
+  "model": "Q8_0 GGUF",
+  "gguf": "/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf/Qwen3.5-4B.Q8_0.gguf",
+  "split": "test_iid",
+  "n_examples": 184,
+  "max_new_tokens": 400,
+  "n_ctx": 2048,
+  "backend": "llama-cpp-python / llama.cpp CUDA",
+  "mem_before_load": {
+    "memory_used_mib": 5443.0,
+    "memory_total_mib": 24564.0,
+    "gpu_util_pct": 2.0,
+    "power_w": 16.88
+  },
+  "mem_after_load": {
+    "memory_used_mib": 10723.0,
+    "memory_total_mib": 24564.0,
+    "gpu_util_pct": 47.0,
+    "power_w": 54.22
+  },
+  "peak_vram_mib": 11871.0,
+  "power_w_samples": {
+    "n": 744,
+    "mean": 270.97741935483873,
+    "max": 290.43,
+    "median": 271.595
+  },
+  "batch1": {
+    "runs": [
+      {
+        "n": 184,
+        "latency_median_s": 0.9753502860000935,
+        "latency_p95_s": 1.117783304200043,
+        "latency_mean_s": 0.9751232714510796,
+        "ttft_median_s": 0.061767407499928595,
+        "ttft_p95_s": 0.08212043715000164,
+        "tok_s_median": 143.58704606735319,
+        "tok_s_mean": 143.39251629661803,
+        "total_wall_s": 179.42268194699864
+      },
+      {
+        "n": 184,
+        "latency_median_s": 0.9803082679999306,
+        "latency_p95_s": 1.129203466600029,
+        "latency_mean_s": 0.9885221197826124,
+        "ttft_median_s": 0.06223585350005578,
+        "ttft_p95_s": 0.08243171709988246,
+        "tok_s_median": 141.62218151473675,
+        "tok_s_mean": 141.32467806311172,
+        "total_wall_s": 181.88807004000068
+      },
+      {
+        "n": 184,
+        "latency_median_s": 0.993222550500036,
+        "latency_p95_s": 1.1429976121999856,
+        "latency_mean_s": 0.9967782938967389,
+        "ttft_median_s": 0.0631522925000354,
+        "ttft_p95_s": 0.08256666044998155,
+        "tok_s_median": 140.36369280788455,
+        "tok_s_mean": 140.05460136449588,
+        "total_wall_s": 183.40720607699996
+      }
+    ],
+    "latency_median_s": 0.9803082679999306,
+    "latency_p95_s": 1.129203466600029,
+    "ttft_median_s": 0.06223585350005578,
+    "tok_s_median": 141.62218151473675,
+    "mean_total_wall_s_per_run": 181.57265268799975
+  },
+  "concurrency": {
+    "8": {
+      "n": 64,
+      "wall_s": 63.45179811400021,
+      "calls_per_min": 60.518379528045706,
+      "latency": {
+        "n": 64,
+        "latency_median_s": 0.9877867570000944,
+        "latency_p95_s": 1.1298670396498438,
+        "latency_mean_s": 0.9905503724375251,
+        "ttft_median_s": 0.06135689500024455,
+        "ttft_p95_s": 0.08339987889992242,
+        "tok_s_median": 141.0630578631135,
+        "tok_s_mean": 140.82788314746335,
+        "total_wall_s": 63.395223836001605
+      },
+      "note": "serialized decode via lock (single llama.cpp context)"
+    },
+    "16": {
+      "n": 64,
+      "wall_s": 63.730118597,
+      "calls_per_min": 60.254085266691504,
+      "latency": {
+        "n": 64,
+        "latency_median_s": 0.9942191509999248,
+        "latency_p95_s": 1.1292967366498488,
+        "latency_mean_s": 0.9949025637968489,
+        "ttft_median_s": 0.06183297699999457,
+        "ttft_p95_s": 0.08085542194985465,
+        "tok_s_median": 141.29877866143204,
+        "tok_s_mean": 140.45105209319087,
+        "total_wall_s": 63.67376408299833
+      },
+      "note": "serialized decode via lock (single llama.cpp context)"
+    },
+    "32": {
+      "n": 64,
+      "wall_s": 64.4470231360001,
+      "calls_per_min": 59.58382269878617,
+      "latency": {
+        "n": 64,
+        "latency_median_s": 0.9900519920001898,
+        "latency_p95_s": 1.1205741904000888,
+        "latency_mean_s": 1.0059428613906647,
+        "ttft_median_s": 0.06250378499998988,
+        "ttft_p95_s": 0.0842863879998731,
+        "tok_s_median": 141.3564371445749,
+        "tok_s_mean": 139.757501601325,
+        "total_wall_s": 64.38034312900254
+      },
+      "note": "serialized decode via lock (single llama.cpp context)"
+    }
+  },
+  "ts": "2026-11-28T20:59:39"
+}

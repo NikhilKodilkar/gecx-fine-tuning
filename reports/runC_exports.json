@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-11-28T16:07:42.773829+00:00",
+  "adapter": "/home/nikhil/gecx-training-checkpoints/runB/final_lr2e-4_seed4242/adapter",
+  "note": "q8 from Unsloth; q4 via convert_hf_to_gguf(F16) + llama-quantize from merged_bf16",
+  "exports": [
+    {
+      "method": "q8_0",
+      "dir": "/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf",
+      "gguf_files": [
+        "/home/nikhil/gecx-training-checkpoints/runC/gguf_q8_0_gguf/Qwen3.5-4B.Q8_0.gguf"
+      ],
+      "ok": true
+    },
+    {
+      "method": "q4_k_m",
+      "dir": "/home/nikhil/gecx-training-checkpoints/runC/gguf_q4_k_m_gguf",
+      "gguf_files": [
+        "/home/nikhil/gecx-training-checkpoints/runC/gguf_q4_k_m_gguf/Qwen3.5-4B.Q4_K_M.gguf"
+      ],
+      "ok": true
+    }
+  ],
+  "finished_at": "2026-11-28T16:07:42.773904+00:00"
+}

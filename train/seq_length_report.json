@@ -1,0 +1,11 @@
+{
+  "model_name": "Qwen/Qwen3.5-4B",
+  "max_seq_length": 2048,
+  "n_measured": 1302,
+  "max_tokens": 1686,
+  "mean_tokens": 1091.099846390169,
+  "over_max_seq_ids": [],
+  "enable_thinking": false,
+  "chat_template_path": "train/chat_template.jinja",
+  "rendered_samples_path": "train/rendered_samples.txt"
+}

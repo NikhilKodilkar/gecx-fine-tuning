@@ -1,0 +1,11 @@
+# GECX Run A (MacBook / MLX-LM) — pipeline test only. Adapter is NOT portable to Unsloth.
+# Use latest mlx-lm that lists qwen3_5 among supported architectures.
+# Convert HF bf16 weights to MLX without quantizing (no community 4-bit for training).
+
+mlx
+mlx-lm
+huggingface_hub
+safetensors
+numpy
+tqdm
+pyyaml

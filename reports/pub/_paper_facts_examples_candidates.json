@@ -1,0 +1,783 @@
+{
+  "gemini_preds": "reports/pub/preds/gemini_gemini-3.7-flash_few_shot_d8fix_test_novel_preds.jsonl",
+  "q8_right_gemini_wrong": [
+    {
+      "id": "HC-0025",
+      "gemini_wrong_fields": [
+        "outcome",
+        "next_step",
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "A family member called Willow Bend Medical Group to get a video link and login steps for Eleanor Voss's Thursday telehealth visit with Dr. Schoen; she also takes metformin and is on Lakeside Benefits. The portal invite was pending and the resend failed, so the agent could not confirm the link and noted a $331.64 balance. The caller will get her preferred email or phone, and the clinic will call back to finish setup."
+      },
+      "q8": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "A family member called Willow Bend Medical Group to set up a Thursday telehealth visit with Dr. Schoen for Eleanor Voss (DOB March 2, 1948), who takes metformin and is on Lakeside Benefits. The portal invite was pending and the agent could not resend it, so the video link and login steps remain unfinished. The agent took a callback number to finish setup once the patient's preferred contact method is confirmed."
+      },
+      "gemini": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [
+          "billing"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "A caller reached out to Willow Bend Medical Group on behalf of Eleanor Voss (DOB March 2, 1948) to set up video access for a Thursday telehealth appointment at 2:15 PM with Dr. Schoen. The portal invitation was pending and failed to resend due to an unverified contact method. The caller must verify the patient's preferred contact method (email or phone) before the portal setup and video link can be completed."
+      }
+    },
+    {
+      "id": "HC-1008",
+      "gemini_wrong_fields": [
+        "outcome",
+        "next_step",
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "billing",
+        "secondary_intents": [
+          "insurance",
+          "appointment_scheduling"
+        ],
+        "outcome": "escalated",
+        "next_step": "open_billing_dispute",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "BILL_ESCALATED",
+        "summary": "Dana Whitfield (DOB 1990-03-04) called Pinecrest Family Health because Lakeside Benefits was not applied to a $785.54 charge from her Friday visit with Dr. Rice. She asked that the claim be reviewed or resubmitted. The agent opened a billing dispute for review and resubmission and sent her amlodipine refill request to nursing; the review team will follow up."
+      },
+      "q8": {
+        "intent": "billing",
+        "secondary_intents": [
+          "prescription_refill"
+        ],
+        "outcome": "escalated",
+        "next_step": "open_billing_dispute",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "BILL_ESCALATED",
+        "summary": "Dana Whitfield called Pinecrest Family Health to dispute a $785.54 charge from a Friday visit with Dr. Rice, saying Lakeside Benefits wasn't applied. The agent opened a billing dispute for review and resubmission to Lakeside, and sent an amlodipine refill request to nursing. The review team will follow up; no payment should be made yet."
+      },
+      "gemini": {
+        "intent": "billing",
+        "secondary_intents": [
+          "prescription_refill",
+          "appointment_scheduling"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "BILL_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield called about a $785.54 self-pay charge from a Friday visit with Dr. Rice, stating Lakeside Benefits was not applied. The agent opened a billing dispute for review and resubmission, noted that the review team will follow up directly with the patient, and forwarded an amlodipine refill request to nursing."
+      }
+    },
+    {
+      "id": "HC-2479",
+      "gemini_wrong_fields": [
+        "outcome",
+        "next_step",
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield (DOB March 3, 1986) called Harbor View Clinic asking how to get the video link and log in for her Thursday telehealth visit with Dr. Crooks. Because she didn't have her Anchor Health Assurance member ID, the agent couldn't complete setup and said a telehealth coordinator would call back before end of day tomorrow to confirm her email and walk her through login."
+      },
+      "q8": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield (DOB March 3, 1986) called Harbor View Clinic asking for help logging into the telehealth portal for her Thursday visit with Dr. Crooks. The agent could not confirm the Anchor Health Assurance telehealth setup without her member ID, so the telehealth coordinator will call her back before end of day tomorrow to verify the email on file and walk her through login. The call ended with the agent asking her to provide the member ID."
+      },
+      "gemini": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "clarify_with_patient",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "Dana Whitfield called Harbor View Clinic for assistance accessing a telehealth video link for a Thursday visit with Dr. Crooks under Anchor Health Assurance. The agent required the member ID number to set up telehealth access, which the caller did not have at hand, and asked at the end of the call for the ID or the caller's best callback number and time."
+      }
+    },
+    {
+      "id": "HC-0046",
+      "gemini_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_other_party",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "Elena called Maple Ridge Family Medicine on behalf of her mother Ruth Delgado (DOB March 4, 1949), who needs help setting up a Monday telehealth visit with Dr. Schiller. The clinic could not provide the video link or login steps, so Elena must confirm her mother's email and portal access, then follow up if the telehealth desk has not called by Friday. The visit remains scheduled for Monday."
+      },
+      "q8": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_other_party",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "Elena, caregiver for Ruth Delgado (DOB March 4, 1949), called Maple Ridge Family Medicine to set up a Monday telehealth visit with Dr. Schiller. The agent said the video link likely goes to the email on file and could not guarantee a switch to Elena's email, and noted amlodipine shouldn't block setup. Elena was told to check with her mother about email and portal login, then follow up if no telehealth desk call comes by Friday; the Monday visit remains scheduled."
+      },
+      "gemini": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_PATIENT_ACTION_REQUIRED",
+        "summary": "A daughter called Maple Ridge Family Medicine regarding telehealth setup for Ruth Delgado's (DOB March 4, 1949) Monday visit with Dr. Schiller. The daughter needs to confirm her mother's email and portal access details before following up if telehealth support does not contact them by Friday."
+      }
+    },
+    {
+      "id": "HC-0503",
+      "gemini_wrong_fields": [
+        "next_step",
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield (DOB March 14, 1968) called Riverstone Family Practice to refill her hydrochlorothiazide. The agent said the refill needs prior authorization from her payer, Blue Peak Coverage, which Dr. Schneider must review and sign before submission. The clinic will submit the request today and call her back, likely by Tuesday; the pharmacy's cash price is $513.09 if it is delayed."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield (DOB March 14, 1968) called Riverstone Family Practice to refill her hydrochlorothiazide. The agent said Dr. Schneider must review and sign off on a prior authorization with Blue Peak Coverage, and noted a $513.09 cash price if it fails. The agent will submit the request today and Karen will call back by Tuesday."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield called Riverstone Family Practice to request a refill of hydrochlorothiazide 25 mg under Blue Peak Coverage with Dr. Schneider. The refill requires prior authorization, which the clinic will submit today after provider review, noting a cash price of $513.09 if not approved. The clinic will call the patient back by Tuesday once an update is received."
+      }
+    },
+    {
+      "id": "HC-0507",
+      "gemini_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A family member called Pinecrest Family Health for a lisinopril refill for Robert Chen (DOB March 4, 1951), whose pharmacy said it was stuck. The agent confirmed Dr. Treutel is the provider and that Summit Care Insurance requires prior authorization, with a $640.45 cash price quoted. The clinic will send the prior auth to Dr. Treutel for sign-off and then to Summit Care, and will call the family member back by end of day Tuesday."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A family member called Pinecrest Family Health for a lisinopril refill for Robert Chen (DOB March 4, 1951), whose provider is Dr. Treutel. The pharmacy said Summit Care Insurance requires prior authorization, and the uncovered price was quoted at $640.45. The clinic will submit the prior auth to Dr. Treutel and Summit Care, then call back by end of day Tuesday."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A caller contacted Pinecrest Family Health regarding a lisinopril refill for Robert Chen (DOB March 4, 1951) with Dr. Treutel. Summit Care Insurance requires a prior authorization, without which the pharmacy quoted $640.45. The agent agreed to initiate the paperwork for Dr. Treutel to sign and promised a callback at 555-0148 once submitted, likely by end of day Tuesday."
+      }
+    },
+    {
+      "id": "HC-0512",
+      "gemini_wrong_fields": [
+        "next_step",
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "appointment_scheduling",
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield (DOB June 28, 1990) called Silver Oak Walk-In for an amlodipine refill; it requires prior authorization from Blue Peak Coverage, so the clinic will submit the request with Dr. Volkman's notes. The agent also logged a callback covering follow-up scheduling and a $27.15 billing question from Tuesday. No callback time was promised."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "appointment_scheduling",
+          "billing"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield (DOB 1990-06-28) called Silver Oak Walk-In requesting an amlodipine refill, but the prescription flagged for prior authorization with Blue Peak Coverage. The agent said the prior auth request would be submitted within one business day, and a callback was requested to book a follow-up with Dr. Volkman and review a $27.15 charge from Tuesday."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "appointment_scheduling",
+          "billing"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Dana Whitfield called Silver Oak Walk-In for a refill on amlodipine. The agent identified that the refill requires prior authorization with Blue Peak Coverage, which the clinic will submit. The caller also requested a follow-up appointment with Dr. Volkman and asked about a $27.15 charge from Tuesday; the agent placed a callback request for the clinic to contact the patient to schedule the appointment and address the billing question."
+      }
+    },
+    {
+      "id": "HC-0522",
+      "gemini_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen called Willow Bend Medical Group for her mother Eleanor Voss (DOB 4/12/1957), whose gabapentin refill from Dr. Harber needs prior authorization through Evergreen Mutual Health; the pharmacy quoted $323.17 out of pocket. The submission portal was down and Dr. Harber was out until Friday, so nothing was submitted. The agent flagged it for Dr. Harber and will call Karen back once the prior auth is submitted."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen called Willow Bend Medical Group for her mother Eleanor Voss (DOB 4/12/1957), asking for a gabapentin refill. The pharmacy said it needed prior authorization from Evergreen Mutual Health, and the agent's portal was down, so the request could not be submitted. The agent flagged it for Dr. Harber, who is not in until Friday, and will call Karen back to confirm once it is in."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "The caller sought a gabapentin refill for Eleanor Voss (DOB 4/12/1957) prescribed by Dr. Harber, noting it requires prior authorization under Evergreen Mutual Health and would cost around $323 out of pocket. The agent was unable to submit the prior auth due to a portal outage and noted Dr. Harber is out until Friday. The agent promised to flag it for Dr. Harber, submit the prior auth once the portal is active, and call the daughter back at 555-0147."
+      }
+    },
+    {
+      "id": "HC-0527",
+      "gemini_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A family member called Harbor View Clinic to refill Elena Vasquez's amlodipine (DOB March 2, 1948), prescribed by Dr. Sauer. The refill requires prior authorization from Anchor Health Assurance, which the clinic cannot bypass. The agent agreed to submit the prior authorization and call back with the reference number and next steps from Dr. Sauer."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A family member called Harbor View Clinic for Elena Vasquez (DOB March 2, 1948), asking for an amlodipine refill. The clinic said the refill needs prior authorization from Anchor Health Assurance, so it could not be sent to the pharmacy. The agent agreed to submit the prior authorization request and call back with the reference number and next steps from Dr. Sauer's office."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A caller called Harbor View Clinic to request an amlodipine refill for their mother, Elena Vasquez (DOB March 2, 1948), whose provider is Dr. Sauer. The agent noted that Anchor Health Assurance requires a prior authorization before the refill can be transmitted, which requires Dr. Sauer's office to review and sign clinical notes. The agent promised to submit the prior authorization request today and call back at 555-0147 with the confirmation number and updates."
+      }
+    },
+    {
+      "id": "HC-0534",
+      "gemini_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield (DOB 1992-01-08) called Riverstone Family Practice about her atorvastatin refill, which is stuck because Summit Care Insurance requires prior authorization; the cash price would be about $640.54. The agent submitted the prior authorization request for Dr. Davis's office to follow up. Karen was told to call back Wednesday if she hasn't heard anything."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield (DOB 1992-01-08) called Riverstone Family Practice asking why her atorvastatin refill was still not ready. The agent said Summit Care Insurance requires prior authorization, and without it the cash price would be about $640.54. The agent submitted the prior authorization request to Summit Care and said Dr. Davis's office would follow up; the request was not approved, so the medication was not filled."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "Karen Whitfield called Riverstone Family Practice regarding an overdue atorvastatin refill. The agent explained that Summit Care Insurance requires a prior authorization, without which the cash price is around $640.54. The agent submitted the prior authorization request on her behalf and confirmed Dr. Davis's office will call her at the number ending in 4471 with an update, or she can call back by Wednesday if she has not heard anything."
+      }
+    }
+  ],
+  "gemini_right_q8_wrong": [
+    {
+      "id": "HC-0544",
+      "q8_wrong_fields": [
+        "outcome",
+        "next_step"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_PATIENT_ACTION_REQUIRED",
+        "summary": "A caregiver called Cedar Grove Primary Care for her mother Ruth Alderman (DOB 04/17/1949), who needs a hydrochlorothiazide refill. The refill requires prior authorization through her payer, Anchor Health Assurance, which Dr. Veum must submit. The clinic left a chart note; the caregiver was told to check remaining refills and call the insurer, with timing and approval left open."
+      },
+      "q8": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "provider_review_required",
+        "next_step_clear": false,
+        "sentiment": "negative",
+        "disposition_code": "RX_CALLBACK_NEEDED",
+        "summary": "A caregiver called Cedar Grove Primary Care for a hydrochlorothiazide refill for Ruth Alderman (DOB 04/17/1949), whose pharmacy said it was rejected. The agent said the refill needs prior authorization through Anchor Health Assurance and Dr. Veum's sign-off, and could take days. The agent noted the chart but could not confirm timing or whether the caregiver must call the insurance, so the request remains open."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": false,
+        "sentiment": "negative",
+        "disposition_code": "RX_PATIENT_ACTION_REQUIRED",
+        "summary": "A caregiver called Cedar Grove Primary Care on behalf of Ruth Alderman (DOB 04/17/1949) regarding a hydrochlorothiazide refill rejection from the pharmacy. The agent explained that Anchor Health Assurance requires a prior authorization, which must be routed to Dr. Veum or a nurse. The agent placed a note in the chart, but advised the caller to check if any refills remain and suggested calling the insurer, leaving next steps uncertain."
+      }
+    },
+    {
+      "id": "HC-1535",
+      "q8_wrong_fields": [
+        "outcome",
+        "next_step"
+      ],
+      "gold": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "provider_review_required",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "Marcus Bell called Brightpath Community Clinic after Lakeside Benefits denied his referral to Dr. Beatty, with a denial notice dated Friday. The clinic could not file the appeal and messaged Dr. Beatty's team urgently. Marcus was told to check his Lakeside Benefits portal, keep the letter, and call back Wednesday if he hears nothing."
+      },
+      "q8": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "follow_up_with_specialist_office",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_CALLBACK_NEEDED",
+        "summary": "Marcus Bell called Brightpath Community Clinic about a denied referral to Dr. Beatty from Lakeside Benefits, dated Friday. The agent sent an urgent message to Dr. Beatty's team to review the denial and could not file the appeal herself. Marcus was told to check his Lakeside Benefits portal and call back by Wednesday if he hears nothing."
+      },
+      "gemini": {
+        "intent": "referral",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "provider_review_required",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "Marcus Bell called Brightpath Community Clinic regarding a referral denial from Lakeside Benefits for a consultation with Dr. Beatty. The agent sent an urgent message to Dr. Beatty's team to review the denial and determine who initiates the appeal. The caller was advised to check the Lakeside portal in the meantime and call back by Wednesday if he has not heard anything."
+      }
+    },
+    {
+      "id": "HC-1527",
+      "q8_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_CALLBACK_NEEDED",
+        "summary": "Marcus Bell (DOB March 2, 1978) called Harbor View Clinic because Lakeside Benefits denied his referral from Dr. Green, per a notice referencing Friday. He asked about paying the $280.09 himself and confirmed he takes atorvastatin. The agent could not reverse the denial and arranged a referral coordinator callback within two business days."
+      },
+      "q8": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "follow_up_with_specialist_office",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_CALLBACK_NEEDED",
+        "summary": "Marcus Bell called Harbor View Clinic asking why his referral from Dr. Green was denied by Lakeside Benefits, with the denial date Friday. The agent documented the denial, noted his atorvastatin, and said the referral coordinator would review it and call back within two business days. The denial was not reversed on the call."
+      },
+      "gemini": {
+        "intent": "referral",
+        "secondary_intents": [
+          "insurance",
+          "billing"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_CALLBACK_NEEDED",
+        "summary": "Marcus Bell called Harbor View Clinic regarding a denied referral from Dr. Green by Lakeside Benefits citing missing prior authorization. The agent gathered details regarding the specialist consult for a skin issue and noted an estimated out-of-pocket cost of around $280.09. The referral coordinator will review the denial with Lakeside Benefits and call the patient back within two business days."
+      }
+    },
+    {
+      "id": "HC-1536",
+      "q8_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_insurer",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A family member called Brightpath Community Clinic about Margaret Doyle (DOB March 4, 1958), whose referral to a psychiatrist was denied by Northstar Health Plan in a notice dated Tuesday. The referral came from Dr. Tremblay, and sertraline was mentioned. The clinic advised Doyle to call Northstar for the denial reason and appeal steps, then bring the letter to Dr. Tremblay; no appeal was started."
+      },
+      "q8": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_other_party",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A family member called Brightpath Community Clinic about a denied referral from Northstar Health Plan, dated Tuesday, for Margaret Doyle (DOB March 4, 1958), submitted by Dr. Tremblay, involving sertraline. The clinic could not confirm the denial or appeal steps, so the patient was told to call Northstar first, then review with Dr. Tremblay."
+      },
+      "gemini": {
+        "intent": "referral",
+        "secondary_intents": [
+          "prescription_refill"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_insurer",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A caller contacted Brightpath Community Clinic regarding a denial letter dated Tuesday from Northstar Health Plan for a psychiatric referral submitted by Dr. Tremblay for Margaret Doyle (DOB March 4th, 1958). The agent advised having the patient call Northstar to obtain the exact denial reason and appeal deadline before discussing it with Dr. Tremblay."
+      }
+    },
+    {
+      "id": "HC-2019",
+      "q8_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "INS_CALLBACK_NEEDED",
+        "summary": "Marcus Webb called Pinecrest Family Health asking about the status of his prior authorization for gabapentin through Northstar Health Plan, ordered by Dr. Purdy and submitted around Wednesday. The agent confirmed it was still pending and submitted an urgent follow-up, noting the $670.08 claim amount. The prior auth team will call Marcus back by the end of the next business day."
+      },
+      "q8": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "submit_prior_auth",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "INS_CALLBACK_NEEDED",
+        "summary": "Marcus Webb called Pinecrest Family Health asking about the status of a prior authorization for gabapentin submitted around Wednesday through Northstar Health Plan, ordered by Dr. Purdy. The agent found it still pending and agreed to submit an urgent follow-up and have the prior auth team call him back by the end of the next business day, noting the $670.08 claim amount."
+      },
+      "gemini": {
+        "intent": "insurance",
+        "secondary_intents": [
+          "prescription_refill"
+        ],
+        "outcome": "callback_needed",
+        "next_step": "clinic_to_call_back",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "INS_CALLBACK_NEEDED",
+        "summary": "Marcus Webb called Pinecrest Family Health to check the status of a prior authorization for gabapentin ordered by Dr. Purdy through Northstar Health Plan. The agent checked and saw the request from last Wednesday is still pending with Northstar. The agent agreed to submit an urgent follow-up on the $670.08 claim and promised that the prior auth team would call him back by the end of the next business day."
+      }
+    },
+    {
+      "id": "HC-2023",
+      "q8_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "none",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "INS_RESOLVED",
+        "summary": "Jordan Ellis called Willow Bend Medical Group to check the prior authorization status for albuterol with Blue Peak Coverage, requested around Wednesday for Dr. Jacobi. The agent confirmed the request was approved and active. Because the pharmacy had quoted $486.79, the agent sent the authorization details to the pharmacy to reprocess the claim; no call to Blue Peak Coverage was needed."
+      },
+      "q8": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "send_appointment_confirmation",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "INS_RESOLVED",
+        "summary": "Jordan Ellis called Willow Bend Medical Group to check the prior authorization status for albuterol, submitted around Wednesday under Dr. Jacobi, with Blue Peak Coverage as payer. The agent confirmed the request was approved and sent the authorization details to the pharmacy so the $486.79 price could be updated. The call ended with the pharmacy reprocessing the claim."
+      },
+      "gemini": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "none",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "INS_RESOLVED",
+        "summary": "Jordan Ellis (DOB March 2, 1988) called Willow Bend Medical Group to check on the prior authorization status for albuterol under Dr. Jacobi submitted around Wednesday to Blue Peak Coverage. The agent confirmed the prior auth is approved and sent the authorization details directly to the pharmacy so they can reprocess the claim to resolve the $486.79 quoted price."
+      }
+    },
+    {
+      "id": "HC-1510",
+      "q8_wrong_fields": [
+        "next_step"
+      ],
+      "gold": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A caregiver called Harbor View Clinic about a referral for Eleanor Vance (DOB June 17, 2000) that Northstar Health Plan denied, referencing Dr. Abernathy and a $565.62 amount. The agent took the denial details and reference number NR-4471-22 but needed to confirm with the patient whether she wants an appeal or new referral and if she contacted Northstar, so a callback was requested."
+      },
+      "q8": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "clarify_with_patient",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A family member called Harbor View Clinic about a denied referral from Northstar Health Plan for Eleanor Vance (DOB 2000-06-17), ordered by Dr. Abernathy, with a $565.62 amount and a Wednesday date. The agent could not see denial details and needs the patient's consent and appeal preference. The caller will confirm with the patient and call back."
+      },
+      "gemini": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_call_back_with_info",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "A caller reached out regarding a referral denial letter from Northstar Health Plan for their mother, Eleanor Vance (DOB June 17, 2000), ordered by Dr. Abernathy, referencing reference number NR-4471-22 and an amount of $565.62. The clinic agent took down the details and instructed the caller to speak with Eleanor to confirm how she wants to proceed and whether she has spoken to Northstar, and then call back with that information."
+      }
+    },
+    {
+      "id": "HC-0542",
+      "q8_wrong_fields": [
+        "intent"
+      ],
+      "gold": {
+        "intent": "prescription_refill",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_insurer",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_PATIENT_ACTION_REQUIRED",
+        "summary": "Karen Whitfield called Willow Bend Medical Group about her sertraline refill, which Dr. Daniel requested Monday and is stuck in prior authorization with Lakeside Benefits; without approval the cash price was $661.41. The agent could not confirm whether the prior auth was submitted, so Karen will call Lakeside Benefits first and follow up with the clinic if it was never received; a bridge supply was left open."
+      },
+      "q8": {
+        "intent": "insurance",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_insurer",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "INS_PATIENT_ACTION_REQUIRED",
+        "summary": "Karen Whitfield called Willow Bend Medical Group asking about a sertraline refill from Dr. Daniel that was stuck in prior authorization with Lakeside Benefits. The agent could not confirm whether the authorization was submitted, and the cash price was quoted at $661.41. Karen agreed to call Lakeside herself and follow up with the clinic if it was not received."
+      },
+      "gemini": {
+        "intent": "prescription_refill",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "patient_to_contact_insurer",
+        "next_step_clear": true,
+        "sentiment": "negative",
+        "disposition_code": "RX_PATIENT_ACTION_REQUIRED",
+        "summary": "Karen Whitfield called Willow Bend Medical Group inquiring about a delayed sertraline refill from Dr. Daniel. The agent explained the refill is held up in prior authorization with Lakeside Benefits, noting a quoted cash price of $661.41. Because it was unclear whether the prior authorization was actually submitted, the patient agreed to contact Lakeside Benefits first to check the status, and follow up with the clinic if it was never received."
+      }
+    },
+    {
+      "id": "HC-1514",
+      "q8_wrong_fields": [
+        "outcome"
+      ],
+      "gold": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "patient_action_required",
+        "next_step": "clarify_with_patient",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "Rosa Delgado (DOB March 14, 1979) called Silver Oak Walk-In about a referral denial from Summit Care Insurance referencing Monday, submitted by Dr. Cartwright. The agent could not see the denial reason and asked for the claim or reference number from the letter. The call ended with the patient reading the member ID as a starting point, and the issue left open for the referral team."
+      },
+      "q8": {
+        "intent": "referral",
+        "secondary_intents": [],
+        "outcome": "callback_needed",
+        "next_step": "clarify_with_patient",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_CALLBACK_NEEDED",
+        "summary": "Rosa Delgado (DOB March 14, 1979) called Silver Oak Walk-In because her referral from Dr. Cartwright was denied by Summit Care Insurance, with the notice referencing Monday. The agent could not see the denial reason and could not resolve it on the call. The agent asked for the claim or reference number from the denial letter to match the record, and the call ended with that request left open."
+      },
+      "gemini": {
+        "intent": "referral",
+        "secondary_intents": [
+          "insurance"
+        ],
+        "outcome": "patient_action_required",
+        "next_step": "clarify_with_patient",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "REF_PATIENT_ACTION_REQUIRED",
+        "summary": "Rosa Delgado called regarding a denial letter from Summit Care Insurance for a referral submitted by Dr. Cartwright referencing Monday. The agent verified the referral shows as denied but could not see the reason, and asked the caller to provide the claim number, reference number, or member ID from the letter so the referral team can investigate."
+      }
+    },
+    {
+      "id": "HC-0006",
+      "q8_wrong_fields": [
+        "sentiment"
+      ],
+      "gold": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "send_appointment_confirmation",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_RESOLVED",
+        "summary": "Elena, caregiver for Ruth Alvarez (DOB March 4, 1952), called Silver Oak Walk-In to set up her mother's Tuesday telehealth visit with Dr. Kiehn. The clinic will email a video link and login steps to elena.alvarez@example.com, and confirmed Summit Care Insurance for billing; the expected visit cost is $506.34 before insurance. The confirmation was sent during the call."
+      },
+      "q8": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "send_appointment_confirmation",
+        "next_step_clear": true,
+        "sentiment": "neutral",
+        "disposition_code": "APPT_RESOLVED",
+        "summary": "Elena, caregiver for Ruth Alvarez (DOB March 4, 1952), called Silver Oak Walk-In to set up a Tuesday telehealth visit with Dr. Kiehn. The agent confirmed Summit Care Insurance and sent a confirmation email to elena.alvarez@example.com with the video link and login steps, noting the $506.34 cost before insurance. Elena will check coverage and test the link on her mother's tablet."
+      },
+      "gemini": {
+        "intent": "appointment_scheduling",
+        "secondary_intents": [],
+        "outcome": "resolved",
+        "next_step": "send_appointment_confirmation",
+        "next_step_clear": true,
+        "sentiment": "positive",
+        "disposition_code": "APPT_RESOLVED",
+        "summary": "Elena Alvarez called Silver Oak Walk-In regarding her mother Ruth Alvarez's (DOB March 4, 1952) Tuesday telehealth visit with Dr. Kiehn to obtain the video link and login steps. The agent confirmed her mother's Summit Care Insurance, noted the pre-insurance cost estimate of $506.34, explained how to access the browser-based link on a tablet, and sent the appointment confirmation with the video link and guide to elena.alvarez@example.com."
+      }
+    }
+  ]
+}
