@@ -9,6 +9,15 @@ reports/pub/cache/
 review-ui/node_modules/
 review-ui/dist/
 
+# R01 English review raw/intermediate corpora (keep manifests + samples)
+data/r01/raw/
+data/r01/intermediate/
+*.jsonl.gz
+*.xml.gz
+!data/r01/samples/
+!data/r01/manifests/
+scripts/r01/__pycache__/
+
 # Training (4090 / MLX)
 train/.venv/
 train/.venv-wsl/

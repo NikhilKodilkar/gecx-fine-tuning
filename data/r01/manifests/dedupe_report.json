@@ -1,0 +1,63 @@
+{
+  "input_files": {
+    "05_semeval.jsonl": 16958,
+    "06_mams.jsonl": 9246,
+    "07_aste_acos_asqp.jsonl": 16053,
+    "12_opener_en.jsonl": 2492,
+    "13_m_absa_en.jsonl": 14776,
+    "03_womens_clothing.jsonl": 22641,
+    "02_amazon_2023.jsonl": 20000,
+    "08_amazon_polarity.jsonl": 15000,
+    "09_app_reviews.jsonl": 12000,
+    "11_hotel_515k.jsonl": 20000,
+    "04_google_local.jsonl": 10000,
+    "14_steam_ucsd.jsonl": 5000,
+    "17_imdb.jsonl": 5000
+  },
+  "output_files": {
+    "05_semeval.jsonl": 8018,
+    "06_mams.jsonl": 4275,
+    "07_aste_acos_asqp.jsonl": 9774,
+    "12_opener_en.jsonl": 2408,
+    "13_m_absa_en.jsonl": 10424,
+    "03_womens_clothing.jsonl": 22634,
+    "02_amazon_2023.jsonl": 19954,
+    "08_amazon_polarity.jsonl": 14999,
+    "09_app_reviews.jsonl": 11975,
+    "11_hotel_515k.jsonl": 19764,
+    "04_google_local.jsonl": 6317,
+    "14_steam_ucsd.jsonl": 4979,
+    "17_imdb.jsonl": 4996
+  },
+  "total_in": 169166,
+  "total_out": 140517,
+  "dropped": {
+    "text_hash": 301,
+    "source_id": 14493,
+    "absa_family_text": 13817,
+    "amazon_family_text": 38
+  },
+  "output_path": "/agent/repos/gecx-fine-tuning/data/r01/intermediate/r01_finetune_ready.jsonl",
+  "residual_risk": [
+    "Paraphrase / near-duplicate reviews not detected (exact text_hash only).",
+    "M-ABSA may contain translated or lightly edited SemEval sentences that survive hashing.",
+    "Amazon 2023 vs older SNAP/2018 duplicates beyond the polarity sample are not exhaustively checked.",
+    "Hotel 515k HF mirror may concatenate pos/neg fields; content overlap with OpeNER/SemEval hotels possible.",
+    "Brand24 (#15) not downloaded \u2014 would introduce further cross-source duplicates when gated access is granted."
+  ],
+  "preference_order": [
+    "05_semeval.jsonl",
+    "06_mams.jsonl",
+    "07_aste_acos_asqp.jsonl",
+    "12_opener_en.jsonl",
+    "13_m_absa_en.jsonl",
+    "03_womens_clothing.jsonl",
+    "02_amazon_2023.jsonl",
+    "08_amazon_polarity.jsonl",
+    "09_app_reviews.jsonl",
+    "11_hotel_515k.jsonl",
+    "04_google_local.jsonl",
+    "14_steam_ucsd.jsonl",
+    "17_imdb.jsonl"
+  ]
+}
